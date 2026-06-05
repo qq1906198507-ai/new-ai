@@ -1,0 +1,8 @@
+data/uploads/*
+!data/uploads/.gitkeep
+data/runtime-*.json
+data/server-errors.log
+server.log
+server-error.log
+.env.llm.local
+node_modules/

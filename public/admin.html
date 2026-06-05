@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>智能景区导览后台管理端</title>
+    <style>
+      :root {
+        --primary: #00dc82;
+        --primary-glow: rgba(0, 220, 130, 0.4);
+        --secondary: #0096ff;
+        --warning: #f59e0b;
+        --danger: #fb7185;
+        --bg-dark: #0b0f19;
+        --bg-panel: rgba(15, 23, 42, 0.68);
+        --bg-soft: rgba(255, 255, 255, 0.04);
+        --border: rgba(255, 255, 255, 0.09);
+        --text-main: #f1f5f9;
+        --text-muted: #94a3b8;
+        --shadow: 0 14px 40px rgba(0, 0, 0, 0.32);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        height: 100%;
+        min-height: 100%;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+        background: var(--bg-dark);
+        color: var(--text-main);
+        overflow: hidden;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button,
+      input,
+      textarea,
+      select {
+        font: inherit;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      .page-shell {
+        position: relative;
+        height: 100vh;
+        min-height: 100vh;
+        display: flex;
+        overflow: hidden;
+      }
+
+      .ambient-orb {
+        position: absolute;
+        border-radius: 999px;
+        filter: blur(120px);
+        opacity: 0.34;
+        pointer-events: none;
+      }
+
+      .orb-1 {
+        width: 42vw;
+        height: 42vw;
+        top: -10vw;
+        left: -8vw;
+        background: rgba(0, 220, 130, 0.16);
+      }
+
+      .orb-2 {
+        width: 36vw;
+        height: 36vw;
+        right: -8vw;
+        bottom: -8vw;
+        background: rgba(0, 150, 255, 0.18);
+      }
+
+      .login-overlay {
+        position: absolute;
+        inset: 0;
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background: rgba(7, 11, 20, 0.55);
+        backdrop-filter: blur(10px);
+      }
+
+      .login-card {
+        width: min(440px, 100%);
+        padding: 28px;
+        border-radius: 16px;
+        border: 1px solid var(--border);
+        background: var(--bg-panel);
+        box-shadow: var(--shadow);
+      }
+
+      .eyebrow {
+        color: var(--primary);
+        font-size: 12px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .login-card h1,
+      .view-title {
+        font-size: 26px;
+        font-weight: 600;
+      }
+
+      .login-card p {
+        margin-top: 10px;
+        color: var(--text-muted);
+        font-size: 14px;
+        line-height: 1.6;
+      }
+
+      .login-form {
+        display: grid;
+        gap: 16px;
+        margin-top: 22px;
+      }
+
+      .form-grid {
+        display: grid;
+        gap: 16px;
+      }
+
+      .field {
+        display: grid;
+        gap: 8px;
+      }
+
+      .field label,
+      .section-label {
+        color: var(--text-muted);
+        font-size: 13px;
+      }
+
+      .glass-input,
+      .glass-select,
+      .glass-textarea {
+        width: 100%;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: rgba(0, 0, 0, 0.24);
+        color: var(--text-main);
+        padding: 12px 14px;
+        outline: none;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .glass-textarea {
+        resize: vertical;
+        min-height: 120px;
+      }
+
+      .glass-input:focus,
+      .glass-select:focus,
+      .glass-textarea:focus {
+        border-color: rgba(0, 220, 130, 0.55);
+        box-shadow: 0 0 0 4px rgba(0, 220, 130, 0.08);
+      }
+
+      .btn-row,
+      .header-actions,
+      .form-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .btn-primary,
+      .btn-secondary,
+      .btn-ghost {
+        border-radius: 999px;
+        padding: 11px 18px;
+        cursor: pointer;
+        border: 1px solid transparent;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      }
+
+      .btn-primary {
+        color: #07131e;
+        background: var(--primary);
+        box-shadow: 0 0 20px rgba(0, 220, 130, 0.18);
+      }
+
+      .btn-primary:hover,
+      .btn-secondary:hover,
+      .btn-ghost:hover {
+        transform: translateY(-1px);
+      }
+
+      .btn-secondary {
+        color: var(--primary);
+        background: rgba(0, 220, 130, 0.1);
+        border-color: rgba(0, 220, 130, 0.34);
+      }
+
+      .btn-ghost {
+        color: var(--text-main);
+        background: rgba(255, 255, 255, 0.04);
+        border-color: var(--border);
+      }
+
+      .hint-line,
+      .status-line {
+        color: var(--text-muted);
+        font-size: 13px;
+      }
+
+      .status-line.success {
+        color: var(--primary);
+      }
+
+      .status-line.error {
+        color: var(--danger);
+      }
+
+      .workspace {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        display: flex;
+        overflow: hidden;
+      }
+
+      .sidebar {
+        width: 260px;
+        height: 100%;
+        min-width: 260px;
+        border-right: 1px solid var(--border);
+        background: var(--bg-panel);
+        backdrop-filter: blur(18px);
+        padding: 26px 0;
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 0 24px 24px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .logo-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 999px;
+        background: var(--primary);
+        box-shadow: 0 0 16px var(--primary);
+      }
+
+      .logo-copy strong {
+        display: block;
+        font-size: 17px;
+      }
+
+      .logo-copy span {
+        color: var(--text-muted);
+        font-size: 12px;
+      }
+
+      .nav-menu {
+        padding: 18px 0;
+        display: grid;
+        gap: 4px;
+      }
+
+      .nav-item {
+        width: 100%;
+        border: 0;
+        background: transparent;
+        color: var(--text-muted);
+        text-align: left;
+        padding: 15px 24px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        position: relative;
+      }
+
+      .nav-item svg {
+        flex: 0 0 auto;
+      }
+
+      .nav-item.active {
+        color: var(--primary);
+        background: rgba(0, 220, 130, 0.06);
+      }
+
+      .nav-item.active::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 3px;
+        background: var(--primary);
+        box-shadow: 0 0 12px var(--primary);
+      }
+
+      .side-footer {
+        margin-top: auto;
+        padding: 0 24px;
+        display: grid;
+        gap: 10px;
+      }
+
+      .side-card {
+        padding: 14px 16px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.03);
+      }
+
+      .side-card strong {
+        display: block;
+        margin-bottom: 6px;
+      }
+
+      .text-link {
+        color: var(--primary);
+        font-size: 13px;
+      }
+
+      .main-wrapper {
+        flex: 1;
+        height: 100%;
+        min-height: 0;
+        min-width: 0;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+
+      .header-bar {
+        min-height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .header-meta {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .sys-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.04);
+        font-size: 12px;
+      }
+
+      .sys-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: var(--primary);
+        box-shadow: 0 0 10px var(--primary);
+      }
+
+      .segment-group {
+        display: inline-flex;
+        padding: 4px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+      }
+
+      .seg-btn {
+        border: 0;
+        background: transparent;
+        color: var(--text-muted);
+        padding: 8px 14px;
+        border-radius: 999px;
+        cursor: pointer;
+      }
+
+      .seg-btn.active {
+        background: rgba(0, 220, 130, 0.14);
+        color: var(--primary);
+      }
+
+      .content-area {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        padding-right: 4px;
+        padding-top: 0;
+        margin-top: 0;
+      }
+
+      .view-section {
+        display: none;
+        padding-top: 0;
+        margin-top: 0;
+      }
+
+      .view-section.active {
+        display: block;
+      }
+
+      .glass-card {
+        border-radius: 16px;
+        border: 1px solid var(--border);
+        background: var(--bg-panel);
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(20px);
+        padding: 22px;
+      }
+
+      .card-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+
+      .card-header h2,
+      .card-header h3 {
+        font-size: 16px;
+        font-weight: 600;
+      }
+
+      .sub-copy {
+        color: var(--text-muted);
+        font-size: 13px;
+      }
+
+      .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .kpi-card {
+        min-height: 126px;
+        display: grid;
+        align-content: space-between;
+      }
+
+      .kpi-label {
+        color: var(--text-muted);
+        font-size: 13px;
+      }
+
+      .kpi-value {
+        font-size: 30px;
+        font-weight: 600;
+      }
+
+      .dashboard-grid {
+        margin-top: 20px;
+        display: grid;
+        gap: 20px;
+      }
+
+      .dashboard-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1.65fr) minmax(320px, 1fr);
+        gap: 20px;
+      }
+
+      .log-stream {
+        min-height: 320px;
+        max-height: 320px;
+        overflow-y: auto;
+        font-family: "SFMono-Regular", Consolas, monospace;
+        font-size: 12px;
+        line-height: 1.8;
+      }
+
+      .log-line {
+        padding: 4px 0;
+        border-bottom: 1px dashed rgba(255, 255, 255, 0.05);
+      }
+
+      .log-time {
+        color: var(--text-muted);
+        margin-right: 8px;
+      }
+
+      .log-type {
+        color: var(--secondary);
+        margin-right: 8px;
+      }
+
+      .log-accent {
+        color: var(--primary);
+      }
+
+      .progress-stack {
+        display: grid;
+        gap: 16px;
+      }
+
+      .progress-row {
+        display: grid;
+        gap: 7px;
+      }
+
+      .progress-info {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 13px;
+      }
+
+      .progress-track {
+        height: 7px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.05);
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.04);
+      }
+
+      .progress-fill {
+        height: 100%;
+        border-radius: 999px;
+        background: var(--primary);
+        box-shadow: 0 0 10px var(--primary-glow);
+      }
+
+      .list-stack,
+      .suggestion-stack {
+        display: grid;
+        gap: 12px;
+      }
+
+      .rank-item,
+      .suggestion-item,
+      .table-chip-row {
+        padding: 14px 16px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.04);
+      }
+
+      .rank-item strong {
+        display: block;
+        margin-bottom: 6px;
+      }
+
+      .upload-layout,
+      .knowledge-layout,
+      .config-layout {
+        display: grid;
+        gap: 20px;
+      }
+
+      .upload-layout,
+      .config-layout {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+
+      .knowledge-layout {
+        margin-top: 20px;
+        grid-template-columns: minmax(320px, 0.9fr) minmax(0, 1.1fr);
+      }
+
+      .account-pair {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 20px;
+        margin-top: 20px;
+      }
+
+      .upload-zone {
+        min-height: 180px;
+        border-radius: 16px;
+        border: 2px dashed rgba(255, 255, 255, 0.16);
+        background: rgba(255, 255, 255, 0.02);
+        display: grid;
+        place-items: center;
+        text-align: center;
+        cursor: pointer;
+        transition: border-color 0.2s ease, background 0.2s ease;
+        padding: 24px;
+      }
+
+      .upload-zone:hover {
+        border-color: rgba(0, 220, 130, 0.55);
+        background: rgba(0, 220, 130, 0.05);
+      }
+
+      .upload-zone strong {
+        display: block;
+        font-size: 18px;
+        margin-bottom: 10px;
+      }
+
+      .parsing-panel {
+        display: none;
+        margin-top: 18px;
+      }
+
+      .parsing-panel.active {
+        display: block;
+      }
+
+      .parse-bar {
+        width: 100%;
+        height: 6px;
+        border-radius: 999px;
+        overflow: hidden;
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      .parse-fill {
+        width: 0%;
+        height: 100%;
+        background: var(--primary);
+        transition: width 0.25s ease;
+      }
+
+      .table-wrap {
+        overflow: auto;
+      }
+
+      .data-table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      .data-table th,
+      .data-table td {
+        padding: 14px 12px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        text-align: left;
+        vertical-align: top;
+        font-size: 14px;
+      }
+
+      .data-table th {
+        color: var(--text-muted);
+        font-weight: 500;
+      }
+
+      .table-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .action-link {
+        border: 0;
+        background: transparent;
+        color: var(--primary);
+        cursor: pointer;
+        padding: 0;
+      }
+
+      .action-link.danger {
+        color: var(--danger);
+      }
+
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        padding: 5px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        background: rgba(0, 220, 130, 0.08);
+        color: var(--primary);
+        border: 1px solid rgba(0, 220, 130, 0.18);
+      }
+
+      .avatar-grid {
+        display: grid;
+        gap: 14px;
+      }
+
+      .avatar-card {
+        padding: 16px;
+        border-radius: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        background: rgba(255, 255, 255, 0.03);
+      }
+
+      .avatar-card.active {
+        border-color: rgba(0, 220, 130, 0.34);
+        box-shadow: inset 0 0 0 1px rgba(0, 220, 130, 0.08);
+      }
+
+      .avatar-card h3 {
+        font-size: 16px;
+        margin-bottom: 8px;
+      }
+
+      .avatar-meta {
+        display: grid;
+        gap: 6px;
+        color: var(--text-muted);
+        font-size: 13px;
+        margin-bottom: 14px;
+      }
+
+      .quick-preview {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      @media (max-width: 1200px) {
+        .kpi-grid,
+        .dashboard-row,
+        .upload-layout,
+        .knowledge-layout,
+        .config-layout,
+        .account-pair {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 900px) {
+        body {
+          overflow: auto;
+        }
+
+        .page-shell,
+        .workspace {
+          height: auto;
+          min-height: 100vh;
+          display: block;
+          overflow: visible;
+        }
+
+        .sidebar {
+          width: 100%;
+          height: auto;
+          min-width: 0;
+          border-right: 0;
+          border-bottom: 1px solid var(--border);
+          overflow: visible;
+        }
+
+        .main-wrapper {
+          height: auto;
+          padding: 16px;
+          overflow: visible;
+        }
+
+        .kpi-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 640px) {
+        .kpi-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .header-bar {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+      }
+
+      /* ── Dashboard Tile Grid ── */
+      .dash-tile-grid {
+        display: none;
+        gap: 16px;
+      }
+
+      .dash-tile-grid.active {
+        display: grid;
+        margin-top: 16px;
+        margin-bottom: 16px;
+      }
+
+      /* Dashboard: 6 tiles → 3 cols */
+      #dashTileGrid.active {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      /* Knowledge: 4 tiles → 2 cols */
+      #knowledgeTileGrid.active {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      /* Config: 2 tiles → 2 cols */
+      #configTileGrid.active {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .dash-tile {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        min-height: 80px;
+        padding: 20px 22px;
+        border-radius: 16px;
+        border: 1px solid var(--border);
+        background: var(--bg-panel);
+        backdrop-filter: blur(20px);
+        cursor: pointer;
+        transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+      }
+
+      .dash-tile:hover {
+        border-color: rgba(0, 220, 130, 0.35);
+        background: rgba(0, 220, 130, 0.04);
+        transform: translateY(-2px);
+      }
+
+      .dash-tile-icon {
+        width: 44px;
+        height: 44px;
+        flex: 0 0 auto;
+        display: grid;
+        place-items: center;
+        border-radius: 12px;
+        background: linear-gradient(135deg, rgba(0, 220, 130, 0.15), rgba(0, 150, 255, 0.15));
+        color: var(--primary);
+      }
+
+      .dash-tile-info {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .dash-tile-info h3 {
+        font-size: 15px;
+        font-weight: 600;
+        margin-bottom: 4px;
+      }
+
+      .dash-tile-info span {
+        color: var(--text-muted);
+        font-size: 13px;
+      }
+
+      .dash-tile-arrow {
+        color: var(--text-muted);
+        flex: 0 0 auto;
+        transition: transform 0.2s ease, color 0.2s ease;
+      }
+
+      .dash-tile:hover .dash-tile-arrow {
+        color: var(--primary);
+        transform: translateX(3px);
+      }
+
+      /* ── Dashboard Detail Panel ── */
+      .dash-detail {
+        display: none;
+        flex-direction: column;
+        margin: 0;
+        gap: 16px;
+      }
+
+      .dash-detail.active {
+        display: flex;
+      }
+
+      .dash-detail-header {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .dash-detail-header h2 {
+        font-size: 18px;
+        font-weight: 600;
+      }
+
+      .dash-detail-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 16px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.04);
+        color: var(--text-main);
+        cursor: pointer;
+        font-size: 14px;
+        transition: background 0.2s ease, border-color 0.2s ease;
+      }
+
+      .dash-detail-back:hover {
+        border-color: rgba(0, 220, 130, 0.35);
+        background: rgba(0, 220, 130, 0.06);
+      }
+
+      .dash-detail-body {
+        flex: 1;
+        min-height: 0;
+      }
+
+      .dash-detail-body .glass-card {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .dash-detail-body .card-header {
+        flex: 0 0 auto;
+      }
+
+      .dash-detail-body .log-stream,
+      .dash-detail-body .progress-stack,
+      .dash-detail-body .list-stack,
+      .dash-detail-body .suggestion-stack {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+      }
+
+      .dash-detail-body .log-stream {
+        max-height: none;
+      }
+
+      /* hide original card sources (used as content pool) */
+      .dash-card-source {
+        display: none;
+      }
+
+      /* hide tile grid when detail is open — handled via JS now */
+
+      @media (max-width: 900px) {
+        #dashTileGrid.active {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        #knowledgeTileGrid.active,
+        #configTileGrid.active {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 640px) {
+        #dashTileGrid.active,
+        #knowledgeTileGrid.active,
+        #configTileGrid.active {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-shell">
+      <div class="ambient-orb orb-1"></div>
+      <div class="ambient-orb orb-2"></div>
+
+      <section id="loginPanel" class="login-overlay">
+        <div class="login-card">
+          <div class="eyebrow">Management Access</div>
+          <h1>景区 AI 数字人管理端</h1>
+          <p>接入真实知识库、文档注入、数字人配置和运营分析数据。演示账号使用本地后端鉴权。</p>
+          <form id="loginForm" class="login-form">
+            <div class="field">
+              <label for="usernameInput">用户名</label>
+              <input id="usernameInput" class="glass-input" name="username" autocomplete="username" value="admin" />
+            </div>
+            <div class="field">
+              <label for="passwordInput">密码</label>
+              <input
+                id="passwordInput"
+                class="glass-input"
+                name="password"
+                type="password"
+                autocomplete="current-password"
+                value="admin123"
+              />
+            </div>
+            <div class="btn-row">
+              <button class="btn-primary" type="submit">登录后台</button>
+              <span class="hint-line">演示账号：admin / admin123</span>
+            </div>
+            <div id="loginStatus" class="status-line"></div>
+          </form>
+        </div>
+      </section>
+
+      <div id="adminWorkspace" class="workspace hidden">
+        <aside class="sidebar">
+          <div class="logo">
+            <div class="logo-dot"></div>
+            <div class="logo-copy">
+              <strong>YUNQI ADMIN</strong>
+              <span>景区数字人运营控制台</span>
+            </div>
+          </div>
+
+          <nav class="nav-menu">
+            <button class="nav-item active" data-view="dashboard" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 3v18h18"></path>
+                <path d="M18 17V9"></path>
+                <path d="M13 17V5"></path>
+                <path d="M8 17v-3"></path>
+              </svg>
+              数据感知看板
+            </button>
+            <button class="nav-item" data-view="knowledge" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4"></path>
+                <path d="M14 2v4a2 2 0 0 0 2 2h4"></path>
+                <path d="M3 15h6"></path>
+                <path d="M3 18h6"></path>
+                <path d="M3 12h6"></path>
+              </svg>
+              知识库与注入
+            </button>
+            <button class="nav-item" data-view="config" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path
+                  d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"
+                ></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+              数字人配置
+            </button>
+          </nav>
+
+          <div class="side-footer">
+            <div class="side-card">
+              <strong id="operatorName">管理员</strong>
+              <span id="operatorMeta" class="hint-line">已连接本地离线引擎</span>
+            </div>
+            <a class="text-link" href="/">返回游客端</a>
+          </div>
+        </aside>
+
+        <main class="main-wrapper">
+          <header class="header-bar">
+            <div>
+              <div class="eyebrow">Operations Console</div>
+              <div id="pageTitle" class="view-title">数据感知看板</div>
+            </div>
+            <div class="header-meta">
+              <div class="segment-group">
+                <button class="seg-btn active" data-period="day" type="button">日</button>
+                <button class="seg-btn" data-period="week" type="button">周</button>
+                <button class="seg-btn" data-period="month" type="button">月</button>
+              </div>
+              <div class="sys-badge">
+                <div class="sys-dot"></div>
+                <span id="systemBadgeText">RAG 引擎在线 / 本地离线模式</span>
+              </div>
+            </div>
+          </header>
+
+          <div class="dash-tile-grid active" id="dashTileGrid">
+            <div class="dash-tile" data-key="log"><div class="dash-tile-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><div class="dash-tile-info"><h3>实时交互流</h3><span>会话、问答和上传状态</span></div><div class="dash-tile-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div></div>
+            <div class="dash-tile" data-key="topic"><div class="dash-tile-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg></div><div class="dash-tile-info"><h3>游客关注热点</h3><span>历史问答高频关注点</span></div><div class="dash-tile-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div></div>
+            <div class="dash-tile" data-key="qa"><div class="dash-tile-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div><div class="dash-tile-info"><h3>热门问答</h3><span>当前周期高频问题统计</span></div><div class="dash-tile-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div></div>
+            <div class="dash-tile" data-key="trend"><div class="dash-tile-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><div class="dash-tile-info"><h3>满意度趋势</h3><span>按天聚合情绪变化</span></div><div class="dash-tile-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div></div>
+            <div class="dash-tile" data-key="rank"><div class="dash-tile-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg></div><div class="dash-tile-info"><h3>关注主题排行</h3><span>知识补充优先级参考</span></div><div class="dash-tile-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div></div>
+            <div class="dash-tile" data-key="suggest"><div class="dash-tile-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div><div class="dash-tile-info"><h3>运营建议</h3><span>基于情绪和热点自动生成</span></div><div class="dash-tile-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div></div>
+          </div>
+
+          <div class="dash-tile-grid" id="knowledgeTileGrid">
+            <div class="dash-tile" data-key="upload"><div class="dash-tile-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></div><div class="dash-tile-info"><h3>文档上传与解析</h3><span>上传 TXT / MD / PDF / DOCX 资料</span></div><div class="dash-tile-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div></div>
+            <div class="dash-tile" data-key="doclist"><div class="dash-tile-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div><div class="dash-tile-info"><h3>文档资产清单</h3><span>已上传资料与解析状态</span></div><div class="dash-tile-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div></div>
+            <div class="dash-tile" data-key="kbedit"><div class="dash-tile-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></div><div class="dash-tile-info"><h3>知识条目编辑</h3><span>新增、编辑和清理知识条目</span></div><div class="dash-tile-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div></div>
+            <div class="dash-tile" data-key="kblist"><div class="dash-tile-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></div><div class="dash-tile-info"><h3>知识库列表</h3><span>前 100 条知识记录</span></div><div class="dash-tile-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div></div>
+          </div>
+
+          <div class="dash-tile-grid" id="configTileGrid">
+            <div class="dash-tile" data-key="avatar"><div class="dash-tile-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><div class="dash-tile-info"><h3>数字人预设</h3><span>切换当前启用形象</span></div><div class="dash-tile-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div></div>
+            <div class="dash-tile" data-key="guide"><div class="dash-tile-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></div><div class="dash-tile-info"><h3>导览配置</h3><span>助手名称、欢迎语、LLM 与快捷问法</span></div><div class="dash-tile-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></div></div>
+          </div>
+
+          <div class="content-area">
+            <section id="view-dashboard" class="view-section active">
+              <!-- ── KPI Cards ── -->
+              <div id="dashboardCards" class="kpi-grid"></div>
+
+              <!-- ── Dashboard Detail Panel ── -->
+              <div class="dash-detail" id="dashDetail">
+                <div class="dash-detail-header">
+                  <button class="dash-detail-back" id="dashDetailBack" type="button">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+                    返回看板
+                  </button>
+                  <h2 id="dashDetailTitle"></h2>
+                </div>
+                <div class="dash-detail-body" id="dashDetailBody"></div>
+              </div>
+
+              <!-- ── Original card content (hidden, used as detail source) ── -->
+              <div class="dash-card-source" id="dashCardSources">
+                <div class="dashboard-grid">
+                  <div class="dashboard-row">
+                    <div class="glass-card" data-key="log">
+                      <div class="card-header">
+                        <div>
+                          <h2>实时交互流</h2>
+                          <div class="sub-copy">根据当前数据库会话、问答和上传状态生成。</div>
+                        </div>
+                      </div>
+                      <div id="logStream" class="log-stream"></div>
+                    </div>
+
+                    <div class="glass-card" data-key="topic">
+                      <div class="card-header">
+                        <div>
+                          <h2>游客关注热点</h2>
+                          <div class="sub-copy">从历史问答主题中提取高频关注点。</div>
+                        </div>
+                      </div>
+                      <div id="topicProgress" class="progress-stack"></div>
+                    </div>
+                  </div>
+
+                  <div class="dashboard-row">
+                    <div class="glass-card" data-key="qa">
+                      <div class="card-header">
+                        <div>
+                          <h2>热门问答</h2>
+                          <div class="sub-copy">统计管理员后台当前周期内的高频问题。</div>
+                        </div>
+                      </div>
+                      <div id="topQuestions" class="list-stack"></div>
+                    </div>
+
+                    <div class="glass-card" data-key="trend">
+                      <div class="card-header">
+                        <div>
+                          <h2>满意度趋势</h2>
+                          <div class="sub-copy">按天聚合正向、中性、负向情绪。</div>
+                        </div>
+                      </div>
+                      <div id="trendChart" class="list-stack"></div>
+                    </div>
+                  </div>
+
+                  <div class="dashboard-row">
+                    <div class="glass-card" data-key="rank">
+                      <div class="card-header">
+                        <div>
+                          <h2>关注主题排行</h2>
+                          <div class="sub-copy">用于判断知识补充和讲解入口优先级。</div>
+                        </div>
+                        <button id="exportReportBtn" class="btn-ghost" type="button">导出报告 JSON</button>
+                      </div>
+                      <div id="topicList" class="list-stack"></div>
+                    </div>
+
+                    <div class="glass-card" data-key="suggest">
+                      <div class="card-header">
+                        <div>
+                          <h2>运营建议</h2>
+                          <div class="sub-copy">基于情绪和热点自动生成。</div>
+                        </div>
+                      </div>
+                      <div id="suggestionList" class="suggestion-stack"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+                <div class="account-pair">
+                  <div class="glass-card">
+                    <div class="card-header">
+                      <div>
+                        <h2>管理员账户</h2>
+                        <div class="sub-copy">新增、更新和停用后台管理员账号。仅 super-admin 可修改管理员账户。</div>
+                      </div>
+                    </div>
+                    <form id="adminUserForm" class="form-grid">
+                      <input id="adminUserId" name="adminUserId" type="hidden" />
+                      <div class="field">
+                        <label for="adminUsername">登录账号</label>
+                        <input id="adminUsername" class="glass-input" name="adminUsername" />
+                      </div>
+                      <div class="field">
+                        <label for="adminDisplayName">显示名称</label>
+                        <input id="adminDisplayName" class="glass-input" name="adminDisplayName" />
+                      </div>
+                      <div class="field">
+                        <label for="adminRole">角色</label>
+                        <select id="adminRole" class="glass-select" name="adminRole">
+                          <option value="super-admin">super-admin</option>
+                          <option value="editor">editor</option>
+                        </select>
+                      </div>
+                      <div class="field">
+                        <label for="adminAccountPassword">密码</label>
+                        <input id="adminAccountPassword" class="glass-input" name="adminAccountPassword" type="password" />
+                      </div>
+                      <div class="form-actions">
+                        <button id="adminUserSubmitBtn" class="btn-primary" type="submit">新增管理员</button>
+                        <button id="adminUserResetBtn" class="btn-ghost" type="button">清空</button>
+                        <div id="adminUserStatus" class="status-line"></div>
+                      </div>
+                    </form>
+                    <div class="table-wrap" style="margin-top: 20px;">
+                      <table class="data-table">
+                        <thead>
+                          <tr>
+                            <th>账号</th>
+                            <th>名称</th>
+                            <th>角色</th>
+                            <th>状态</th>
+                            <th>操作</th>
+                          </tr>
+                        </thead>
+                        <tbody id="adminUserList"></tbody>
+                      </table>
+                    </div>
+                  </div>
+
+                  <div class="glass-card">
+                    <div class="card-header">
+                      <div>
+                        <h2>游客账户</h2>
+                        <div class="sub-copy">游客注册和登录已切换为后端账户体系，这里可以查看并停用游客账号。</div>
+                      </div>
+                    </div>
+                    <div id="visitorUserStatus" class="status-line"></div>
+                    <div class="table-wrap" style="margin-top: 18px;">
+                      <table class="data-table">
+                        <thead>
+                          <tr>
+                            <th>账号</th>
+                            <th>姓名</th>
+                            <th>手机号</th>
+                            <th>状态</th>
+                            <th>最近登录</th>
+                            <th>操作</th>
+                          </tr>
+                        </thead>
+                        <tbody id="visitorUserList"></tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section id="view-knowledge" class="view-section">
+              <!-- ── Knowledge Detail Panel ── -->
+              <div class="dash-detail" id="knowledgeDetail">
+                <div class="dash-detail-header">
+                  <button class="dash-detail-back" data-back="knowledge" type="button">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+                    返回
+                  </button>
+                  <h2 id="knowledgeDetailTitle"></h2>
+                </div>
+                <div class="dash-detail-body" id="knowledgeDetailBody"></div>
+              </div>
+
+              <!-- ── Original card content (hidden source) ── -->
+              <div class="dash-card-source" id="knowledgeCardSources">
+                <div class="glass-card" data-key="upload">
+                  <div class="card-header">
+                    <div>
+                      <h2>文档上传与解析</h2>
+                      <div class="sub-copy">支持上传文本、Markdown、PDF 和 Word 资料。</div>
+                    </div>
+                  </div>
+                  <form id="uploadForm" class="form-grid">
+                    <div class="field">
+                      <label for="uploadCategory">知识分类</label>
+                      <select id="uploadCategory" class="glass-select" name="category">
+                        <option value="景区概况">景区概况</option>
+                        <option value="景点讲解">景点讲解</option>
+                        <option value="历史文化">历史文化</option>
+                        <option value="服务信息">服务信息</option>
+                        <option value="路线推荐">路线推荐</option>
+                      </select>
+                    </div>
+                    <input id="uploadFileInput" name="file" type="file" accept=".txt,.md,.pdf,.docx" class="hidden" />
+                    <div id="uploadZone" class="upload-zone" role="button" tabindex="0">
+                      <div>
+                        <strong>点击选择资料包</strong>
+                        <div class="hint-line">将资料解析为分块知识并写入知识库。</div>
+                        <div id="selectedFileText" class="status-line" style="margin-top: 14px">尚未选择文件</div>
+                      </div>
+                    </div>
+                    <div class="form-actions">
+                      <button class="btn-primary" type="submit">开始注入</button>
+                      <div id="uploadStatus" class="status-line"></div>
+                    </div>
+                  </form>
+                  <div id="parsingPanel" class="parsing-panel">
+                    <div class="parse-bar">
+                      <div id="parseFill" class="parse-fill"></div>
+                    </div>
+                    <div id="parseLog" class="status-line" style="margin-top: 12px">等待上传...</div>
+                  </div>
+                </div>
+
+                <div class="glass-card" data-key="doclist">
+                  <div class="card-header">
+                    <div>
+                      <h2>文档资产清单</h2>
+                      <div class="sub-copy">查看已上传资料、解析状态和注入来源。</div>
+                    </div>
+                  </div>
+                  <div class="table-wrap">
+                    <table class="data-table">
+                      <thead>
+                        <tr>
+                          <th>文件名</th>
+                          <th>分类</th>
+                          <th>状态</th>
+                          <th>解析说明</th>
+                        </tr>
+                      </thead>
+                      <tbody id="documentTableBody"></tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <div class="glass-card" data-key="kbedit">
+                  <div class="card-header">
+                    <div>
+                      <h2>知识条目编辑</h2>
+                      <div class="sub-copy">支持新增、编辑和清理知识条目。</div>
+                    </div>
+                  </div>
+                  <form id="knowledgeForm" class="form-grid">
+                    <div class="field">
+                      <label for="knowledgeTitle">标题</label>
+                      <input id="knowledgeTitle" class="glass-input" name="title" required />
+                    </div>
+                    <div class="field">
+                      <label for="knowledgeCategory">分类</label>
+                      <select id="knowledgeCategory" class="glass-select" name="category">
+                        <option value="景区概况">景区概况</option>
+                        <option value="景点讲解">景点讲解</option>
+                        <option value="历史文化">历史文化</option>
+                        <option value="服务信息">服务信息</option>
+                        <option value="路线推荐">路线推荐</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="knowledgeContent">内容</label>
+                      <textarea id="knowledgeContent" class="glass-textarea" name="content" rows="8" required></textarea>
+                    </div>
+                    <div class="form-actions">
+                      <button id="knowledgeSubmitBtn" class="btn-primary" type="submit">新增条目</button>
+                      <button id="resetKnowledgeBtn" class="btn-ghost" type="button">清空</button>
+                      <div id="knowledgeStatus" class="status-line"></div>
+                    </div>
+                  </form>
+                </div>
+
+                <div class="glass-card" data-key="kblist">
+                  <div class="card-header">
+                    <div>
+                      <h2>知识库列表</h2>
+                      <div class="sub-copy">当前展示前 100 条知识记录，可直接编辑或删除。</div>
+                    </div>
+                  </div>
+                  <div class="table-wrap">
+                    <table class="data-table">
+                      <thead>
+                        <tr>
+                          <th>标题</th>
+                          <th>分类</th>
+                          <th>摘要</th>
+                          <th>操作</th>
+                        </tr>
+                      </thead>
+                      <tbody id="knowledgeList"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section id="view-config" class="view-section">
+              <!-- ── Config Detail Panel ── -->
+              <div class="dash-detail" id="configDetail">
+                <div class="dash-detail-header">
+                  <button class="dash-detail-back" data-back="config" type="button">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+                    返回
+                  </button>
+                  <h2 id="configDetailTitle"></h2>
+                </div>
+                <div class="dash-detail-body" id="configDetailBody"></div>
+              </div>
+
+              <!-- ── Original card content (hidden source) ── -->
+              <div class="dash-card-source" id="configCardSources">
+                <div class="glass-card" data-key="avatar">
+                  <div class="card-header">
+                    <div>
+                      <h2>数字人预设</h2>
+                      <div class="sub-copy">切换当前启用形象，游客端会同步读取活跃预设。</div>
+                    </div>
+                  </div>
+                  <div id="avatarList" class="avatar-grid"></div>
+                </div>
+
+                <div class="glass-card" data-key="guide">
+                  <div class="card-header">
+                    <div>
+                      <h2>导览配置</h2>
+                      <div class="sub-copy">保存助手名称、欢迎语和快捷问法，游客端刷新后可直接读取。</div>
+                    </div>
+                  </div>
+                  <form id="configForm" class="form-grid">
+                    <div class="field">
+                      <label for="assistantName">助手名称</label>
+                      <input id="assistantName" class="glass-input" name="assistantName" />
+                    </div>
+                    <div class="field">
+                      <label for="welcomeMessage">欢迎语</label>
+                      <textarea id="welcomeMessage" class="glass-textarea" name="welcomeMessage" rows="4"></textarea>
+                    </div>
+                    <div class="field">
+                      <label for="systemPrompt">讲解策略提示</label>
+                      <textarea id="systemPrompt" class="glass-textarea" name="systemPrompt" rows="5"></textarea>
+                    </div>
+                    <div class="field">
+                      <label for="llmProvider">API 类型</label>
+                      <input id="llmProvider" class="glass-input" name="llmProvider" />
+                    </div>
+                    <div class="field">
+                      <label for="llmBaseUrl">API Base URL</label>
+                      <input id="llmBaseUrl" class="glass-input" name="llmBaseUrl" />
+                    </div>
+                    <div class="field">
+                      <label for="llmModel">模型名称</label>
+                      <input id="llmModel" class="glass-input" name="llmModel" />
+                    </div>
+                    <div class="field">
+                      <label for="llmApiKey">API Key</label>
+                      <input id="llmApiKey" class="glass-input" name="llmApiKey" type="password" />
+                    </div>
+                    <div class="field">
+                      <label for="llmTimeoutMs">超时毫秒</label>
+                      <input id="llmTimeoutMs" class="glass-input" name="llmTimeoutMs" type="number" min="1000" step="1000" />
+                    </div>
+                    <div class="field">
+                      <label for="llmEnabled">启用云端 API</label>
+                      <select id="llmEnabled" class="glass-select" name="llmEnabled">
+                        <option value="true">启用</option>
+                        <option value="false">停用</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <span class="section-label">当前 API 密钥状态</span>
+                      <div id="llmApiStatus" class="hint-line"></div>
+                    </div>
+                    <div class="field">
+                      <label for="configQuickQuestions">快捷问法（每行一条）</label>
+                      <textarea id="configQuickQuestions" class="glass-textarea" name="configQuickQuestions" rows="5"></textarea>
+                    </div>
+                    <div class="field">
+                      <span class="section-label">快捷问法预览</span>
+                      <div id="quickQuestionPreview" class="quick-preview"></div>
+                    </div>
+                    <div class="form-actions">
+                      <button class="btn-primary" type="submit">保存配置</button>
+                      <div id="configStatus" class="status-line"></div>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script src="/admin.js" defer></script>
+  </body>
+</html>

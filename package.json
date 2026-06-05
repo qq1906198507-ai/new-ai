@@ -1,0 +1,12 @@
+{
+  "name": "smart-scenic-ai-guide",
+  "version": "1.0.0",
+  "description": "Offline-friendly demo of a scenic area AI digital human guide system.",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "start:local": "node scripts/start-local.cjs",
+    "start:cloud": "node scripts/start-cloud.cjs",
+    "test": "node tests/api.test.mjs"
+  }
+}

@@ -1,0 +1,2324 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>智能景区导览 AI 数字人系统 - Pro</title>
+    <style>
+        :root {
+            --primary: #00dc82;
+            --primary-glow: rgba(0, 220, 130, 0.4);
+            --bg-dark: #0b0f19;
+            --glass-bg: rgba(15, 23, 42, 0.6);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --msg-user: rgba(0, 220, 130, 0.15);
+            --msg-ai: rgba(30, 41, 59, 0.8);
+            --danger: #ff4d4f;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: var(--bg-dark);
+            background-image:
+                radial-gradient(circle at 15% 50%, rgba(0, 220, 130, 0.05), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(0, 150, 255, 0.05), transparent 25%);
+            color: var(--text-main);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hidden { display: none !important; }
+
+        .entry-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 30;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background:
+                radial-gradient(circle at 12% 22%, rgba(0, 220, 130, 0.12), transparent 28%),
+                radial-gradient(circle at 88% 18%, rgba(0, 150, 255, 0.12), transparent 28%),
+                rgba(11, 15, 25, 0.9);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+
+        .entry-shell {
+            width: min(1180px, 100%);
+            min-height: min(760px, calc(100vh - 48px));
+            display: grid;
+            grid-template-columns: minmax(420px, 0.98fr) minmax(460px, 1fr);
+            border: 1px solid var(--glass-border);
+            background: rgba(15, 23, 42, 0.82);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.45);
+            border-radius: 28px;
+            overflow: hidden;
+        }
+
+        .entry-auth-pane {
+            background:
+                linear-gradient(180deg, rgba(255, 255, 255, 0.02) 0%, rgba(0, 220, 130, 0.03) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 36px;
+        }
+
+        .entry-auth-wrap {
+            width: min(450px, 100%);
+        }
+
+        .entry-auth-head {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .entry-auth-icon {
+            width: 68px;
+            height: 68px;
+            margin: 0 auto 20px;
+            border-radius: 20px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, rgba(0, 220, 130, 0.85), rgba(0, 150, 255, 0.85));
+            box-shadow: 0 16px 28px rgba(0, 220, 130, 0.18);
+        }
+
+        .entry-auth-head h1 {
+            font-size: 38px;
+            line-height: 1.1;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .entry-auth-head p {
+            color: var(--text-muted);
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .entry-auth-card {
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            background: rgba(255, 255, 255, 0.04);
+            padding: 28px;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .entry-panel-title {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .entry-panel-copy {
+            color: var(--text-muted);
+            line-height: 1.7;
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+
+        .entry-form {
+            display: grid;
+            gap: 14px;
+        }
+
+        .entry-field {
+            display: grid;
+            gap: 8px;
+        }
+
+        .entry-field label {
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        .entry-input {
+            min-height: 48px;
+            border-radius: 14px;
+            border: 1px solid var(--glass-border);
+            background: rgba(0, 0, 0, 0.28);
+            color: #fff;
+            padding: 0 14px;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .entry-input:focus {
+            border-color: rgba(0, 220, 130, 0.45);
+            box-shadow: 0 0 0 4px rgba(0, 220, 130, 0.08);
+        }
+
+        .entry-meta-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+
+        .entry-check {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .entry-check input {
+            accent-color: var(--primary);
+        }
+
+        .entry-link {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .entry-submit,
+        .entry-secondary {
+            min-height: 48px;
+            border-radius: 16px;
+            border: 1px solid transparent;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+
+        .entry-submit {
+            background: linear-gradient(90deg, rgba(0, 220, 130, 0.95), rgba(0, 150, 255, 0.95));
+            color: #02130c;
+            box-shadow: 0 0 24px rgba(0, 220, 130, 0.18);
+        }
+
+        .entry-secondary {
+            background: rgba(255, 255, 255, 0.03);
+            color: #fff;
+            border-color: var(--glass-border);
+        }
+
+        .entry-submit:hover,
+        .entry-secondary:hover {
+            transform: translateY(-1px);
+        }
+
+        .entry-divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-muted);
+            font-size: 12px;
+            margin: 6px 0;
+        }
+
+        .entry-divider::before,
+        .entry-divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .entry-actions-row {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .entry-ghost-btn {
+            min-height: 42px;
+            border-radius: 14px;
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.03);
+            color: #fff;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .entry-status {
+            min-height: 18px;
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        .entry-status.error { color: var(--danger); }
+        .entry-status.success { color: var(--primary); }
+
+        .entry-hint {
+            color: var(--text-muted);
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .entry-footnote {
+            margin-top: 20px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+
+        .entry-showcase {
+            position: relative;
+            display: flex;
+            align-items: center;
+            padding: 44px 48px;
+            background:
+                linear-gradient(140deg, rgba(0, 150, 255, 0.95), rgba(0, 220, 130, 0.55)),
+                radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.18), transparent 25%);
+        }
+
+        .entry-showcase::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(11, 15, 25, 0.06), rgba(11, 15, 25, 0.2));
+        }
+
+        .entry-showcase-content {
+            position: relative;
+            z-index: 1;
+            width: min(520px, 100%);
+            margin: 0 auto;
+        }
+
+        .entry-showcase-content h2 {
+            font-size: 56px;
+            line-height: 1.06;
+            font-weight: 800;
+            margin-bottom: 18px;
+        }
+
+        .entry-showcase-content > p {
+            font-size: 18px;
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.88);
+            margin-bottom: 34px;
+        }
+
+        .entry-feature-list {
+            display: grid;
+            gap: 16px;
+        }
+
+        .entry-feature {
+            display: grid;
+            grid-template-columns: 56px 1fr;
+            gap: 14px;
+            align-items: center;
+            padding: 18px 18px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(12px);
+        }
+
+        .entry-feature-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            display: grid;
+            place-items: center;
+            background: rgba(255, 255, 255, 0.16);
+        }
+
+        .entry-feature h3 {
+            font-size: 20px;
+            margin-bottom: 6px;
+        }
+
+        .entry-feature p {
+            color: rgba(255, 255, 255, 0.82);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .app-container {
+            display: flex;
+            width: 100%;
+            max-width: 1400px;
+            height: 100vh;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .avatar-section {
+            flex: 1;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-right: 1px solid var(--glass-border);
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 220, 130, 0.02) 100%);
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        .system-status {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            color: var(--text-muted);
+            background: rgba(0, 0, 0, 0.3);
+            padding: 6px 12px;
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--primary);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--primary);
+        }
+
+        .top-actions {
+            position: absolute;
+            top: 18px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .ghost-link,
+        .ghost-link-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 34px;
+            padding: 0 14px;
+            border: 1px solid var(--glass-border);
+            border-radius: 18px;
+            color: var(--text-main);
+            text-decoration: none;
+            background: rgba(0, 0, 0, 0.2);
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .ghost-link-btn { font: inherit; }
+
+        .ai-orb-container {
+            position: relative;
+            width: 280px;
+            height: 280px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .orb-ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid rgba(0, 220, 130, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .ring-1 { width: 100%; height: 100%; animation: spin 15s linear infinite; border-top: 2px solid var(--primary); }
+        .ring-2 { width: 80%; height: 80%; animation: spin 10s linear infinite reverse; border-right: 2px solid #0096ff; }
+        .ring-3 { width: 60%; height: 60%; animation: spin 7s linear infinite; border-bottom: 2px solid var(--primary); }
+
+        .orb-core {
+            width: 40%;
+            height: 40%;
+            background: radial-gradient(circle, var(--primary) 0%, rgba(0, 220, 130, 0.2) 70%, transparent 100%);
+            border-radius: 50%;
+            box-shadow: 0 0 30px var(--primary-glow);
+            animation: pulse 3s ease-in-out infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 40px;
+        }
+
+        .ai-orb-container.speaking .orb-core {
+            animation: speak-pulse 0.5s ease-in-out infinite alternate;
+            background: radial-gradient(circle, #00ff9d 0%, rgba(0, 255, 157, 0.4) 70%, transparent 100%);
+            box-shadow: 0 0 60px var(--primary);
+        }
+
+        .ai-orb-container.speaking .orb-ring { border-color: rgba(0, 220, 130, 0.6); }
+
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 0.8; } 50% { transform: scale(1.1); opacity: 1; } }
+        @keyframes speak-pulse { 0% { transform: scale(1); } 100% { transform: scale(1.25); } }
+
+        .avatar-info {
+            text-align: center;
+            z-index: 2;
+            width: min(420px, 100%);
+        }
+
+        .avatar-info h1 {
+            font-weight: 500;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+            font-size: 24px;
+        }
+
+        .avatar-info p {
+            color: var(--primary);
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .scenic-copy {
+            margin-top: 16px;
+            color: var(--text-muted);
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        .interest-panel {
+            margin-top: 24px;
+            width: min(420px, 100%);
+            display: grid;
+            gap: 14px;
+            z-index: 2;
+        }
+
+        .panel-title {
+            color: var(--text-muted);
+            font-size: 13px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .chip-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tag-chip {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            color: var(--text-muted);
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .tag-chip:hover,
+        .tag-chip.active {
+            background: rgba(0, 220, 130, 0.12);
+            color: var(--primary);
+            border-color: rgba(0, 220, 130, 0.35);
+        }
+
+        .interaction-section {
+            flex: 1.5;
+            display: flex;
+            flex-direction: column;
+            background: rgba(15, 23, 42, 0.4);
+            position: relative;
+        }
+
+        .chat-window {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            scroll-behavior: smooth;
+        }
+
+        .chat-window::-webkit-scrollbar { width: 6px; }
+        .chat-window::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.1); border-radius: 10px; }
+
+        .message {
+            max-width: 85%;
+            padding: 16px 20px;
+            border-radius: 16px;
+            line-height: 1.6;
+            font-size: 15px;
+            position: relative;
+            animation: slideIn 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+            white-space: pre-wrap;
+        }
+
+        @keyframes slideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .msg-ai { align-self: flex-start; background: var(--msg-ai); border: 1px solid var(--glass-border); border-top-left-radius: 4px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); }
+        .msg-user { align-self: flex-end; background: var(--msg-user); border: 1px solid rgba(0, 220, 130, 0.3); border-top-right-radius: 4px; color: #fff; }
+        .msg-system { align-self: center; background: rgba(255, 77, 79, 0.12); border: 1px solid rgba(255, 77, 79, 0.35); color: #ffd7d9; }
+
+        .msg-label {
+            display: block;
+            margin-bottom: 6px;
+            color: var(--text-muted);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+
+        .route-card {
+            margin-top: 15px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 12px;
+            padding: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .route-card h4 {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary);
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+
+        .route-step {
+            display: flex;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .step-num {
+            background: rgba(0, 220, 130, 0.2);
+            color: var(--primary);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 12px;
+            flex-shrink: 0;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .retrieve-note {
+            margin-top: 10px;
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+
+        .input-wrapper {
+            padding: 0 30px 30px 30px;
+            background: linear-gradient(0deg, var(--bg-dark) 0%, transparent 100%);
+        }
+
+        .meta-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        .quick-chips {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            overflow-x: auto;
+            padding-bottom: 5px;
+        }
+
+        .quick-chips::-webkit-scrollbar { display: none; }
+
+        .chip {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            color: var(--text-muted);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .chip:hover {
+            background: rgba(0, 220, 130, 0.1);
+            color: var(--primary);
+            border-color: rgba(0, 220, 130, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .input-box {
+            display: flex;
+            gap: 12px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            padding: 8px;
+            transition: border-color 0.3s;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .input-box:focus-within {
+            border-color: rgba(0, 220, 130, 0.5);
+            box-shadow: 0 0 20px rgba(0, 220, 130, 0.1);
+        }
+
+        .btn-voice,
+        .btn-stop {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+            transition: all 0.2s;
+        }
+
+        .btn-voice:hover,
+        .btn-stop:hover { background: rgba(255, 255, 255, 0.05); color: #fff; }
+
+        .btn-voice.recording {
+            color: #ff3b30;
+            background: rgba(255, 59, 48, 0.1);
+            animation: record-pulse 1.5s infinite;
+        }
+
+        .btn-stop {
+            font-size: 16px;
+            color: var(--danger);
+        }
+
+        @keyframes record-pulse { 0% { box-shadow: 0 0 0 0 rgba(255, 59, 48, 0.4); } 70% { box-shadow: 0 0 0 15px rgba(255, 59, 48, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 59, 48, 0); } }
+
+        input[type="text"] {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: #fff;
+            font-size: 15px;
+            padding: 0 10px;
+            outline: none;
+        }
+
+        input[type="text"]::placeholder { color: #475569; }
+
+        .btn-send {
+            background: var(--primary);
+            color: #000;
+            border: none;
+            padding: 0 24px;
+            border-radius: 24px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-send:hover { background: #00ff9d; transform: scale(1.02); }
+        .btn-send:active { transform: scale(0.98); }
+
+        @media (max-width: 980px) {
+            .entry-shell {
+                grid-template-columns: 1fr;
+                min-height: auto;
+            }
+
+            .entry-showcase {
+                min-height: 340px;
+                order: -1;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .app-container { flex-direction: column; border: none; height: 100dvh; }
+            .avatar-section { flex: 0.45; min-height: 320px; border-right: none; border-bottom: 1px solid var(--glass-border); padding-top: 70px; }
+            .top-actions { top: 16px; right: 16px; }
+            .system-status { top: 16px; left: 16px; }
+            .ai-orb-container { width: 160px; height: 160px; margin-bottom: 15px; }
+            .avatar-info h1 { font-size: 18px; }
+            .interaction-section { flex: 0.55; }
+            .chat-window { padding: 15px; }
+            .input-wrapper { padding: 0 15px 15px 15px; }
+            .interest-panel { width: 100%; }
+            .meta-row { flex-direction: column; align-items: flex-start; }
+        }
+
+        @media (max-width: 640px) {
+            .entry-overlay {
+                padding: 0;
+            }
+
+            .entry-shell {
+                width: 100%;
+                height: 100vh;
+                border-radius: 0;
+                border: 0;
+            }
+
+            .entry-auth-pane,
+            .entry-showcase {
+                padding: 24px 20px;
+            }
+
+            .entry-auth-head h1 {
+                font-size: 30px;
+            }
+
+            .entry-showcase-content h2 {
+                font-size: 34px;
+            }
+
+            .entry-tabs {
+                width: 100%;
+                flex-wrap: wrap;
+            }
+
+            .entry-tab {
+                flex: 1 1 calc(50% - 8px);
+            }
+
+            .entry-actions-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ── Forgot Password Modal ── */
+        .reset-modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+        .reset-modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .reset-modal {
+            width: min(420px, 100%);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            background: rgba(15, 23, 42, 0.92);
+            padding: 32px 28px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            transform: translateY(20px) scale(0.97);
+            transition: transform 0.25s ease;
+        }
+        .reset-modal-overlay.active .reset-modal {
+            transform: translateY(0) scale(1);
+        }
+        .reset-modal-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+        .reset-modal-desc {
+            color: var(--text-muted);
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+        .reset-modal .entry-form {
+            display: grid;
+            gap: 14px;
+        }
+        .reset-modal .entry-field label {
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+        .reset-modal-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .reset-modal-actions .entry-submit,
+        .reset-modal-actions .entry-secondary {
+            flex: 1;
+            min-height: 44px;
+            font-size: 14px;
+        }
+        .reset-status {
+            font-size: 13px;
+            min-height: 20px;
+            margin-top: 12px;
+            text-align: center;
+            transition: color 0.2s ease;
+        }
+        .reset-status.error { color: #ff6b6b; }
+        .reset-status.success { color: #51cf66; }
+
+        /* ── Route Navigation Panel (AR-style) ── */
+        .avatar-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+        }
+        .avatar-section.map-active .avatar-content {
+            display: none;
+        }
+        .route-map-panel {
+            display: none;
+            position: absolute;
+            inset: 0;
+            flex-direction: column;
+            z-index: 10;
+            padding: 0;
+            background: #080c14;
+        }
+        .avatar-section.map-active .route-map-panel {
+            display: flex;
+        }
+        /* Nav header */
+        .nav-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            background: linear-gradient(135deg, #0a1628 0%, #0d1f3c 100%);
+            border-bottom: 1px solid rgba(59,130,246,0.2);
+            flex-shrink: 0;
+        }
+        .nav-header-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .nav-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #3b82f6, #06b6d4);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+        .nav-route-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: #e2e8f0;
+            letter-spacing: 0.5px;
+        }
+        .nav-route-tag {
+            font-size: 11px;
+            color: #60a5fa;
+            margin-top: 2px;
+        }
+        .nav-close-btn {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: #94a3b8;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+        .nav-close-btn:hover {
+            background: rgba(255,255,255,0.12);
+            color: #e2e8f0;
+        }
+        /* Map area */
+        .nav-map-area {
+            flex: 1;
+            min-height: 0;
+            position: relative;
+            background: #0a0e18;
+        }
+        .nav-map-area .leaflet-container {
+            width: 100%;
+            height: 100%;
+            background: #0a0e18;
+        }
+        /* Floating direction overlay on map */
+        .nav-direction-overlay {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            right: 12px;
+            z-index: 500;
+            pointer-events: none;
+        }
+        .nav-next-card {
+            background: linear-gradient(135deg, rgba(30,64,175,0.92), rgba(29,78,216,0.88));
+            backdrop-filter: blur(12px);
+            border-radius: 14px;
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.5), 0 0 20px rgba(59,130,246,0.15);
+            pointer-events: auto;
+        }
+        .nav-arrow-icon {
+            width: 44px;
+            height: 44px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .nav-arrow-icon svg {
+            width: 24px;
+            height: 24px;
+            fill: none;
+            stroke: #93c5fd;
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        .nav-next-text {
+            flex: 1;
+        }
+        .nav-next-action {
+            font-size: 17px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 2px;
+        }
+        .nav-next-dest {
+            font-size: 12px;
+            color: #93c5fd;
+        }
+        .nav-next-dist {
+            font-size: 13px;
+            font-weight: 600;
+            color: #60a5fa;
+            text-align: right;
+            white-space: nowrap;
+        }
+        /* Step list below map */
+        .nav-steps-panel {
+            flex-shrink: 0;
+            max-height: 200px;
+            overflow-y: auto;
+            background: linear-gradient(180deg, #0c1526 0%, #080c14 100%);
+            border-top: 1px solid rgba(59,130,246,0.15);
+            padding: 10px 0;
+        }
+        .nav-steps-panel::-webkit-scrollbar { width: 4px; }
+        .nav-steps-panel::-webkit-scrollbar-thumb { background: rgba(59,130,246,0.3); border-radius: 4px; }
+        .nav-step-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 16px;
+            transition: background 0.15s;
+            cursor: pointer;
+        }
+        .nav-step-item:hover {
+            background: rgba(59,130,246,0.12);
+        }
+        .nav-step-num {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+            flex-shrink: 0;
+            background: linear-gradient(135deg, #1e40af, #3b82f6);
+            color: #fff;
+            box-shadow: 0 0 10px rgba(59,130,246,0.3);
+        }
+        .nav-step-item:last-child .nav-step-num {
+            background: linear-gradient(135deg, #059669, #10b981);
+            box-shadow: 0 0 10px rgba(16,185,129,0.3);
+        }
+        .nav-step-connector {
+            width: 2px;
+            height: 16px;
+            background: rgba(59,130,246,0.3);
+            margin-left: 29px;
+            position: relative;
+        }
+        .nav-step-connector::after {
+            content: "▼";
+            position: absolute;
+            bottom: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 7px;
+            color: rgba(59,130,246,0.5);
+        }
+        .nav-step-info {
+            flex: 1;
+            min-width: 0;
+        }
+        .nav-step-name {
+            font-size: 13px;
+            color: #e2e8f0;
+            font-weight: 500;
+        }
+        .nav-step-dir {
+            font-size: 11px;
+            color: #60a5fa;
+            margin-top: 1px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .nav-step-dir svg {
+            width: 12px;
+            height: 12px;
+            fill: none;
+            stroke: #60a5fa;
+            stroke-width: 2;
+        }
+        .nav-step-dist {
+            font-size: 12px;
+            color: #64748b;
+            white-space: nowrap;
+        }
+        /* Bottom control bar */
+        .nav-bottom-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            background: linear-gradient(135deg, #0a1628 0%, #0d1f3c 100%);
+            border-top: 1px solid rgba(59,130,246,0.2);
+            flex-shrink: 0;
+        }
+        .nav-summary {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .nav-summary-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .nav-summary-val {
+            font-size: 18px;
+            font-weight: 700;
+            color: #60a5fa;
+        }
+        .nav-summary-label {
+            font-size: 11px;
+            color: #64748b;
+            margin-top: 1px;
+        }
+        .nav-summary-divider {
+            width: 1px;
+            height: 28px;
+            background: rgba(255,255,255,0.1);
+        }
+        .nav-exit-btn {
+            background: rgba(239,68,68,0.12);
+            border: 1px solid rgba(239,68,68,0.3);
+            color: #f87171;
+            padding: 8px 18px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .nav-exit-btn:hover {
+            background: rgba(239,68,68,0.2);
+            color: #fca5a5;
+        }
+        .nav-exit-btn svg {
+            width: 14px;
+            height: 14px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+        }
+        /* Leaflet popup override for dark nav theme */
+        .leaflet-popup-content-wrapper {
+            background: rgba(10, 22, 40, 0.95) !important;
+            color: #e2e8f0 !important;
+            border: 1px solid rgba(59,130,246,0.3) !important;
+            border-radius: 10px !important;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6) !important;
+        }
+        .leaflet-popup-content {
+            margin: 10px 14px !important;
+            font-size: 13px !important;
+            line-height: 1.5 !important;
+        }
+        .leaflet-popup-content .spot-name {
+            color: #60a5fa;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        .leaflet-popup-content .spot-index {
+            color: #94a3b8;
+            font-size: 12px;
+            margin-bottom: 2px;
+        }
+        .leaflet-popup-tip {
+            background: rgba(10, 22, 40, 0.95) !important;
+        }
+
+        /* ── AR Location View ── */
+        .ar-spot-view {
+            display: none;
+            position: absolute;
+            inset: 0;
+            flex-direction: column;
+            z-index: 20;
+            background: #080c14;
+            overflow: hidden;
+        }
+        .ar-spot-view.active {
+            display: flex;
+        }
+        /* AR scene background (simulated camera view) */
+        .ar-scene {
+            flex: 1;
+            min-height: 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .ar-scene-bg {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 30% 60%, rgba(59,130,246,0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 40%, rgba(16,185,129,0.06) 0%, transparent 50%),
+                linear-gradient(180deg, #0c1a2e 0%, #0a1628 30%, #071018 100%);
+        }
+        /* Horizon line */
+        .ar-horizon {
+            position: absolute;
+            top: 38%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent 0%, rgba(59,130,246,0.15) 20%, rgba(59,130,246,0.25) 50%, rgba(59,130,246,0.15) 80%, transparent 100%);
+        }
+        /* Ground perspective grid */
+        .ar-ground-grid {
+            position: absolute;
+            bottom: 0;
+            left: -20%;
+            right: -20%;
+            height: 62%;
+            background:
+                repeating-linear-gradient(90deg, rgba(59,130,246,0.06) 0px, transparent 1px, transparent 60px),
+                repeating-linear-gradient(0deg, rgba(59,130,246,0.04) 0px, transparent 1px, transparent 40px);
+            transform: perspective(400px) rotateX(55deg);
+            transform-origin: top center;
+        }
+        /* AR location pin */
+        .ar-location-pin {
+            position: absolute;
+            top: 32%;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: arPinFloat 3s ease-in-out infinite;
+        }
+        @keyframes arPinFloat {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-8px); }
+        }
+        .ar-pin-marker {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, #3b82f6, #06b6d4);
+            border-radius: 50% 50% 50% 0;
+            transform: rotate(-45deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 30px rgba(59,130,246,0.4), 0 8px 20px rgba(0,0,0,0.3);
+        }
+        .ar-pin-marker svg {
+            transform: rotate(45deg);
+            width: 24px;
+            height: 24px;
+            fill: none;
+            stroke: #fff;
+            stroke-width: 2;
+        }
+        .ar-pin-pulse {
+            width: 40px;
+            height: 10px;
+            background: radial-gradient(ellipse, rgba(59,130,246,0.3) 0%, transparent 70%);
+            border-radius: 50%;
+            margin-top: 6px;
+            animation: arPulseShadow 3s ease-in-out infinite;
+        }
+        @keyframes arPulseShadow {
+            0%, 100% { transform: scale(1); opacity: 0.6; }
+            50% { transform: scale(1.3); opacity: 0.3; }
+        }
+        /* AR floating info panels */
+        .ar-info-card {
+            position: absolute;
+            background: linear-gradient(135deg, rgba(15,23,42,0.88), rgba(30,41,59,0.82));
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(59,130,246,0.25);
+            border-radius: 12px;
+            padding: 12px 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+            max-width: 200px;
+        }
+        .ar-info-card.card-top-left {
+            top: 14%;
+            left: 8%;
+        }
+        .ar-info-card.card-top-right {
+            top: 10%;
+            right: 8%;
+        }
+        .ar-info-card.card-mid-left {
+            top: 44%;
+            left: 5%;
+        }
+        .ar-card-label {
+            font-size: 10px;
+            color: #60a5fa;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .ar-card-label::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            background: #3b82f6;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 6px #3b82f6;
+        }
+        .ar-card-value {
+            font-size: 14px;
+            color: #e2e8f0;
+            font-weight: 600;
+        }
+        .ar-card-sub {
+            font-size: 11px;
+            color: #94a3b8;
+            margin-top: 2px;
+        }
+        /* Compass */
+        .ar-compass {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: rgba(15,23,42,0.8);
+            border: 1px solid rgba(59,130,246,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.4);
+        }
+        .ar-compass-inner {
+            width: 36px;
+            height: 36px;
+            position: relative;
+        }
+        .ar-compass-n {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 10px;
+            font-weight: 700;
+            color: #f87171;
+        }
+        .ar-compass-needle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 2px;
+            height: 28px;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(180deg, #f87171 50%, #94a3b8 50%);
+            border-radius: 2px;
+        }
+        .ar-compass-dot {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 6px;
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+        }
+        /* AR spot name banner */
+        .ar-spot-banner {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(180deg, transparent 0%, rgba(8,12,20,0.7) 20%, rgba(8,12,20,0.95) 100%);
+            padding: 60px 20px 16px;
+        }
+        .ar-banner-name {
+            font-size: 26px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 4px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+        .ar-banner-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 12px;
+            color: #94a3b8;
+        }
+        .ar-banner-tag {
+            background: rgba(59,130,246,0.15);
+            color: #60a5fa;
+            padding: 2px 10px;
+            border-radius: 10px;
+            font-size: 11px;
+        }
+        /* AR detail panel (bottom scrollable) */
+        .ar-detail-panel {
+            flex-shrink: 0;
+            max-height: 220px;
+            overflow-y: auto;
+            background: linear-gradient(180deg, #0c1526, #080c14);
+            border-top: 1px solid rgba(59,130,246,0.15);
+            padding: 16px;
+        }
+        .ar-detail-panel::-webkit-scrollbar { width: 4px; }
+        .ar-detail-panel::-webkit-scrollbar-thumb { background: rgba(59,130,246,0.3); border-radius: 4px; }
+        .ar-desc-text {
+            font-size: 13px;
+            color: #cbd5e1;
+            line-height: 1.7;
+            margin-bottom: 14px;
+        }
+        .ar-highlights {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+        .ar-highlight-tag {
+            background: rgba(16,185,129,0.1);
+            border: 1px solid rgba(16,185,129,0.25);
+            color: #34d399;
+            padding: 4px 12px;
+            border-radius: 14px;
+            font-size: 12px;
+        }
+        .ar-detail-row {
+            display: flex;
+            gap: 20px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+        .ar-detail-cell {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .ar-detail-cell .label {
+            font-size: 11px;
+            color: #64748b;
+        }
+        .ar-detail-cell .value {
+            font-size: 13px;
+            color: #e2e8f0;
+            font-weight: 500;
+        }
+        /* AR back button */
+        .ar-back-btn {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            z-index: 30;
+            background: rgba(15,23,42,0.8);
+            border: 1px solid rgba(59,130,246,0.25);
+            color: #94a3b8;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+        }
+        .ar-back-btn:hover {
+            background: rgba(30,41,59,0.9);
+            color: #e2e8f0;
+        }
+        .ar-back-btn svg {
+            width: 18px;
+            height: 18px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        /* Scan lines overlay for AR effect */
+        .ar-scanlines {
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent 0px,
+                transparent 3px,
+                rgba(59,130,246,0.015) 3px,
+                rgba(59,130,246,0.015) 4px
+            );
+            pointer-events: none;
+            z-index: 5;
+        }
+        /* AR crosshair center */
+        .ar-crosshair {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            pointer-events: none;
+            opacity: 0.25;
+        }
+        .ar-crosshair::before,
+        .ar-crosshair::after {
+            content: "";
+            position: absolute;
+            background: #60a5fa;
+        }
+        .ar-crosshair::before {
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            transform: translateY(-50%);
+        }
+        .ar-crosshair::after {
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            transform: translateX(-50%);
+        }
+
+        /* ── AR Street-Level Navigation ── */
+        .ar-street-view {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            z-index: 2;
+        }
+        /* Sky gradient */
+        .ar-sky {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 42%;
+            background: linear-gradient(180deg,
+                #0c1929 0%,
+                #111d30 40%,
+                #162640 70%,
+                #1a3050 100%
+            );
+        }
+        .ar-sky-glow {
+            position: absolute;
+            top: 15%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 80px;
+            background: radial-gradient(ellipse, rgba(59,130,246,0.12) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        /* Road surface with perspective */
+        .ar-road {
+            position: absolute;
+            bottom: 0;
+            left: -15%;
+            right: -15%;
+            height: 62%;
+            background: linear-gradient(180deg,
+                #1a2436 0%,
+                #1e293b 20%,
+                #263245 60%,
+                #2d3a4f 100%
+            );
+            transform: perspective(500px) rotateX(45deg);
+            transform-origin: top center;
+        }
+        /* Road surface texture */
+        .ar-road::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                repeating-linear-gradient(0deg,
+                    transparent 0px,
+                    transparent 18px,
+                    rgba(255,255,255,0.015) 18px,
+                    rgba(255,255,255,0.015) 19px
+                );
+        }
+        /* Lane markings */
+        .ar-lane-center {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 3px;
+            height: 100%;
+            transform: translateX(-50%);
+            background: repeating-linear-gradient(180deg,
+                rgba(255,255,255,0.35) 0px,
+                rgba(255,255,255,0.35) 20px,
+                transparent 20px,
+                transparent 40px
+            );
+        }
+        .ar-lane-left,
+        .ar-lane-right {
+            position: absolute;
+            bottom: 0;
+            width: 2px;
+            height: 100%;
+            background: rgba(255,255,255,0.12);
+        }
+        .ar-lane-left { left: 25%; }
+        .ar-lane-right { right: 25%; }
+        /* Road edge lines (yellow curbs) */
+        .ar-road-edge-l,
+        .ar-road-edge-r {
+            position: absolute;
+            bottom: 0;
+            width: 3px;
+            height: 100%;
+            background: rgba(250,204,21,0.25);
+        }
+        .ar-road-edge-l { left: 5%; }
+        .ar-road-edge-r { right: 5%; }
+        /* Side buildings/environment silhouettes */
+        .ar-building-left,
+        .ar-building-right {
+            position: absolute;
+            bottom: 38%;
+            width: 25%;
+            height: 30%;
+        }
+        .ar-building-left {
+            left: 0;
+            background: linear-gradient(90deg,
+                rgba(15,23,42,0.9) 0%,
+                rgba(15,23,42,0.7) 50%,
+                transparent 100%
+            );
+        }
+        .ar-building-right {
+            right: 0;
+            background: linear-gradient(-90deg,
+                rgba(15,23,42,0.9) 0%,
+                rgba(15,23,42,0.7) 50%,
+                transparent 100%
+            );
+        }
+        .ar-building-left::before,
+        .ar-building-right::before {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            width: 60%;
+            height: 70%;
+            background: rgba(20,30,48,0.6);
+            border-radius: 2px 2px 0 0;
+        }
+        .ar-building-left::before { left: 10%; }
+        .ar-building-right::before { right: 10%; }
+        /* Blue direction chevrons on road */
+        .ar-road-arrow {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            z-index: 3;
+            filter: drop-shadow(0 0 8px rgba(59,130,246,0.5));
+        }
+        .ar-road-arrow.chevron-1 { bottom: 55%; }
+        .ar-road-arrow.chevron-2 { bottom: 42%; }
+        .ar-road-arrow.chevron-3 { bottom: 28%; }
+        .ar-chevron {
+            width: 0;
+            height: 0;
+            border-left: 18px solid transparent;
+            border-right: 18px solid transparent;
+            border-bottom: 22px solid #3b82f6;
+            opacity: 0.85;
+        }
+        .ar-road-arrow.chevron-2 .ar-chevron {
+            border-left-width: 24px;
+            border-right-width: 24px;
+            border-bottom-width: 28px;
+            opacity: 0.7;
+        }
+        .ar-road-arrow.chevron-3 .ar-chevron {
+            border-left-width: 32px;
+            border-right-width: 32px;
+            border-bottom-width: 36px;
+            opacity: 0.55;
+        }
+        .ar-chevron-double {
+            margin-top: -8px;
+        }
+        /* Direction instruction banner */
+        .ar-dir-banner {
+            position: absolute;
+            top: 10%;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, rgba(30,64,175,0.92), rgba(37,99,235,0.88));
+            backdrop-filter: blur(12px);
+            padding: 12px 28px;
+            border-radius: 12px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.4), 0 0 30px rgba(59,130,246,0.15);
+            white-space: nowrap;
+        }
+        .ar-dir-arrow-icon {
+            width: 38px;
+            height: 38px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .ar-dir-arrow-icon svg {
+            width: 22px;
+            height: 22px;
+            fill: none;
+            stroke: #fff;
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        .ar-dir-text {
+            font-size: 22px;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 1px;
+        }
+        .ar-dir-sub {
+            font-size: 12px;
+            color: #93c5fd;
+            margin-top: 1px;
+        }
+        /* Bottom mini nav panel */
+        .ar-mini-nav {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 10;
+            background: linear-gradient(180deg, transparent 0%, rgba(8,12,20,0.6) 15%, rgba(8,12,20,0.92) 40%);
+            padding: 40px 20px 14px;
+        }
+        .ar-mini-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .ar-mini-pin {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+            color: #fff;
+            flex-shrink: 0;
+            box-shadow: 0 2px 8px rgba(239,68,68,0.4);
+        }
+        .ar-mini-info {
+            flex: 1;
+            min-width: 0;
+        }
+        .ar-mini-dest {
+            font-size: 15px;
+            font-weight: 600;
+            color: #e2e8f0;
+        }
+        .ar-mini-dir {
+            font-size: 12px;
+            color: #60a5fa;
+            margin-top: 2px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .ar-mini-dir svg {
+            width: 12px;
+            height: 12px;
+            fill: none;
+            stroke: #60a5fa;
+            stroke-width: 2.5;
+        }
+        .ar-mini-badge {
+            background: linear-gradient(135deg, #2563eb, #3b82f6);
+            color: #fff;
+            padding: 6px 16px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            white-space: nowrap;
+            box-shadow: 0 2px 10px rgba(59,130,246,0.3);
+        }
+        .ar-mini-bottom-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 10px;
+            padding-top: 8px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+        }
+        .ar-mini-street {
+            font-size: 12px;
+            color: #64748b;
+        }
+        .ar-mini-dist-time {
+            font-size: 12px;
+            color: #94a3b8;
+            display: flex;
+            gap: 10px;
+        }
+        .ar-mini-dist-time span {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+        .ar-mini-dist-time svg {
+            width: 12px;
+            height: 12px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+        }
+        /* Vanishing point marker (destination in distance) */
+        .ar-vanish-marker {
+            position: absolute;
+            top: 36%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 4;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .ar-vanish-dot {
+            width: 12px;
+            height: 12px;
+            background: #ef4444;
+            border-radius: 50%;
+            box-shadow: 0 0 15px rgba(239,68,68,0.5), 0 0 30px rgba(239,68,68,0.2);
+            animation: vanishPulse 2s ease-in-out infinite;
+        }
+        .ar-vanish-label {
+            margin-top: 4px;
+            font-size: 10px;
+            color: #f87171;
+            background: rgba(0,0,0,0.5);
+            padding: 1px 6px;
+            border-radius: 4px;
+            white-space: nowrap;
+        }
+        @keyframes vanishPulse {
+            0%, 100% { box-shadow: 0 0 15px rgba(239,68,68,0.5), 0 0 30px rgba(239,68,68,0.2); }
+            50% { box-shadow: 0 0 20px rgba(239,68,68,0.7), 0 0 40px rgba(239,68,68,0.3); }
+        }
+    </style>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+
+<section class="entry-overlay" id="entryOverlay">
+    <div class="entry-shell">
+        <div class="entry-auth-pane">
+            <div class="entry-auth-wrap">
+                <div class="entry-auth-head">
+                    <div class="entry-auth-icon" aria-hidden="true">
+                        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="11" width="18" height="10" rx="2"></rect>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        </svg>
+                    </div>
+                    <h1>欢迎回来</h1>
+                    <p>请选择游客登录、游客注册或管理端登录，继续进入景区数字导览服务。</p>
+                </div>
+
+                <div class="entry-auth-card">
+                    <h2 class="entry-panel-title" id="entryPanelTitle">游客登录</h2>
+                    <p class="entry-panel-copy" id="entryPanelCopy">使用已注册的游客账号进入导览系统，继续提问景点讲解、路线推荐和服务信息。</p>
+
+                    <form class="entry-form" id="visitorEntryForm">
+                        <div class="entry-field">
+                            <label for="visitorAccountInput">游客账号</label>
+                            <input class="entry-input" id="visitorAccountInput" name="visitorAccount" placeholder="请输入游客账号" autocomplete="username">
+                        </div>
+                        <div class="entry-field">
+                            <label for="visitorPasswordInput">登录密码</label>
+                            <input class="entry-input" id="visitorPasswordInput" name="visitorPassword" type="password" placeholder="请输入密码" autocomplete="current-password">
+                        </div>
+                        <div class="entry-field hidden" id="visitorNameField">
+                            <label for="visitorNameInput">游客姓名</label>
+                            <input class="entry-input" id="visitorNameInput" name="visitorName" placeholder="请输入游客姓名" autocomplete="name">
+                        </div>
+                        <div class="entry-field hidden" id="visitorConfirmPasswordField">
+                            <label for="visitorConfirmPasswordInput">确认密码</label>
+                            <input class="entry-input" id="visitorConfirmPasswordInput" name="visitorConfirmPassword" type="password" placeholder="请再次输入密码" autocomplete="new-password">
+                        </div>
+                        <div class="entry-field hidden" id="visitorPhoneField">
+                            <label for="visitorPhoneInput">手机号（选填）</label>
+                            <input class="entry-input" id="visitorPhoneInput" name="visitorPhone" placeholder="用于演示接待登记" autocomplete="tel">
+                        </div>
+                        <div class="entry-meta-row" id="visitorLoginMeta">
+                            <label class="entry-check">
+                                <input type="checkbox" id="rememberVisitorCheck" checked>
+                                <span>记住游客账号</span>
+                            </label>
+                            <a class="entry-link" href="javascript:void(0)">忘记密码？</a>
+                        </div>
+                        <div class="entry-hint" id="visitorEntryHint">已有游客账号可直接登录，没有账号请切换到“游客注册”。</div>
+                        <button class="entry-submit" type="submit" id="visitorEntrySubmitBtn">登录进入导览</button>
+                        <div class="entry-status" id="visitorEntryStatus"></div>
+                    </form>
+
+                    <form class="entry-form hidden" id="adminEntryForm">
+                        <div class="entry-field">
+                            <label for="adminUsernameInput">管理员账号</label>
+                            <input class="entry-input" id="adminUsernameInput" name="adminUsername" value="admin" autocomplete="username">
+                        </div>
+                        <div class="entry-field">
+                            <label for="adminPasswordInput">管理员密码</label>
+                            <input class="entry-input" id="adminPasswordInput" name="adminPassword" type="password" value="admin123" autocomplete="current-password">
+                        </div>
+                        <div class="entry-meta-row">
+                            <span>演示账号：admin / admin123</span>
+                            <a class="entry-link" href="javascript:void(0)">需要授权支持</a>
+                        </div>
+                        <button class="entry-secondary" type="submit">登录管理端</button>
+                        <div class="entry-status" id="adminEntryStatus"></div>
+                    </form>
+
+                    <div class="entry-divider">其他方式</div>
+                    <div class="entry-actions-row">
+                        <button class="entry-ghost-btn" id="switchToRegisterBtn" type="button">游客注册</button>
+                        <button class="entry-ghost-btn" id="switchToAdminBtn" type="button">管理端</button>
+                        <button class="entry-ghost-btn hidden" id="switchToLoginBtn" type="button">游客登录</button>
+                    </div>
+                </div>
+
+                <div class="entry-footnote">登录即表示您同意景区数字导览服务的使用说明与隐私约定。</div>
+            </div>
+        </div>
+
+        <aside class="entry-showcase">
+            <div class="entry-showcase-content">
+                <h2>开启您的数字之旅</h2>
+                <p>进入景区数字人导览平台，获取讲解问答、路线推荐、知识维护和运营分析的一体化体验。</p>
+
+                <div class="entry-feature-list">
+                    <article class="entry-feature">
+                        <div class="entry-feature-icon">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3>快速高效</h3>
+                            <p>游客提问、路线推荐和数字人播报在一个界面内完成，减少切换成本。</p>
+                        </div>
+                    </article>
+
+                    <article class="entry-feature">
+                        <div class="entry-feature-icon">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="11" width="18" height="10" rx="2"></rect>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3>安全可靠</h3>
+                            <p>游客账号本地保存，后台账号走管理鉴权，分别服务游客体验和运营维护。</p>
+                        </div>
+                    </article>
+
+                    <article class="entry-feature">
+                        <div class="entry-feature-icon">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="9"></circle>
+                                <path d="M12 7v5l3 3"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3>全流程支持</h3>
+                            <p>从游客接待、景点讲解到知识库维护与数据看板，形成完整的演示闭环。</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </aside>
+    </div>
+</section>
+
+<div class="app-container hidden" id="visitorApp">
+    <div class="avatar-section" id="avatarSection">
+        <div class="avatar-content" id="avatarContent">
+            <div class="system-status">
+                <div class="status-dot"></div>
+                <span id="engineStatus">导览引擎待连接</span>
+            </div>
+
+            <div class="top-actions">
+                <button class="ghost-link-btn" id="switchEntryBtn" type="button">切换入口</button>
+                <a class="ghost-link" href="/admin">进入后台</a>
+            </div>
+
+            <div class="ai-orb-container" id="avatarBox">
+                <div class="orb-ring ring-1"></div>
+                <div class="orb-ring ring-2"></div>
+                <div class="orb-ring ring-3"></div>
+                <div class="orb-core" id="orbCore">◎</div>
+            </div>
+
+            <div class="avatar-info">
+                <h1 id="scenicName">智能景区导览系统</h1>
+                <p id="statusText">AWAITING INPUT</p>
+                <div class="scenic-copy" id="scenicDesc">正在连接景区知识库...</div>
+            </div>
+
+            <div class="interest-panel">
+                <div>
+                    <div class="panel-title">兴趣偏好</div>
+                    <div class="chip-row" id="interestChips"></div>
+                </div>
+                <div>
+                    <div class="panel-title">游览时长</div>
+                    <div class="chip-row" id="durationChips"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="route-map-panel" id="routeMapPanel">
+            <!-- Nav Header -->
+            <div class="nav-header">
+                <div class="nav-header-left">
+                    <div class="nav-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+                    </div>
+                    <div>
+                        <div class="nav-route-name" id="navRouteName">路线导航</div>
+                        <div class="nav-route-tag" id="navRouteTag">正在规划路线...</div>
+                    </div>
+                </div>
+                <button class="nav-close-btn" id="mapCloseBtn" title="关闭导航">✕</button>
+            </div>
+
+            <!-- Map Area with floating direction card -->
+            <div class="nav-map-area" id="navMapArea">
+                <div class="route-map-container" id="routeMapContainer"></div>
+                <div class="nav-direction-overlay" id="navDirectionOverlay">
+                    <div class="nav-next-card" id="navNextCard">
+                        <div class="nav-arrow-icon" id="navArrowIcon">
+                            <svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+                        </div>
+                        <div class="nav-next-text">
+                            <div class="nav-next-action" id="navNextAction">出发</div>
+                            <div class="nav-next-dest" id="navNextDest">前往第一个景点</div>
+                        </div>
+                        <div class="nav-next-dist" id="navNextDist">--</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step-by-step navigation list -->
+            <div class="nav-steps-panel" id="navStepsPanel"></div>
+
+            <!-- Bottom control bar -->
+            <div class="nav-bottom-bar">
+                <div class="nav-summary">
+                    <div class="nav-summary-item">
+                        <span class="nav-summary-val" id="navTotalStops">--</span>
+                        <span class="nav-summary-label">景点</span>
+                    </div>
+                    <div class="nav-summary-divider"></div>
+                    <div class="nav-summary-item">
+                        <span class="nav-summary-val" id="navTotalDist">--</span>
+                        <span class="nav-summary-label">预估距离</span>
+                    </div>
+                    <div class="nav-summary-divider"></div>
+                    <div class="nav-summary-item">
+                        <span class="nav-summary-val" id="navTotalTime">--</span>
+                        <span class="nav-summary-label">游览时长</span>
+                    </div>
+                </div>
+                <button class="nav-exit-btn" id="navExitBtn">
+                    <svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                    退出导航
+                </button>
+            </div>
+
+            <!-- AR Spot View Overlay -->
+            <div class="ar-spot-view" id="arSpotView">
+                <button class="ar-back-btn" id="arBackBtn" title="返回地图">
+                    <svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                </button>
+
+                <div class="ar-scene">
+                    <!-- Street-Level AR Navigation -->
+                    <div class="ar-street-view">
+                        <!-- Sky -->
+                        <div class="ar-sky"></div>
+                        <div class="ar-sky-glow"></div>
+
+                        <!-- Buildings silhouettes -->
+                        <div class="ar-building-left"></div>
+                        <div class="ar-building-right"></div>
+
+                        <!-- Road with perspective -->
+                        <div class="ar-road">
+                            <div class="ar-lane-center"></div>
+                            <div class="ar-lane-left"></div>
+                            <div class="ar-lane-right"></div>
+                            <div class="ar-road-edge-l"></div>
+                            <div class="ar-road-edge-r"></div>
+                        </div>
+
+                        <!-- Blue direction chevrons on road -->
+                        <div class="ar-road-arrow chevron-1">
+                            <div class="ar-chevron"></div>
+                            <div class="ar-chevron ar-chevron-double"></div>
+                        </div>
+                        <div class="ar-road-arrow chevron-2">
+                            <div class="ar-chevron"></div>
+                            <div class="ar-chevron ar-chevron-double"></div>
+                        </div>
+                        <div class="ar-road-arrow chevron-3">
+                            <div class="ar-chevron"></div>
+                            <div class="ar-chevron ar-chevron-double"></div>
+                        </div>
+
+                        <!-- Vanishing point destination marker -->
+                        <div class="ar-vanish-marker" id="arVanishMarker">
+                            <div class="ar-vanish-dot"></div>
+                            <div class="ar-vanish-label" id="arVanishLabel">目的地</div>
+                        </div>
+
+                        <!-- Direction instruction banner -->
+                        <div class="ar-dir-banner" id="arDirBanner">
+                            <div class="ar-dir-arrow-icon" id="arDirArrowIcon">
+                                <svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+                            </div>
+                            <div>
+                                <div class="ar-dir-text" id="arDirText">直行</div>
+                                <div class="ar-dir-sub" id="arDirSub">前往下一个景点</div>
+                            </div>
+                        </div>
+
+                        <!-- Bottom mini navigation panel -->
+                        <div class="ar-mini-nav">
+                            <div class="ar-mini-row">
+                                <div class="ar-mini-pin" id="arMiniPin">1</div>
+                                <div class="ar-mini-info">
+                                    <div class="ar-mini-dest" id="arMiniDest">--</div>
+                                    <div class="ar-mini-dir" id="arMiniDir">
+                                        <svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+                                        <span id="arMiniDirText">--</span>
+                                    </div>
+                                </div>
+                                <div class="ar-mini-badge" id="arMiniBadge">--</div>
+                            </div>
+                            <div class="ar-mini-bottom-row">
+                                <div class="ar-mini-street" id="arMiniStreet">--</div>
+                                <div class="ar-mini-dist-time">
+                                    <span>
+                                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>
+                                        <span id="arMiniDist">--</span>
+                                    </span>
+                                    <span>
+                                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+                                        <span id="arMiniTime">--</span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Compass (always visible) -->
+                    <div class="ar-compass">
+                        <div class="ar-compass-inner">
+                            <span class="ar-compass-n">N</span>
+                            <div class="ar-compass-needle"></div>
+                            <div class="ar-compass-dot"></div>
+                        </div>
+                    </div>
+
+                    <!-- Floating Info Cards (overlaid on street view) -->
+                    <div class="ar-info-card card-top-right" id="arCardVisit">
+                        <div class="ar-card-label">建议游览</div>
+                        <div class="ar-card-value" id="arSpotVisitTime">--</div>
+                        <div class="ar-card-sub" id="arSpotSeason">--</div>
+                    </div>
+                    <div class="ar-info-card card-top-left" id="arCardCategory">
+                        <div class="ar-card-label">景点类型</div>
+                        <div class="ar-card-value" id="arSpotCategory">--</div>
+                        <div class="ar-card-sub" id="arSpotEra">--</div>
+                    </div>
+
+                    <div class="ar-scanlines"></div>
+                </div>
+
+                <!-- Detail Panel -->
+                <div class="ar-detail-panel">
+                    <div class="ar-desc-text" id="arSpotDesc">--</div>
+                    <div class="ar-highlights" id="arSpotHighlights"></div>
+                    <div class="ar-detail-row">
+                        <div class="ar-detail-cell">
+                            <span class="label">最佳季节</span>
+                            <span class="value" id="arDetailSeason">--</span>
+                        </div>
+                        <div class="ar-detail-cell">
+                            <span class="label">建议时长</span>
+                            <span class="value" id="arDetailTime">--</span>
+                        </div>
+                        <div class="ar-detail-cell">
+                            <span class="label">景点类型</span>
+                            <span class="value" id="arDetailCategory">--</span>
+                        </div>
+                        <div class="ar-detail-cell">
+                            <span class="label">历史年代</span>
+                            <span class="value" id="arDetailEra">--</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="interaction-section">
+        <div class="chat-window" id="chatWindow"></div>
+
+        <div class="input-wrapper">
+            <div class="meta-row">
+                <div id="sessionText">会话未建立</div>
+                <div id="avatarInfoText">导览员待命中</div>
+            </div>
+
+            <div class="quick-chips" id="quickChips"></div>
+
+            <div class="input-box">
+                <button class="btn-voice" id="btnVoice" title="语音输入">🎙</button>
+                <button class="btn-stop" id="btnStop" title="打断播报">■</button>
+                <input type="text" id="userInput" placeholder="输入您的问题..." autocomplete="off">
+                <button class="btn-send" id="sendBtn">
+                    <span>发送</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Forgot Password Modal -->
+<div class="reset-modal-overlay" id="resetModalOverlay">
+    <div class="reset-modal">
+        <div class="reset-modal-title">重置密码</div>
+        <div class="reset-modal-desc">请输入注册时使用的游客账号和手机号进行身份验证，验证通过后可设置新密码。</div>
+        <form class="entry-form" id="resetPasswordForm" autocomplete="off">
+            <div class="entry-field">
+                <label for="resetAccountInput">游客账号</label>
+                <input class="entry-input" id="resetAccountInput" name="resetAccount" placeholder="请输入游客账号">
+            </div>
+            <div class="entry-field">
+                <label for="resetPhoneInput">注册手机号</label>
+                <input class="entry-input" id="resetPhoneInput" name="resetPhone" placeholder="请输入注册时填写的手机号">
+            </div>
+            <div class="entry-field">
+                <label for="resetNewPasswordInput">新密码</label>
+                <input class="entry-input" id="resetNewPasswordInput" name="resetNewPassword" type="password" placeholder="至少 4 位" autocomplete="new-password">
+            </div>
+            <div class="entry-field">
+                <label for="resetConfirmPasswordInput">确认新密码</label>
+                <input class="entry-input" id="resetConfirmPasswordInput" name="resetConfirmPassword" type="password" placeholder="请再次输入新密码" autocomplete="new-password">
+            </div>
+            <div class="reset-modal-actions">
+                <button class="entry-submit" type="submit">确认重置</button>
+                <button class="entry-secondary" type="button" id="resetModalCancelBtn">取消</button>
+            </div>
+            <div class="reset-status" id="resetStatus"></div>
+        </form>
+    </div>
+</div>
+
+<script src="/visitor.js" defer></script>
+</body>
+</html>
