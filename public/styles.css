@@ -68,7 +68,7 @@ textarea {
 
 .shell-side,
 .admin-side {
-  padding: 28px 24px;
+  padding: 18px 16px;
   border-right: 1px solid var(--line);
   background: rgba(255, 255, 255, 0.75);
   backdrop-filter: blur(12px);
@@ -76,13 +76,13 @@ textarea {
 
 .visitor-main,
 .admin-main {
-  padding: 24px;
+  padding: 16px;
 }
 
 .visitor-main {
   display: grid;
   grid-template-columns: minmax(340px, 520px) minmax(360px, 1fr);
-  gap: 20px;
+  gap: 8px;
 }
 
 .brand-block h1,
@@ -123,7 +123,7 @@ textarea {
 .login-panel,
 .stage-panel,
 .chat-panel {
-  padding: 18px;
+  padding: 14px;
 }
 
 .stage-panel,
@@ -137,8 +137,8 @@ textarea {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 16px;
+  gap: 8px;
+  margin-bottom: 10px;
 }
 
 .section-head.compact {
@@ -172,7 +172,7 @@ textarea {
 .duration-group {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
 }
 
 .chip,
@@ -209,7 +209,7 @@ textarea {
 .metric-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  gap: 8px;
 }
 
 .metric-card {
@@ -404,7 +404,7 @@ textarea {
   max-height: calc(100vh - 260px);
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
   padding-right: 4px;
 }
 
@@ -435,14 +435,14 @@ textarea {
 
 .composer {
   display: grid;
-  gap: 12px;
+  gap: 8px;
 }
 
 .composer-actions,
 .form-actions {
   display: flex;
   justify-content: flex-end;
-  gap: 10px;
+  gap: 8px;
   flex-wrap: wrap;
 }
 
@@ -487,7 +487,7 @@ textarea {
 .login-form,
 .editor-panel {
   display: grid;
-  gap: 12px;
+  gap: 8px;
 }
 
 .login-form label,
@@ -503,7 +503,7 @@ textarea {
 
 .admin-nav {
   display: grid;
-  gap: 10px;
+  gap: 8px;
   margin: 24px 0;
 }
 
@@ -532,7 +532,7 @@ textarea {
 .upload-bar {
   display: grid;
   grid-template-columns: 180px minmax(0, 1fr) 140px;
-  gap: 12px;
+  gap: 8px;
   align-items: center;
 }
 
@@ -540,7 +540,7 @@ textarea {
 .table-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 110px 150px;
-  gap: 12px;
+  gap: 8px;
   align-items: center;
 }
 
@@ -589,7 +589,7 @@ textarea {
 .suggestion-list,
 .preset-grid {
   display: grid;
-  gap: 12px;
+  gap: 8px;
 }
 
 .document-item,

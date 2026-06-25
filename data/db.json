@@ -4,7 +4,28 @@
     "tagline": "AI数字人导览演示系统",
     "city": "浙江杭州",
     "supportHours": "7×24",
-    "description": "面向景区导览演示的本地运行版，覆盖游客交互、路线推荐、知识库维护与运营分析。"
+    "description": "面向景区导览演示的本地运行版，覆盖游客交互、路线推荐、知识库维护与运营分析。",
+    "location": {
+      "city": "杭州",
+      "latitude": 30.2421,
+      "longitude": 120.1485
+    },
+    "quickQuestions": [
+      "西湖十景有哪些？分别在哪里？",
+      "只有半天时间，怎么逛最经典？",
+      "雷峰塔和白蛇传有什么故事？",
+      "西湖要门票吗？怎么买最划算？",
+      "想拍出好看的西湖照片，推荐去哪？",
+      "断桥残雪为什么叫\"断桥\"？真的断了吗？",
+      "带小孩来玩，推荐什么路线？",
+      "今天天气怎么样，适合游西湖吗？"
+    ],
+    "welcomeMessage": "欢迎来到杭州西湖风景名胜区！我是您的AI数字导览员\"贾维斯\"，有什么可以帮您的？",
+    "languages": [
+      "zh-CN",
+      "en"
+    ],
+    "defaultLanguage": "zh-CN"
   },
   "adminUsers": [
     {
@@ -39,6 +60,39 @@
       "updatedAt": "2026-06-04T10:43:16.587Z",
       "passwordSalt": "232a95c3840eb9936e6d1f2abcd542f4",
       "passwordHash": "fd04fb92c1f4c896e8fe9f646d8618efb3f3c5ce527b61bd24bf17fbddc44bf560c23c4eb3dcbc1de9ea89db104f280cad8486b31b2c8b1a3c594c1c5cf77758"
+    },
+    {
+      "id": "admin-4a1d4cc1",
+      "username": "editor_1781155866582",
+      "displayName": "Editor Tester",
+      "role": "editor",
+      "status": "active",
+      "createdAt": "2026-06-11T05:31:06.584Z",
+      "updatedAt": "2026-06-11T05:31:06.584Z",
+      "passwordSalt": "a0a6447584505530bbad1597d6a60c01",
+      "passwordHash": "45a265a5697cc5b07ee090568660d330b6339f462df5c3bb8a99a3c459b4450da9d672bcb11116854703b922bd1b983283ae69854d1d49a041f91dcd5fd13955"
+    },
+    {
+      "id": "admin-27f4c309",
+      "username": "editor_1781588357385",
+      "displayName": "Editor Tester",
+      "role": "editor",
+      "status": "active",
+      "createdAt": "2026-06-16T05:39:17.387Z",
+      "updatedAt": "2026-06-16T05:39:17.387Z",
+      "passwordSalt": "f8a7591003bc72fc57a16ffb2b75aa37",
+      "passwordHash": "ffe7d82367767111601096dc0c96f44386cac8f1490c229016a19a1687666519f17619e848e9afe819511cf62cec7be95a97a0f3525d527d4167391e61bfa08f"
+    },
+    {
+      "id": "admin-3622108c",
+      "username": "editor_1781588470331",
+      "displayName": "Editor Tester",
+      "role": "editor",
+      "status": "active",
+      "createdAt": "2026-06-16T05:41:10.333Z",
+      "updatedAt": "2026-06-16T05:41:10.333Z",
+      "passwordSalt": "b252793966bf793b08a6ae1f9db3cb07",
+      "passwordHash": "7017bab53df1f9cd00395ea0a462e4f6d787baa0e621a512446cf411a1f4e6c91487cbd44ad7c7b6fffa65cae8461b848dd4ca17f3ff7f4edb57337f33627184"
     }
   ],
   "visitors": [
@@ -539,6 +593,897 @@
       "sessionId": "session-e095dbdb",
       "ipAddress": "::1",
       "createdAt": "2026-06-05T12:54:16.236Z"
+    },
+    {
+      "id": "visit-7413be92",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-f52cc950",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-06T07:45:37.428Z"
+    },
+    {
+      "id": "visit-319d74d7",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-7bb84b5e",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-09T08:44:24.165Z"
+    },
+    {
+      "id": "visit-6d3d1af5",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-aec20790",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-09T08:55:05.067Z"
+    },
+    {
+      "id": "visit-dba8f30e",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-7a802917",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-09T09:04:03.770Z"
+    },
+    {
+      "id": "visit-52ec648f",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-14856765",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-09T09:15:18.540Z"
+    },
+    {
+      "id": "visit-6ea805b4",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-2525fc9d",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-09T09:15:31.417Z"
+    },
+    {
+      "id": "visit-d8e00ad3",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-62108715",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-09T09:20:35.870Z"
+    },
+    {
+      "id": "visit-b4b2dc8d",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-1cd55d2f",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-09T09:24:12.551Z"
+    },
+    {
+      "id": "visit-f45b6179",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-ed8841aa",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-09T09:27:48.264Z"
+    },
+    {
+      "id": "visit-051fff76",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-c6f4ec8d",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-09T09:31:17.201Z"
+    },
+    {
+      "id": "visit-627df70d",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-941c6d55",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-09T09:31:55.476Z"
+    },
+    {
+      "id": "visit-c2c2c271",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-d4338835",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-09T11:13:32.542Z"
+    },
+    {
+      "id": "visit-3f088dc6",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-b8b5a438",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-09T11:13:40.512Z"
+    },
+    {
+      "id": "visit-0d8a676d",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-1817eee9",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-09T12:09:15.181Z"
+    },
+    {
+      "id": "visit-f5eb9a45",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-9b6bb046",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-09T12:15:41.212Z"
+    },
+    {
+      "id": "visit-25215d69",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-b8fbffbd",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-09T12:24:57.549Z"
+    },
+    {
+      "id": "visit-224c87f7",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-53b8e0a2",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-09T12:26:47.538Z"
+    },
+    {
+      "id": "visit-cb8b279f",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-bbde3f27",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-09T12:32:31.944Z"
+    },
+    {
+      "id": "visit-2339cef2",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-51579893",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-09T12:36:30.490Z"
+    },
+    {
+      "id": "visit-510ebc20",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-13546877",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-09T12:43:51.700Z"
+    },
+    {
+      "id": "visit-0863d719",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-8aedb642",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-09T12:55:25.482Z"
+    },
+    {
+      "id": "visit-68567d16",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-d771c740",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-09T13:11:39.518Z"
+    },
+    {
+      "id": "visit-5d1954fa",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-53c6d742",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-09T13:15:58.034Z"
+    },
+    {
+      "id": "visit-94ac2e37",
+      "visitorUserId": "visitor-user-e868ad8b",
+      "account": "test_visitor_001",
+      "name": "测试游客",
+      "sessionId": "session-fa13c414",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-10T08:16:23.268Z"
+    },
+    {
+      "id": "visit-abd4ec73",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-73067098",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-10T12:29:10.246Z"
+    },
+    {
+      "id": "visit-eab65274",
+      "visitorUserId": "visitor-user-bde3b365",
+      "account": "test123",
+      "name": "测试游客",
+      "sessionId": "session-6d99a78c",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-10T12:58:53.835Z"
+    },
+    {
+      "id": "visit-5f052c72",
+      "visitorUserId": "visitor-user-cd1adebb",
+      "account": "visitor_1781155866468",
+      "name": "Test Visitor",
+      "sessionId": "session-76dd181e",
+      "ipAddress": "::ffff:127.0.0.1",
+      "createdAt": "2026-06-11T05:31:06.502Z"
+    },
+    {
+      "id": "visit-80b541d6",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-a1f528a9",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-11T05:37:33.832Z"
+    },
+    {
+      "id": "visit-d386dddf",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-6683a743",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-11T05:38:41.139Z"
+    },
+    {
+      "id": "visit-15fcb553",
+      "visitorUserId": "visitor-user-bde3b365",
+      "account": "test123",
+      "name": "测试游客",
+      "sessionId": "session-1a6179a1",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-11T05:46:41.430Z"
+    },
+    {
+      "id": "visit-bd2d22e7",
+      "visitorUserId": "visitor-user-bde3b365",
+      "account": "test123",
+      "name": "测试游客",
+      "sessionId": "session-ae1818da",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-11T05:48:54.058Z"
+    },
+    {
+      "id": "visit-1ab4386f",
+      "visitorUserId": "visitor-user-bde3b365",
+      "account": "test123",
+      "name": "测试游客",
+      "sessionId": "session-9a233206",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-11T05:49:21.569Z"
+    },
+    {
+      "id": "visit-c2e49b9c",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-68c5d645",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-11T05:56:27.989Z"
+    },
+    {
+      "id": "visit-f9464585",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-a0ec4d52",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-11T06:07:25.548Z"
+    },
+    {
+      "id": "visit-54915dcf",
+      "visitorUserId": "visitor-user-bde3b365",
+      "account": "test123",
+      "name": "测试游客",
+      "sessionId": "session-e7dc0222",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-11T06:47:52.277Z"
+    },
+    {
+      "id": "visit-a1f7f4f3",
+      "visitorUserId": "visitor-user-bde3b365",
+      "account": "test123",
+      "name": "测试游客",
+      "sessionId": "session-0718e5d7",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-11T06:48:05.758Z"
+    },
+    {
+      "id": "visit-f8a37b4e",
+      "visitorUserId": "visitor-user-bde3b365",
+      "account": "test123",
+      "name": "测试游客",
+      "sessionId": "session-ac7c7130",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-11T06:48:32.236Z"
+    },
+    {
+      "id": "visit-ccc112ce",
+      "visitorUserId": "visitor-user-bde3b365",
+      "account": "test123",
+      "name": "测试游客",
+      "sessionId": "session-d6b92819",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-11T06:49:00.944Z"
+    },
+    {
+      "id": "visit-701e1df5",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-8a36a449",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-11T07:30:05.783Z"
+    },
+    {
+      "id": "visit-29ee2399",
+      "visitorUserId": "visitor-user-bde3b365",
+      "account": "test123",
+      "name": "测试游客",
+      "sessionId": "session-550fe072",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-11T07:47:39.242Z"
+    },
+    {
+      "id": "visit-c741e92b",
+      "visitorUserId": "visitor-user-bde3b365",
+      "account": "test123",
+      "name": "测试游客",
+      "sessionId": "session-30bd5f5f",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-11T07:56:38.774Z"
+    },
+    {
+      "id": "visit-ca1b76ca",
+      "visitorUserId": "visitor-user-bde3b365",
+      "account": "test123",
+      "name": "测试游客",
+      "sessionId": "session-a2c1ac7a",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-11T07:57:15.266Z"
+    },
+    {
+      "id": "visit-82ae8173",
+      "visitorUserId": "visitor-user-bde3b365",
+      "account": "test123",
+      "name": "测试游客",
+      "sessionId": "session-7b591e53",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-11T08:51:06.597Z"
+    },
+    {
+      "id": "visit-bdd43192",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-89e6367c",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-11T08:52:57.756Z"
+    },
+    {
+      "id": "visit-7d18ef9b",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-e1c1be64",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-11T08:53:41.357Z"
+    },
+    {
+      "id": "visit-079d7e21",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-b5123c68",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-11T12:55:07.335Z"
+    },
+    {
+      "id": "visit-6f785290",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-7e44cc2f",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-11T12:57:39.993Z"
+    },
+    {
+      "id": "visit-a16f09a7",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-14af919f",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-13T06:59:05.501Z"
+    },
+    {
+      "id": "visit-20d4ca9b",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-eea69729",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-13T10:55:59.565Z"
+    },
+    {
+      "id": "visit-67330d18",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-8d09a158",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-13T11:11:30.997Z"
+    },
+    {
+      "id": "visit-6fd43b62",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-dea7bef6",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-13T11:23:31.200Z"
+    },
+    {
+      "id": "visit-c08da633",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-4e752459",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-13T11:35:43.334Z"
+    },
+    {
+      "id": "visit-819aa4f0",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-7fde07cd",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-13T11:39:00.444Z"
+    },
+    {
+      "id": "visit-53c38bd5",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-1e10c9ee",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-14T11:54:03.277Z"
+    },
+    {
+      "id": "visit-210bdbc3",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-8a88fa17",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-14T13:11:17.780Z"
+    },
+    {
+      "id": "visit-c0626a41",
+      "visitorUserId": "visitor-user-2b16bdf1",
+      "account": "visitor_1781588351588",
+      "name": "Test Visitor",
+      "sessionId": "session-d5abab4a",
+      "ipAddress": "::ffff:127.0.0.1",
+      "createdAt": "2026-06-16T05:39:11.641Z"
+    },
+    {
+      "id": "visit-084bc372",
+      "visitorUserId": "visitor-user-7f801536",
+      "account": "visitor_1781588470245",
+      "name": "Test Visitor",
+      "sessionId": "session-d48cf7ce",
+      "ipAddress": "::ffff:127.0.0.1",
+      "createdAt": "2026-06-16T05:41:10.286Z"
+    },
+    {
+      "id": "visit-d1a99f3f",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-90352975",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-16T05:46:00.762Z"
+    },
+    {
+      "id": "visit-392643a9",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-54fbf6c5",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-16T05:47:22.628Z"
+    },
+    {
+      "id": "visit-034dbf3e",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-90dc2feb",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-16T05:51:49.897Z"
+    },
+    {
+      "id": "visit-d1315b53",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-9d2afe14",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-16T05:53:13.029Z"
+    },
+    {
+      "id": "visit-ed8b78c2",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-9c3f8c52",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-16T05:59:43.859Z"
+    },
+    {
+      "id": "visit-c2697f75",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-5751dc9a",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-16T06:07:49.254Z"
+    },
+    {
+      "id": "visit-0085e448",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-f278e005",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-16T06:11:08.289Z"
+    },
+    {
+      "id": "visit-537e6375",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-28a3df6c",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-16T06:35:35.042Z"
+    },
+    {
+      "id": "visit-942ce3f2",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-12d101a9",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-16T06:40:18.009Z"
+    },
+    {
+      "id": "visit-b955488a",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-08341bbb",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-16T06:42:41.689Z"
+    },
+    {
+      "id": "visit-a5ed0f64",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-a8c568c5",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-16T06:44:23.349Z"
+    },
+    {
+      "id": "visit-5daab210",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-e610a7cf",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-16T06:48:51.738Z"
+    },
+    {
+      "id": "visit-26204cfc",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-56a3449f",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-16T07:02:20.105Z"
+    },
+    {
+      "id": "visit-47f6a284",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-7ddb3c27",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-16T10:02:17.476Z"
+    },
+    {
+      "id": "visit-117acfc9",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-0cf19ea0",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-18T08:59:03.358Z"
+    },
+    {
+      "id": "visit-8c8e2750",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-e4e42e40",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-18T09:01:02.407Z"
+    },
+    {
+      "id": "visit-d8ec9fa8",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-24cb2025",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-18T12:28:42.698Z"
+    },
+    {
+      "id": "visit-d7778426",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-3118a201",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-18T13:16:06.540Z"
+    },
+    {
+      "id": "visit-bb6e1938",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-e7a68dd3",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-18T13:18:53.432Z"
+    },
+    {
+      "id": "visit-f7b24311",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-59b1c083",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-18T13:20:04.478Z"
+    },
+    {
+      "id": "visit-f21ef3ef",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-f7dd248c",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-18T13:20:49.568Z"
+    },
+    {
+      "id": "visit-f049cb20",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-8afad143",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-18T13:22:45.540Z"
+    },
+    {
+      "id": "visit-ed0e12f1",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-8d209b7d",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-18T13:27:49.583Z"
+    },
+    {
+      "id": "visit-0fad2625",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-f9560e6a",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-18T13:28:24.006Z"
+    },
+    {
+      "id": "visit-1cf0bb28",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-8f26624d",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-18T13:38:44.253Z"
+    },
+    {
+      "id": "visit-3b936f1f",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-b6ea2415",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-18T13:40:52.040Z"
+    },
+    {
+      "id": "visit-7a133081",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-b8182e81",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-18T13:41:24.804Z"
+    },
+    {
+      "id": "visit-4441fb2b",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-1bb29272",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-20T14:06:35.838Z"
+    },
+    {
+      "id": "visit-d0fd4964",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-580c21e9",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-20T14:44:02.233Z"
+    },
+    {
+      "id": "visit-77cb4a2c",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-41c68629",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-20T14:48:30.798Z"
+    },
+    {
+      "id": "visit-49fc25cc",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-3fee6ad0",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-20T14:55:29.380Z"
+    },
+    {
+      "id": "visit-80f2cb5f",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-68a59e7c",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-20T15:06:07.307Z"
+    },
+    {
+      "id": "visit-b45c4be5",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-91cb3d71",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-20T15:18:49.582Z"
+    },
+    {
+      "id": "visit-9ee18425",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-bd7727b2",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-22T08:24:35.571Z"
+    },
+    {
+      "id": "visit-a0f1fb70",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-ea09dc89",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-23T02:14:25.645Z"
+    },
+    {
+      "id": "visit-19fcdffc",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-2b07ae22",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-23T02:15:11.157Z"
+    },
+    {
+      "id": "visit-d9a6a252",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-e0437f32",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-23T02:33:23.109Z"
+    },
+    {
+      "id": "visit-0d73a9b9",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-fd7216a9",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-23T03:14:46.153Z"
+    },
+    {
+      "id": "visit-9d9652e3",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-0faba2ee",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-23T03:15:08.244Z"
+    },
+    {
+      "id": "visit-53b032d8",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-8f40a1f9",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-23T04:48:33.127Z"
+    },
+    {
+      "id": "visit-b12993b7",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-a044d81f",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-23T05:05:30.467Z"
+    },
+    {
+      "id": "visit-f57730ec",
+      "visitorUserId": "visitor-user-51882be3",
+      "account": "qqq",
+      "name": "qqq",
+      "sessionId": "session-6b594ab0",
+      "ipAddress": "::1",
+      "createdAt": "2026-06-24T13:45:19.676Z"
     }
   ],
   "sessions": [
@@ -1531,6 +2476,1385 @@
         "lastSubject": "雷峰塔",
         "lastTopic": "路线推荐",
         "lastUpdatedAt": "2026-06-05T12:54:20.782Z"
+      }
+    },
+    {
+      "id": "session-f52cc950",
+      "visitorId": "visit-7413be92",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-06T07:45:37.428Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {
+        "lastQuery": "路线",
+        "lastSubject": "雷峰塔",
+        "lastTopic": "路线推荐",
+        "lastUpdatedAt": "2026-06-06T07:45:50.666Z"
+      }
+    },
+    {
+      "id": "session-7bb84b5e",
+      "visitorId": "visit-319d74d7",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-09T08:44:24.165Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {
+        "lastQuery": "路线",
+        "lastSubject": "雷峰塔",
+        "lastTopic": "路线推荐",
+        "lastUpdatedAt": "2026-06-09T08:44:51.579Z"
+      }
+    },
+    {
+      "id": "session-aec20790",
+      "visitorId": "visit-6d3d1af5",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-09T08:55:05.067Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {
+        "lastQuery": "路线",
+        "lastSubject": "雷峰塔",
+        "lastTopic": "路线推荐",
+        "lastUpdatedAt": "2026-06-09T08:55:20.228Z"
+      }
+    },
+    {
+      "id": "session-7a802917",
+      "visitorId": "visit-dba8f30e",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-09T09:04:03.770Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {}
+    },
+    {
+      "id": "session-14856765",
+      "visitorId": "visit-52ec648f",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-09T09:15:18.540Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {}
+    },
+    {
+      "id": "session-2525fc9d",
+      "visitorId": "visit-6ea805b4",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-09T09:15:31.417Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {}
+    },
+    {
+      "id": "session-62108715",
+      "visitorId": "visit-d8e00ad3",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-09T09:20:35.870Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {
+        "lastQuery": "路线",
+        "lastSubject": "雷峰塔",
+        "lastTopic": "路线推荐",
+        "lastUpdatedAt": "2026-06-09T09:20:51.176Z"
+      }
+    },
+    {
+      "id": "session-1cd55d2f",
+      "visitorId": "visit-b4b2dc8d",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-09T09:24:12.551Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {}
+    },
+    {
+      "id": "session-ed8841aa",
+      "visitorId": "visit-f45b6179",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-09T09:27:48.264Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {}
+    },
+    {
+      "id": "session-c6f4ec8d",
+      "visitorId": "visit-051fff76",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-09T09:31:17.201Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {}
+    },
+    {
+      "id": "session-941c6d55",
+      "visitorId": "visit-627df70d",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-09T09:31:55.476Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {}
+    },
+    {
+      "id": "session-d4338835",
+      "visitorId": "visit-c2c2c271",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-09T11:13:32.542Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {}
+    },
+    {
+      "id": "session-b8b5a438",
+      "visitorId": "visit-3f088dc6",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-09T11:13:40.512Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {}
+    },
+    {
+      "id": "session-1817eee9",
+      "visitorId": "visit-0d8a676d",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-09T12:09:15.181Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {}
+    },
+    {
+      "id": "session-9b6bb046",
+      "visitorId": "visit-f5eb9a45",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-09T12:15:41.212Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {}
+    },
+    {
+      "id": "session-b8fbffbd",
+      "visitorId": "visit-25215d69",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-09T12:24:57.549Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {}
+    },
+    {
+      "id": "session-53b8e0a2",
+      "visitorId": "visit-224c87f7",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-09T12:26:47.538Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {
+        "lastQuery": "How to tour West Lake in half a day?",
+        "lastSubject": "白居易与西湖",
+        "lastTopic": "景区概况",
+        "lastUpdatedAt": "2026-06-09T12:27:29.157Z"
+      }
+    },
+    {
+      "id": "session-bbde3f27",
+      "visitorId": "visit-cb8b279f",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-09T12:32:31.944Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {}
+    },
+    {
+      "id": "session-51579893",
+      "visitorId": "visit-2339cef2",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-09T12:36:30.490Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {
+        "lastQuery": "How to tour West Lake in half a day?",
+        "lastSubject": "白居易与西湖",
+        "lastTopic": "景区概况",
+        "lastUpdatedAt": "2026-06-09T12:36:33.596Z"
+      }
+    },
+    {
+      "id": "session-13546877",
+      "visitorId": "visit-510ebc20",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-09T12:43:51.700Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {
+        "lastQuery": "路线",
+        "lastSubject": "雷峰塔",
+        "lastTopic": "路线推荐",
+        "lastUpdatedAt": "2026-06-09T12:44:55.904Z"
+      }
+    },
+    {
+      "id": "session-8aedb642",
+      "visitorId": "visit-0863d719",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-09T12:55:25.482Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {
+        "lastQuery": "路线",
+        "lastSubject": "雷峰塔",
+        "lastTopic": "路线推荐",
+        "lastUpdatedAt": "2026-06-09T12:58:16.610Z"
+      }
+    },
+    {
+      "id": "session-d771c740",
+      "visitorId": "visit-68567d16",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-09T13:11:39.518Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {
+        "lastQuery": "你好",
+        "lastSubject": "西湖要门票吗？",
+        "lastTopic": "景区概况",
+        "lastUpdatedAt": "2026-06-09T13:13:01.701Z"
+      }
+    },
+    {
+      "id": "session-53c6d742",
+      "visitorId": "visit-5d1954fa",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-09T13:15:58.034Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {}
+    },
+    {
+      "id": "session-fa13c414",
+      "visitorId": "visit-94ac2e37",
+      "visitorUserId": "visitor-user-e868ad8b",
+      "startTime": "2026-06-10T08:16:23.268Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {}
+    },
+    {
+      "id": "session-73067098",
+      "visitorId": "visit-abd4ec73",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-10T12:29:10.246Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {}
+    },
+    {
+      "id": "session-6d99a78c",
+      "visitorId": "visit-eab65274",
+      "visitorUserId": "visitor-user-bde3b365",
+      "startTime": "2026-06-10T12:58:53.835Z",
+      "endTime": null,
+      "interestTags": [
+        "自然风光"
+      ],
+      "plannedDuration": 180,
+      "context": {
+        "lastQuery": "西湖十景有哪些？",
+        "lastSubject": "半日游建议",
+        "lastTopic": "景区概况",
+        "lastUpdatedAt": "2026-06-10T12:58:53.845Z"
+      }
+    },
+    {
+      "id": "session-76dd181e",
+      "visitorId": "visit-5f052c72",
+      "visitorUserId": "visitor-user-cd1adebb",
+      "startTime": "2026-06-11T05:31:06.502Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {
+        "lastQuery": "雷峰塔有什么历史故事？",
+        "lastSubject": "雷峰塔",
+        "lastTopic": "历史文化",
+        "lastUpdatedAt": "2026-06-11T05:31:06.507Z"
+      }
+    },
+    {
+      "id": "session-a1f528a9",
+      "visitorId": "visit-80b541d6",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-11T05:37:33.832Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {
+        "lastQuery": "How to tour West Lake in half a day?",
+        "lastSubject": "白居易与西湖",
+        "lastTopic": "景区概况",
+        "lastUpdatedAt": "2026-06-11T05:37:39.311Z"
+      }
+    },
+    {
+      "id": "session-6683a743",
+      "visitorId": "visit-d386dddf",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-11T05:38:41.139Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {}
+    },
+    {
+      "id": "session-1a6179a1",
+      "visitorId": "visit-15fcb553",
+      "visitorUserId": "visitor-user-bde3b365",
+      "startTime": "2026-06-11T05:46:41.430Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {}
+    },
+    {
+      "id": "session-ae1818da",
+      "visitorId": "visit-bd2d22e7",
+      "visitorUserId": "visitor-user-bde3b365",
+      "startTime": "2026-06-11T05:48:54.058Z",
+      "endTime": null,
+      "interestTags": [
+        "自然风光"
+      ],
+      "plannedDuration": 180,
+      "context": {
+        "lastQuery": "你好，你能介绍一下断桥残雪吗？",
+        "lastSubject": "断桥残雪",
+        "lastTopic": "景点讲解",
+        "lastUpdatedAt": "2026-06-11T05:48:54.064Z"
+      }
+    },
+    {
+      "id": "session-9a233206",
+      "visitorId": "visit-1ab4386f",
+      "visitorUserId": "visitor-user-bde3b365",
+      "startTime": "2026-06-11T05:49:21.569Z",
+      "endTime": null,
+      "interestTags": [
+        "自然风光"
+      ],
+      "plannedDuration": 180,
+      "context": {
+        "lastQuery": "你好",
+        "lastSubject": "西湖要门票吗？",
+        "lastTopic": "景区概况",
+        "lastUpdatedAt": "2026-06-11T05:49:21.575Z"
+      }
+    },
+    {
+      "id": "session-68c5d645",
+      "visitorId": "visit-c2e49b9c",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-11T05:56:27.989Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {
+        "lastQuery": "路线",
+        "lastSubject": "雷峰塔",
+        "lastTopic": "路线推荐",
+        "lastUpdatedAt": "2026-06-11T05:56:45.982Z"
+      }
+    },
+    {
+      "id": "session-a0ec4d52",
+      "visitorId": "visit-f9464585",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-11T06:07:25.548Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {
+        "lastQuery": "路线",
+        "lastSubject": "雷峰塔",
+        "lastTopic": "路线推荐",
+        "lastUpdatedAt": "2026-06-11T06:07:37.728Z"
+      }
+    },
+    {
+      "id": "session-e7dc0222",
+      "visitorId": "visit-54915dcf",
+      "visitorUserId": "visitor-user-bde3b365",
+      "startTime": "2026-06-11T06:47:52.277Z",
+      "endTime": null,
+      "interestTags": [],
+      "plannedDuration": 180,
+      "context": {}
+    },
+    {
+      "id": "session-0718e5d7",
+      "visitorId": "visit-a1f7f4f3",
+      "visitorUserId": "visitor-user-bde3b365",
+      "startTime": "2026-06-11T06:48:05.758Z",
+      "endTime": null,
+      "interestTags": [],
+      "plannedDuration": 180,
+      "context": {}
+    },
+    {
+      "id": "session-ac7c7130",
+      "visitorId": "visit-f8a37b4e",
+      "visitorUserId": "visitor-user-bde3b365",
+      "startTime": "2026-06-11T06:48:32.236Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {}
+    },
+    {
+      "id": "session-d6b92819",
+      "visitorId": "visit-ccc112ce",
+      "visitorUserId": "visitor-user-bde3b365",
+      "startTime": "2026-06-11T06:49:00.944Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {
+        "lastQuery": "今天天气怎么样，推荐什么路线？",
+        "lastSubject": "半日游建议",
+        "lastTopic": "路线推荐",
+        "lastUpdatedAt": "2026-06-11T06:49:00.970Z"
+      }
+    },
+    {
+      "id": "session-8a36a449",
+      "visitorId": "visit-701e1df5",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-11T07:30:05.783Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {
+        "lastQuery": "西湖十景都有哪些？",
+        "lastSubject": "半日游建议",
+        "lastTopic": "景区概况",
+        "lastUpdatedAt": "2026-06-11T07:38:01.643Z"
+      }
+    },
+    {
+      "id": "session-550fe072",
+      "visitorId": "visit-29ee2399",
+      "visitorUserId": "visitor-user-bde3b365",
+      "startTime": "2026-06-11T07:47:39.242Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {}
+    },
+    {
+      "id": "session-30bd5f5f",
+      "visitorId": "visit-c741e92b",
+      "visitorUserId": "visitor-user-bde3b365",
+      "startTime": "2026-06-11T07:56:38.774Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {
+        "lastQuery": "What is the best route for photography?",
+        "lastSubject": "西湖十景有哪些？",
+        "lastTopic": "景区概况",
+        "lastUpdatedAt": "2026-06-11T07:56:42.946Z"
+      }
+    },
+    {
+      "id": "session-a2c1ac7a",
+      "visitorId": "visit-ca1b76ca",
+      "visitorUserId": "visitor-user-bde3b365",
+      "startTime": "2026-06-11T07:57:15.266Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {}
+    },
+    {
+      "id": "session-7b591e53",
+      "visitorId": "visit-82ae8173",
+      "visitorUserId": "visitor-user-bde3b365",
+      "startTime": "2026-06-11T08:51:06.597Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {}
+    },
+    {
+      "id": "session-89e6367c",
+      "visitorId": "visit-bdd43192",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-11T08:52:57.756Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {}
+    },
+    {
+      "id": "session-e1c1be64",
+      "visitorId": "visit-7d18ef9b",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-11T08:53:41.357Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {
+        "lastQuery": "路线",
+        "lastSubject": "雷峰塔",
+        "lastTopic": "路线推荐",
+        "lastUpdatedAt": "2026-06-11T08:54:07.655Z"
+      }
+    },
+    {
+      "id": "session-b5123c68",
+      "visitorId": "visit-079d7e21",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-11T12:55:07.335Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {
+        "lastQuery": "你说一下去速递的路线",
+        "lastSubject": "西湖景区概况",
+        "lastTopic": "路线推荐",
+        "lastUpdatedAt": "2026-06-11T12:56:39.953Z"
+      }
+    },
+    {
+      "id": "session-7e44cc2f",
+      "visitorId": "visit-6f785290",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-11T12:57:39.993Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {
+        "lastQuery": "用中文回答",
+        "lastSubject": "西湖要门票吗？",
+        "lastTopic": "景区概况",
+        "lastUpdatedAt": "2026-06-11T12:58:01.626Z"
+      }
+    },
+    {
+      "id": "session-14af919f",
+      "visitorId": "visit-a16f09a7",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-13T06:59:05.501Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {
+        "lastQuery": "你好",
+        "lastSubject": "西湖要门票吗？",
+        "lastTopic": "景区概况",
+        "lastUpdatedAt": "2026-06-13T06:59:28.952Z"
+      }
+    },
+    {
+      "id": "session-eea69729",
+      "visitorId": "visit-20d4ca9b",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-13T10:55:59.565Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {}
+    },
+    {
+      "id": "session-8d09a158",
+      "visitorId": "visit-67330d18",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-13T11:11:30.997Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {}
+    },
+    {
+      "id": "session-dea7bef6",
+      "visitorId": "visit-6fd43b62",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-13T11:23:31.200Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {}
+    },
+    {
+      "id": "session-4e752459",
+      "visitorId": "visit-c08da633",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-13T11:35:43.334Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {
+        "lastQuery": "路线",
+        "lastSubject": "雷峰塔",
+        "lastTopic": "路线推荐",
+        "lastUpdatedAt": "2026-06-13T11:35:51.237Z"
+      }
+    },
+    {
+      "id": "session-7fde07cd",
+      "visitorId": "visit-819aa4f0",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-13T11:39:00.444Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {
+        "lastQuery": "西湖十景都有哪些？",
+        "lastSubject": "西湖十景有哪些？",
+        "lastTopic": "景区概况",
+        "lastUpdatedAt": "2026-06-13T11:52:24.592Z"
+      }
+    },
+    {
+      "id": "session-1e10c9ee",
+      "visitorId": "visit-53c38bd5",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-14T11:54:03.277Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {}
+    },
+    {
+      "id": "session-8a88fa17",
+      "visitorId": "visit-210bdbc3",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-14T13:11:17.780Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {
+        "lastQuery": "路线",
+        "lastSubject": "雷峰塔",
+        "lastTopic": "路线推荐",
+        "lastUpdatedAt": "2026-06-14T13:11:36.424Z"
+      }
+    },
+    {
+      "id": "session-d5abab4a",
+      "visitorId": "visit-c0626a41",
+      "visitorUserId": "visitor-user-2b16bdf1",
+      "startTime": "2026-06-16T05:39:11.641Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {
+        "lastQuery": "雷峰塔有什么历史故事？",
+        "lastSubject": "雷峰塔",
+        "lastTopic": "历史文化",
+        "lastUpdatedAt": "2026-06-16T05:39:11.652Z"
+      }
+    },
+    {
+      "id": "session-d48cf7ce",
+      "visitorId": "visit-084bc372",
+      "visitorUserId": "visitor-user-7f801536",
+      "startTime": "2026-06-16T05:41:10.286Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {
+        "lastQuery": "雷峰塔有什么历史故事？",
+        "lastSubject": "雷峰塔",
+        "lastTopic": "历史文化",
+        "lastUpdatedAt": "2026-06-16T05:41:10.293Z"
+      }
+    },
+    {
+      "id": "session-90352975",
+      "visitorId": "visit-d1a99f3f",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-16T05:46:00.762Z",
+      "endTime": "2026-06-16T05:46:50.707Z",
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {}
+    },
+    {
+      "id": "session-54fbf6c5",
+      "visitorId": "visit-392643a9",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-16T05:47:22.628Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {
+        "lastQuery": "路线",
+        "lastSubject": "雷峰塔",
+        "lastTopic": "路线推荐",
+        "lastUpdatedAt": "2026-06-16T05:48:02.458Z"
+      }
+    },
+    {
+      "id": "session-90dc2feb",
+      "visitorId": "visit-034dbf3e",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-16T05:51:49.897Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {}
+    },
+    {
+      "id": "session-9d2afe14",
+      "visitorId": "visit-d1315b53",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-16T05:53:13.029Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {}
+    },
+    {
+      "id": "session-9c3f8c52",
+      "visitorId": "visit-ed8b78c2",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-16T05:59:43.859Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {}
+    },
+    {
+      "id": "session-5751dc9a",
+      "visitorId": "visit-c2697f75",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-16T06:07:49.254Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {}
+    },
+    {
+      "id": "session-f278e005",
+      "visitorId": "visit-0085e448",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-16T06:11:08.289Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {}
+    },
+    {
+      "id": "session-28a3df6c",
+      "visitorId": "visit-537e6375",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-16T06:35:35.042Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {}
+    },
+    {
+      "id": "session-12d101a9",
+      "visitorId": "visit-942ce3f2",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-16T06:40:18.009Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {}
+    },
+    {
+      "id": "session-08341bbb",
+      "visitorId": "visit-b955488a",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-16T06:42:41.689Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {
+        "lastQuery": "NIHAO",
+        "lastSubject": "白居易与西湖",
+        "lastTopic": "景区概况",
+        "lastUpdatedAt": "2026-06-16T06:43:00.170Z"
+      }
+    },
+    {
+      "id": "session-a8c568c5",
+      "visitorId": "visit-a5ed0f64",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-16T06:44:23.349Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {}
+    },
+    {
+      "id": "session-e610a7cf",
+      "visitorId": "visit-5daab210",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-16T06:48:51.738Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {}
+    },
+    {
+      "id": "session-56a3449f",
+      "visitorId": "visit-26204cfc",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-16T07:02:20.105Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {}
+    },
+    {
+      "id": "session-7ddb3c27",
+      "visitorId": "visit-47f6a284",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-16T10:02:17.476Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {
+        "lastQuery": "你好",
+        "lastSubject": "西湖要门票吗？",
+        "lastTopic": "景区概况",
+        "lastUpdatedAt": "2026-06-16T10:02:30.914Z"
+      }
+    },
+    {
+      "id": "session-0cf19ea0",
+      "visitorId": "visit-117acfc9",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-18T08:59:03.358Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {}
+    },
+    {
+      "id": "session-e4e42e40",
+      "visitorId": "visit-8c8e2750",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-18T09:01:02.407Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {}
+    },
+    {
+      "id": "session-24cb2025",
+      "visitorId": "visit-d8ec9fa8",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-18T12:28:42.698Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {}
+    },
+    {
+      "id": "session-3118a201",
+      "visitorId": "visit-d7778426",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-18T13:16:06.540Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {}
+    },
+    {
+      "id": "session-e7a68dd3",
+      "visitorId": "visit-bb6e1938",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-18T13:18:53.432Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {}
+    },
+    {
+      "id": "session-59b1c083",
+      "visitorId": "visit-f7b24311",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-18T13:20:04.478Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {}
+    },
+    {
+      "id": "session-f7dd248c",
+      "visitorId": "visit-f21ef3ef",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-18T13:20:49.568Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {}
+    },
+    {
+      "id": "session-8afad143",
+      "visitorId": "visit-f049cb20",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-18T13:22:45.540Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {}
+    },
+    {
+      "id": "session-8d209b7d",
+      "visitorId": "visit-ed0e12f1",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-18T13:27:49.583Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {}
+    },
+    {
+      "id": "session-f9560e6a",
+      "visitorId": "visit-0fad2625",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-18T13:28:24.006Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {}
+    },
+    {
+      "id": "session-8f26624d",
+      "visitorId": "visit-1cf0bb28",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-18T13:38:44.253Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {}
+    },
+    {
+      "id": "session-b6ea2415",
+      "visitorId": "visit-3b936f1f",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-18T13:40:52.040Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {}
+    },
+    {
+      "id": "session-b8182e81",
+      "visitorId": "visit-7a133081",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-18T13:41:24.804Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {}
+    },
+    {
+      "id": "session-1bb29272",
+      "visitorId": "visit-4441fb2b",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-20T14:06:35.838Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {
+        "lastQuery": "你好",
+        "lastSubject": "西湖要门票吗？",
+        "lastTopic": "景区概况",
+        "lastUpdatedAt": "2026-06-20T14:06:47.454Z"
+      }
+    },
+    {
+      "id": "session-580c21e9",
+      "visitorId": "visit-d0fd4964",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-20T14:44:02.233Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {}
+    },
+    {
+      "id": "session-41c68629",
+      "visitorId": "visit-77cb4a2c",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-20T14:48:30.798Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {}
+    },
+    {
+      "id": "session-3fee6ad0",
+      "visitorId": "visit-49fc25cc",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-20T14:55:29.380Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {
+        "lastQuery": "路线",
+        "lastSubject": "雷峰塔",
+        "lastTopic": "路线推荐",
+        "lastUpdatedAt": "2026-06-20T14:55:50.832Z"
+      }
+    },
+    {
+      "id": "session-68a59e7c",
+      "visitorId": "visit-80f2cb5f",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-20T15:06:07.307Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {
+        "lastQuery": "How to tour West Lake in half a day?",
+        "lastSubject": "白居易与西湖",
+        "lastTopic": "景区概况",
+        "lastUpdatedAt": "2026-06-20T15:06:10.458Z"
+      }
+    },
+    {
+      "id": "session-91cb3d71",
+      "visitorId": "visit-b45c4be5",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-20T15:18:49.582Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {}
+    },
+    {
+      "id": "session-bd7727b2",
+      "visitorId": "visit-9ee18425",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-22T08:24:35.571Z",
+      "endTime": null,
+      "interestTags": [
+        "美食民俗"
+      ],
+      "plannedDuration": 180,
+      "context": {
+        "lastQuery": "nihao",
+        "lastSubject": "白居易与西湖",
+        "lastTopic": "景区概况",
+        "lastUpdatedAt": "2026-06-22T08:24:45.262Z"
+      }
+    },
+    {
+      "id": "session-ea09dc89",
+      "visitorId": "visit-a0f1fb70",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-23T02:14:25.645Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {}
+    },
+    {
+      "id": "session-2b07ae22",
+      "visitorId": "visit-19fcdffc",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-23T02:15:11.157Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {}
+    },
+    {
+      "id": "session-e0437f32",
+      "visitorId": "visit-d9a6a252",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-23T02:33:23.109Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {}
+    },
+    {
+      "id": "session-fd7216a9",
+      "visitorId": "visit-0d73a9b9",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-23T03:14:46.153Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {}
+    },
+    {
+      "id": "session-0faba2ee",
+      "visitorId": "visit-9d9652e3",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-23T03:15:08.244Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {
+        "lastQuery": "你好",
+        "lastSubject": "西湖要门票吗？",
+        "lastTopic": "景区概况",
+        "lastUpdatedAt": "2026-06-23T03:15:15.097Z"
+      }
+    },
+    {
+      "id": "session-8f40a1f9",
+      "visitorId": "visit-53b032d8",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-23T04:48:33.127Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {
+        "lastQuery": "你好",
+        "lastSubject": "西湖要门票吗？",
+        "lastTopic": "景区概况",
+        "lastUpdatedAt": "2026-06-23T05:05:24.454Z"
+      }
+    },
+    {
+      "id": "session-a044d81f",
+      "visitorId": "visit-b12993b7",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-23T05:05:30.467Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {
+        "lastQuery": "路线",
+        "lastSubject": "雷峰塔",
+        "lastTopic": "路线推荐",
+        "lastUpdatedAt": "2026-06-23T05:05:54.095Z"
+      }
+    },
+    {
+      "id": "session-6b594ab0",
+      "visitorId": "visit-f57730ec",
+      "visitorUserId": "visitor-user-51882be3",
+      "startTime": "2026-06-24T13:45:19.676Z",
+      "endTime": null,
+      "interestTags": [
+        "历史文化"
+      ],
+      "plannedDuration": 180,
+      "context": {
+        "lastQuery": "路线",
+        "lastSubject": "雷峰塔",
+        "lastTopic": "路线推荐",
+        "lastUpdatedAt": "2026-06-24T13:46:17.247Z"
       }
     }
   ],
@@ -2574,6 +4898,1126 @@
       "emotionTag": "smile",
       "topic": "路线推荐",
       "createdAt": "2026-06-05T12:54:22.648Z"
+    },
+    {
+      "id": "msg-a67a11d1",
+      "sessionId": "session-f52cc950",
+      "content": "路线",
+      "type": "input",
+      "modality": "text",
+      "emotionTag": "neutral",
+      "topic": "路线推荐",
+      "createdAt": "2026-06-06T07:45:50.666Z"
+    },
+    {
+      "id": "msg-43cd9945",
+      "sessionId": "session-f52cc950",
+      "content": "根据你的历史文化兴趣和180分钟计划，我推荐你走“半日经典首游线”的精华段，重点游览白堤和雷峰塔。白堤与唐代诗人白居易治理西湖的水利功绩紧密相关，沿途可感受他笔下的诗意风光；而雷峰塔则承载着《白蛇传》传说和吴越历史，登塔还能俯瞰西湖全景。这条路线约需240分钟，但你可灵活调整，优先体验这两处人文亮点。",
+      "type": "output",
+      "modality": "voice",
+      "emotionTag": "smile",
+      "topic": "路线推荐",
+      "createdAt": "2026-06-06T07:45:52.963Z"
+    },
+    {
+      "id": "msg-5808e1ad",
+      "sessionId": "session-7bb84b5e",
+      "content": "nihao",
+      "type": "input",
+      "modality": "text",
+      "emotionTag": "neutral",
+      "topic": "景区概况",
+      "createdAt": "2026-06-09T08:44:35.340Z"
+    },
+    {
+      "id": "msg-2f7084ab",
+      "sessionId": "session-7bb84b5e",
+      "content": "你好！欢迎来到杭州西湖风景名胜区。西湖不仅以自然风光闻名，更承载着深厚的历史文化，比如唐代诗人白居易曾在此治理水利并留下动人诗篇。你对历史文化感兴趣的话，可以重点游览断桥残雪，它因白娘子与许仙的传说而充满浪漫色彩。",
+      "type": "output",
+      "modality": "voice",
+      "emotionTag": "surprised",
+      "topic": "景区概况",
+      "createdAt": "2026-06-09T08:44:37.592Z"
+    },
+    {
+      "id": "msg-25f4329d",
+      "sessionId": "session-7bb84b5e",
+      "content": "路线",
+      "type": "input",
+      "modality": "text",
+      "emotionTag": "neutral",
+      "topic": "路线推荐",
+      "createdAt": "2026-06-09T08:44:51.579Z"
+    },
+    {
+      "id": "msg-f06f97c3",
+      "sessionId": "session-7bb84b5e",
+      "content": "你好！根据你对历史文化的兴趣和180分钟的时长，我推荐你走“人文讲解深度线”的精华段。这条路线围绕白居易治湖、白蛇传传说等历史故事展开，重点游览白堤、苏堤和雷峰塔，其中雷峰塔与白蛇传紧密相连，塔内还能俯瞰西湖全景。你可以在白堤感受白居易留下的诗篇，再到雷峰塔结合民间传说与吴越历史进行深度体验。",
+      "type": "output",
+      "modality": "voice",
+      "emotionTag": "smile",
+      "topic": "路线推荐",
+      "createdAt": "2026-06-09T08:44:54.277Z"
+    },
+    {
+      "id": "msg-a81e39b9",
+      "sessionId": "session-aec20790",
+      "content": "路线",
+      "type": "input",
+      "modality": "text",
+      "emotionTag": "neutral",
+      "topic": "路线推荐",
+      "createdAt": "2026-06-09T08:55:20.228Z"
+    },
+    {
+      "id": "msg-874e632d",
+      "sessionId": "session-aec20790",
+      "content": "根据你的历史文化兴趣和180分钟计划，我推荐“人文讲解深度线”的精华版，重点游览白堤、苏堤和雷峰塔。白堤与唐代诗人白居易治理西湖的功绩紧密相连，雷峰塔则承载着白蛇传传说和吴越历史，塔顶还能俯瞰西湖全景。这样既能感受文人墨客的足迹，又能深入体验民间故事与古建魅力。",
+      "type": "output",
+      "modality": "voice",
+      "emotionTag": "smile",
+      "topic": "路线推荐",
+      "createdAt": "2026-06-09T08:55:22.983Z"
+    },
+    {
+      "id": "msg-426db39a",
+      "sessionId": "session-62108715",
+      "content": "路线",
+      "type": "input",
+      "modality": "text",
+      "emotionTag": "neutral",
+      "topic": "路线推荐",
+      "createdAt": "2026-06-09T09:20:51.176Z"
+    },
+    {
+      "id": "msg-90a29d1b",
+      "sessionId": "session-62108715",
+      "content": "根据您的历史文化兴趣和180分钟计划时长，我推荐您走“半日经典首游线”的精华段。这条路线约240分钟，但您可重点游览白堤和雷峰塔，唐代诗人白居易曾在此治理西湖水利并留下诗作，而雷峰塔则与白蛇传传说紧密相连，塔内还能俯瞰西湖全景。建议从断桥残雪出发，沿白堤漫步至平湖秋月，再前往苏堤春晓和雷峰塔，这样既能感受文人墨客的足迹，又能体验民间传说的魅力。",
+      "type": "output",
+      "modality": "voice",
+      "emotionTag": "smile",
+      "topic": "路线推荐",
+      "createdAt": "2026-06-09T09:20:54.056Z"
+    },
+    {
+      "id": "msg-1f41767e",
+      "sessionId": "session-53b8e0a2",
+      "content": "How to tour West Lake in half a day?",
+      "type": "input",
+      "modality": "text",
+      "emotionTag": "neutral",
+      "topic": "景区概况",
+      "createdAt": "2026-06-09T12:27:29.157Z"
+    },
+    {
+      "id": "msg-c80df911",
+      "sessionId": "session-53b8e0a2",
+      "content": "如果您只有半天时间游览西湖，建议从断桥出发，沿白堤经平湖秋月至苏堤，最后登雷峰塔，这条北向南路线集中了西湖最具代表性的历史文化景观。断桥因白娘子传说而闻名，白堤则与唐代诗人白居易治理西湖的水利功绩紧密相连，沿途可感受历代文人留下的诗意印记。",
+      "type": "output",
+      "modality": "voice",
+      "emotionTag": "surprised",
+      "topic": "景区概况",
+      "createdAt": "2026-06-09T12:27:30.792Z"
+    },
+    {
+      "id": "msg-d47cee0c",
+      "sessionId": "session-51579893",
+      "content": "How to tour West Lake in half a day?",
+      "type": "input",
+      "modality": "text",
+      "emotionTag": "neutral",
+      "topic": "景区概况",
+      "createdAt": "2026-06-09T12:36:33.596Z"
+    },
+    {
+      "id": "msg-2ec28913",
+      "sessionId": "session-51579893",
+      "content": "如果您只有半天时间游览西湖，建议从断桥出发，沿白堤经平湖秋月到苏堤，最后前往雷峰塔，这条经典路线从北向南串联了西湖最具代表性的景观。断桥因白娘子与许仙的传说而闻名，白堤则与唐代诗人白居易治理西湖的历史紧密相连，沿途可感受历代文人留下的文化印记。这样走下来，您既能欣赏湖光山色，又能深入体验西湖的人文故事，非常适合对历史文化感兴趣的游客。",
+      "type": "output",
+      "modality": "voice",
+      "emotionTag": "surprised",
+      "topic": "景区概况",
+      "createdAt": "2026-06-09T12:36:36.063Z"
+    },
+    {
+      "id": "msg-1cb36cd2",
+      "sessionId": "session-13546877",
+      "content": "How to tour West Lake in half a day?",
+      "type": "input",
+      "modality": "text",
+      "emotionTag": "neutral",
+      "topic": "景区概况",
+      "createdAt": "2026-06-09T12:44:01.101Z"
+    },
+    {
+      "id": "msg-b46f825d",
+      "sessionId": "session-13546877",
+      "content": "如果您只有半天时间游览西湖，建议从断桥出发，沿白堤经平湖秋月至苏堤，最后抵达雷峰塔，这条经典路线兼顾湖景与人文。断桥因白娘子与许仙的传说而闻名，白堤则与唐代诗人白居易治理西湖的历史紧密相连。沿途您还能感受历代文人对西湖的书写与营造，非常适合对历史文化感兴趣的游客。",
+      "type": "output",
+      "modality": "voice",
+      "emotionTag": "surprised",
+      "topic": "景区概况",
+      "createdAt": "2026-06-09T12:44:03.103Z"
+    },
+    {
+      "id": "msg-078f5faa",
+      "sessionId": "session-13546877",
+      "content": "怎么去",
+      "type": "input",
+      "modality": "text",
+      "emotionTag": "neutral",
+      "topic": "景区概况",
+      "createdAt": "2026-06-09T12:44:14.798Z"
+    },
+    {
+      "id": "msg-399cef7e",
+      "sessionId": "session-13546877",
+      "content": "杭州西湖风景名胜区位于杭州市核心城区，是中国首批国家重点风景名胜区和世界文化遗产。您可乘坐地铁1号线至龙翔桥站或凤起路站，出站后步行约10分钟即可到达湖滨区域；若从杭州东站出发，地铁1号线直达约30分钟。景区以湖光山色和深厚人文著称，断桥、白堤等景点与白居易等历代文人的故事紧密相连，非常适合您对历史文化的兴趣。",
+      "type": "output",
+      "modality": "voice",
+      "emotionTag": "smile",
+      "topic": "景区概况",
+      "createdAt": "2026-06-09T12:44:16.957Z"
+    },
+    {
+      "id": "msg-757309e6",
+      "sessionId": "session-13546877",
+      "content": "带我去",
+      "type": "input",
+      "modality": "text",
+      "emotionTag": "neutral",
+      "topic": "景区概况",
+      "createdAt": "2026-06-09T12:44:26.384Z"
+    },
+    {
+      "id": "msg-af7dd738",
+      "sessionId": "session-13546877",
+      "content": "根据您的兴趣和180分钟计划，建议从断桥出发，沿白堤经平湖秋月至苏堤，最后抵达雷峰塔。断桥因白娘子与许仙的传说而闻名，白堤与唐代诗人白居易治理西湖的历史紧密相连，这条路线兼顾了西湖代表性景观和人文故事。您还可以在苏堤感受历代文人对西湖的书写与营造，非常适合历史文化爱好者。",
+      "type": "output",
+      "modality": "voice",
+      "emotionTag": "surprised",
+      "topic": "景区概况",
+      "createdAt": "2026-06-09T12:44:28.280Z"
+    },
+    {
+      "id": "msg-77caec93",
+      "sessionId": "session-13546877",
+      "content": "导航",
+      "type": "input",
+      "modality": "text",
+      "emotionTag": "neutral",
+      "topic": "景区概况",
+      "createdAt": "2026-06-09T12:44:37.425Z"
+    },
+    {
+      "id": "msg-107a79a9",
+      "sessionId": "session-13546877",
+      "content": "根据您的兴趣和180分钟计划，建议从断桥出发，沿白堤经平湖秋月至苏堤，最后抵达雷峰塔。断桥因白娘子与许仙的传说而闻名，白堤与唐代诗人白居易治理西湖的历史紧密相连，这条路线兼顾了西湖代表性景观和人文故事。您还可以在苏堤感受历代文人对西湖的书写与营造，非常适合历史文化爱好者。",
+      "type": "output",
+      "modality": "voice",
+      "emotionTag": "surprised",
+      "topic": "景区概况",
+      "createdAt": "2026-06-09T12:44:39.086Z"
+    },
+    {
+      "id": "msg-73cbcae0",
+      "sessionId": "session-13546877",
+      "content": "路线",
+      "type": "input",
+      "modality": "text",
+      "emotionTag": "neutral",
+      "topic": "路线推荐",
+      "createdAt": "2026-06-09T12:44:55.904Z"
+    },
+    {
+      "id": "msg-74bda9c3",
+      "sessionId": "session-13546877",
+      "content": "根据您对历史文化的兴趣和180分钟的计划，建议走“半日经典首游线”的精华段：从断桥出发，沿白堤经平湖秋月至苏堤，最后抵达雷峰塔。断桥因白娘子与许仙的传说而闻名，白堤与唐代诗人白居易治理西湖的历史紧密相连，雷峰塔则承载着白蛇传的民间故事和吴越文化，非常适合您。",
+      "type": "output",
+      "modality": "voice",
+      "emotionTag": "smile",
+      "topic": "路线推荐",
+      "createdAt": "2026-06-09T12:44:57.930Z"
+    },
+    {
+      "id": "msg-66be247e",
+      "sessionId": "session-8aedb642",
+      "content": "你好",
+      "type": "input",
+      "modality": "text",
+      "emotionTag": "neutral",
+      "topic": "景区概况",
+      "createdAt": "2026-06-09T12:57:54.481Z"
+    },
+    {
+      "id": "msg-f78d0bbd",
+      "sessionId": "session-8aedb642",
+      "content": "你好！欢迎来到杭州西湖风景名胜区。西湖公共区域通常免费开放，全天可游览，但雷峰塔、岳庙等历史文化景点需单独购票。你提到对历史文化感兴趣，建议重点参观岳庙、雷峰塔等收费景点，它们承载着丰富的历史故事。如果计划游览180分钟，可以优先安排岳庙和雷峰塔，再沿湖感受苏堤春晓等经典景观。",
+      "type": "output",
+      "modality": "voice",
+      "emotionTag": "smile",
+      "topic": "景区概况",
+      "createdAt": "2026-06-09T12:57:56.668Z"
+    },
+    {
+      "id": "msg-b47f8d01",
+      "sessionId": "session-8aedb642",
+      "content": "路线",
+      "type": "input",
+      "modality": "text",
+      "emotionTag": "neutral",
+      "topic": "路线推荐",
+      "createdAt": "2026-06-09T12:58:16.610Z"
+    },
+    {
+      "id": "msg-2e78887e",
+      "sessionId": "session-8aedb642",
+      "content": "根据你的历史文化兴趣和180分钟计划，建议优先走“人文讲解深度线”的核心段落：从岳王庙开始，感受岳飞精忠报国的历史，然后沿白堤、苏堤漫步，结合白居易治湖与历代文人的诗词故事，最后以雷峰塔收尾，俯瞰西湖并回味白蛇传传说。这条路线虽需300分钟，但你可压缩在苏堤和雷峰塔的停留时间，重点聆听岳庙和雷峰塔的讲解。如果时间紧张，也可选择“半日经典首游线”，但需注意它更侧重景观打卡，历史文化深度稍弱。",
+      "type": "output",
+      "modality": "voice",
+      "emotionTag": "smile",
+      "topic": "路线推荐",
+      "createdAt": "2026-06-09T12:58:19.598Z"
+    },
+    {
+      "id": "msg-30e8c83f",
+      "sessionId": "session-d771c740",
+      "content": "路线",
+      "type": "input",
+      "modality": "text",
+      "emotionTag": "neutral",
+      "topic": "路线推荐",
+      "createdAt": "2026-06-09T13:12:20.169Z"
+    },
+    {
+      "id": "msg-9508d107",
+      "sessionId": "session-d771c740",
+      "content": "根据你的历史文化兴趣和180分钟的计划时长，我推荐你走“人文讲解深度线”的精华段。这条路线原本需300分钟，但你可以重点游览白堤、苏堤和雷峰塔，其中白堤与唐代诗人白居易治理西湖的历史紧密相连，雷峰塔则承载着白蛇传传说与吴越文化。在雷峰塔上俯瞰西湖全景时，可以结合白居易的诗作和民间故事，感受西湖深厚的人文积淀。",
+      "type": "output",
+      "modality": "voice",
+      "emotionTag": "smile",
+      "topic": "路线推荐",
+      "createdAt": "2026-06-09T13:12:22.416Z"
+    },
+    {
+      "id": "msg-49917ff7",
+      "sessionId": "session-d771c740",
+      "content": "你好",
+      "type": "input",
+      "modality": "text",
+      "emotionTag": "neutral",
+      "topic": "景区概况",
+      "createdAt": "2026-06-09T13:13:01.701Z"
+    },
+    {
+      "id": "msg-675bec83",
+      "sessionId": "session-d771c740",
+      "content": "你好！欢迎来到杭州西湖风景名胜区。西湖公共区域免费开放，但雷峰塔、岳庙等历史文化景点需单独购票。根据你180分钟的计划，建议重点游览白堤、苏堤和雷峰塔，感受白居易治湖的史迹与白蛇传的传说。",
+      "type": "output",
+      "modality": "voice",
+      "emotionTag": "surprised",
+      "topic": "景区概况",
+      "createdAt": "2026-06-09T13:13:03.602Z"
+    },
+    {
+      "id": "msg-d59ac85c",
+      "sessionId": "session-6d99a78c",
+      "content": "西湖十景有哪些？",
+      "type": "input",
+      "modality": "text",
+      "emotionTag": "neutral",
+      "topic": "景区概况",
+      "createdAt": "2026-06-10T12:58:53.845Z"
+    },
+    {
+      "id": "msg-4087349f",
+      "sessionId": "session-6d99a78c",
+      "content": "您好！西湖十景包括苏堤春晓、断桥残雪、平湖秋月、雷峰夕照、南屏晚钟、曲院风荷、花港观鱼、柳浪闻莺、三潭印月和双峰插云。其中苏堤春晓因北宋诗人苏轼疏浚西湖筑堤而得名，春季桃红柳绿，非常适合步行游览。如果您喜欢自然风光，建议从断桥出发，沿白堤、苏堤一路欣赏湖景，再前往雷峰塔感受夕照之美。",
+      "type": "output",
+      "modality": "voice",
+      "emotionTag": "smile",
+      "topic": "景区概况",
+      "createdAt": "2026-06-10T12:58:56.597Z"
+    },
+    {
+      "id": "msg-3f12b6bb",
+      "sessionId": "session-76dd181e",
+      "content": "雷峰塔有什么历史故事？",
+      "type": "input",
+      "modality": "text",
+      "emotionTag": "neutral",
+      "topic": "历史文化",
+      "createdAt": "2026-06-11T05:31:06.507Z"
+    },
+    {
+      "id": "msg-b89fccc4",
+      "sessionId": "session-76dd181e",
+      "content": "关于雷峰塔：雷峰塔坐落于夕照山上，与白蛇传传说紧密相连。现存塔体为重建版本，塔内可俯瞰西湖全景，适合结合民间传说、吴越历史与现代观景体验进行讲解。 断桥与雷峰塔都和白蛇传故事强相关，断桥常被视作白娘子与许仙相遇之地，雷峰塔则关联故事后段传说。",
+      "type": "output",
+      "modality": "voice",
+      "emotionTag": "surprised",
+      "topic": "历史文化",
+      "createdAt": "2026-06-11T05:31:06.850Z"
+    },
+    {
+      "id": "msg-2a691f95",
+      "sessionId": "session-a1f528a9",
+      "content": "How to tour West Lake in half a day?",
+      "type": "input",
+      "modality": "text",
+      "emotionTag": "neutral",
+      "topic": "景区概况",
+      "createdAt": "2026-06-11T05:37:39.311Z"
+    },
+    {
+      "id": "msg-dadc9802",
+      "sessionId": "session-a1f528a9",
+      "content": "关于白居易与西湖：唐代诗人白居易任杭州刺史期间曾治理西湖水利，并写下多首与西湖相关的诗作。西湖的人文记忆不仅来自景色本身，也来自历代文人对其持续的书写与营造。 如果只有半天时间，建议优先游览断桥、白堤、平湖秋月、苏堤和雷峰塔，形成从北向南的经典路线。该路线兼顾西湖代表性景观、人文故事和湖景视野，适合首次到访游客。",
+      "type": "output",
+      "modality": "voice",
+      "emotionTag": "smile",
+      "topic": "景区概况",
+      "createdAt": "2026-06-11T05:37:39.612Z"
+    },
+    {
+      "id": "msg-5a4d1925",
+      "sessionId": "session-ae1818da",
+      "content": "你好，你能介绍一下断桥残雪吗？",
+      "type": "input",
+      "modality": "text",
+      "emotionTag": "neutral",
+      "topic": "景点讲解",
+      "createdAt": "2026-06-11T05:48:54.064Z"
+    },
+    {
+      "id": "msg-3a96fe5b",
+      "sessionId": "session-ae1818da",
+      "content": "关于断桥残雪：断桥位于白堤东端，是西湖最具辨识度的桥景之一。冬季积雪初融时，桥面若隐若现，因此得名断桥残雪。它也因白娘子与许仙相遇的故事被游客频繁问及。 西湖开放式景区全天开放，湖区公共空间通常无需门票。雷峰塔、岳庙、灵隐等具体收费景点需单独购票，建议游客出发前查看景区最新公告。",
+      "type": "output",
+      "modality": "voice",
+      "emotionTag": "smile",
+      "topic": "景点讲解",
+      "createdAt": "2026-06-11T05:48:54.364Z"
+    },
+    {
+      "id": "msg-9180d22b",
+      "sessionId": "session-9a233206",
+      "content": "你好",
+      "type": "input",
+      "modality": "text",
+      "emotionTag": "neutral",
+      "topic": "景区概况",
+      "createdAt": "2026-06-11T05:49:21.575Z"
+    },
+    {
+      "id": "msg-5c7d5b55",
+      "sessionId": "session-9a233206",
+      "content": "你好！欢迎来到杭州西湖风景名胜区。西湖公共区域通常免费开放，全天可游览，非常适合欣赏自然风光。如果你对自然景观感兴趣，推荐围绕北山街、曲院风荷、花港观鱼和茅家埠游览，这些地方四季景色各异，堤桥与水体构图特别优美。",
+      "type": "output",
+      "modality": "voice",
+      "emotionTag": "smile",
+      "topic": "景区概况",
+      "createdAt": "2026-06-11T05:49:23.577Z"
+    },
+    {
+      "id": "msg-c21ce8a2",
+      "sessionId": "session-68c5d645",
+      "content": "路线",
+      "type": "input",
+      "modality": "text",
+      "emotionTag": "neutral",
+      "topic": "路线推荐",
+      "createdAt": "2026-06-11T05:56:45.982Z"
+    },
+    {
+      "id": "msg-fac96163",
+      "sessionId": "session-68c5d645",
+      "content": "根据你的历史文化兴趣和180分钟计划，我推荐“人文讲解深度线”的精华版。你可以从白堤出发，结合白居易治理西湖的诗文故事，再沿苏堤感受历代文人的营造，最后登上雷峰塔俯瞰全景，并聆听白蛇传的民间传说。这样既能深入体验西湖的人文积淀，又能在紧凑时间内完成核心游览。",
+      "type": "output",
+      "modality": "voice",
+      "emotionTag": "smile",
+      "topic": "路线推荐",
+      "createdAt": "2026-06-11T05:56:48.668Z"
+    },
+    {
+      "id": "msg-863e3330",
+      "sessionId": "session-a0ec4d52",
+      "content": "路线",
+      "type": "input",
+      "modality": "text",
+      "emotionTag": "neutral",
+      "topic": "路线推荐",
+      "createdAt": "2026-06-11T06:07:37.728Z"
+    },
+    {
+      "id": "msg-e8b9564a",
+      "sessionId": "session-a0ec4d52",
+      "content": "根据你的兴趣偏好，我推荐“人文讲解深度线”，这条路线约300分钟，涵盖岳王庙、白堤、苏堤、雷峰塔和净慈寺，非常适合深入体验西湖的历史文化。沿途你可以结合白居易治理西湖的诗文故事，以及雷峰塔与白蛇传的民间传说，感受西湖的人文积淀。",
+      "type": "output",
+      "modality": "voice",
+      "emotionTag": "smile",
+      "topic": "路线推荐",
+      "createdAt": "2026-06-11T06:07:40.023Z"
+    },
+    {
+      "id": "msg-b2517a84",
+      "sessionId": "session-d6b92819",
+      "content": "今天天气怎么样，推荐什么路线？",
+      "type": "input",
+      "modality": "text",
+      "emotionTag": "neutral",
+      "topic": "路线推荐",
+      "createdAt": "2026-06-11T06:49:00.970Z"
+    },
+    {
+      "id": "msg-36508ecd",
+      "sessionId": "session-d6b92819",
+      "content": "今天杭州天气晴朗，气温31°C，体感较热，建议做好防晒并多补充水分。根据您对历史文化的兴趣和180分钟的游览时间，推荐走“半日经典首游线”，从断桥残雪出发，经白堤、平湖秋月、苏堤春晓，最后到雷峰塔。这条路线约需240分钟，但您可灵活调整节奏，重点体验断桥的白娘子传说和雷峰塔的西湖全景，非常适合首次深度感受西湖的人文底蕴。",
+      "type": "output",
+      "modality": "voice",
+      "emotionTag": "smile",
+      "topic": "路线推荐",
+      "createdAt": "2026-06-11T06:49:07.172Z"
+    },
+    {
+      "id": "msg-4b4ab761",
+      "sessionId": "session-8a36a449",
+      "content": "西湖十景都有哪些？",
+      "type": "input",
+      "modality": "text",
+      "emotionTag": "neutral",
+      "topic": "景区概况",
+      "createdAt": "2026-06-11T07:38:01.643Z"
+    },
+    {
+      "id": "msg-9379ba31",
+      "sessionId": "session-8a36a449",
+      "content": "西湖十景包括苏堤春晓、曲院风荷、平湖秋月、断桥残雪、花港观鱼、柳浪闻莺、三潭印月、双峰插云、雷峰夕照和南屏晚钟。这些景点融合了自然风光与人文故事，比如断桥残雪与白蛇传传说相关，雷峰夕照则因雷峰塔而闻名。您对历史文化感兴趣，建议优先游览断桥、白堤、平湖秋月、苏堤和雷峰塔，这条路线能充分感受西湖的诗词意境和古迹韵味。",
+      "type": "output",
+      "modality": "voice",
+      "emotionTag": "surprised",
+      "topic": "景区概况",
+      "createdAt": "2026-06-11T07:38:06.853Z"
+    },
+    {
+      "id": "msg-1b00dd5e",
+      "sessionId": "session-30bd5f5f",
+      "content": "今天断桥人多吗？推荐下午的路线",
+      "type": "input",
+      "modality": "text",
+      "emotionTag": "neutral",
+      "topic": "路线推荐",
+      "createdAt": "2026-06-11T07:56:40.104Z"
+    },
+    {
+      "id": "msg-96ebd2a2",
+      "sessionId": "session-30bd5f5f",
+      "content": "断桥现在人流量较大，体感温度33°C，建议避开高峰。根据您对历史文化的兴趣和3小时计划，推荐走人文深度线的精简版：从白堤出发（白居易曾在此治湖），经苏堤到雷峰塔，沿途能感受诗词与治湖历史。记得带水防晒，傍晚光线更适合拍照。",
+      "type": "output",
+      "modality": "voice",
+      "emotionTag": "smile",
+      "topic": "路线推荐",
+      "createdAt": "2026-06-11T07:56:43.238Z"
+    },
+    {
+      "id": "msg-d374c691",
+      "sessionId": "session-30bd5f5f",
+      "content": "What is the best route for photography?",
+      "type": "input",
+      "modality": "text",
+      "emotionTag": "neutral",
+      "topic": "景区概况",
+      "createdAt": "2026-06-11T07:56:42.946Z"
+    },
+    {
+      "id": "msg-19e7e5c6",
+      "sessionId": "session-30bd5f5f",
+      "content": "For photography in this sunny 32°C weather, I recommend starting at Bai Causeway around 4 PM to capture the soft golden light on Broken Bridge and the distant hills. Then head to Quyuan Fenghe (曲院风荷) for lotus blooms with historical pavilions, and finish at Huagang Guanyu (花港观鱼) for reflections of Leifeng Pagoda at sunset. Avoid crowded spots like Leifeng Pagoda now—the light there is better after 5:30 PM. Stay hydrated and use the shaded paths along Su Causeway.",
+      "type": "output",
+      "modality": "voice",
+      "emotionTag": "smile",
+      "topic": "景区概况",
+      "createdAt": "2026-06-11T07:56:46.696Z"
+    },
+    {
+      "id": "msg-efe56e76",
+      "sessionId": "session-e1c1be64",
+      "content": "西湖十景都有哪些？",
+      "type": "input",
+      "modality": "text",
+      "emotionTag": "neutral",
+      "topic": "景区概况",
+      "createdAt": "2026-06-11T08:53:45.600Z"
+    },
+    {
+      "id": "msg-4eba31a5",
+      "sessionId": "session-e1c1be64",
+      "content": "先生，西湖十景包括苏堤春晓、曲院风荷、平湖秋月、断桥残雪、花港观鱼、柳浪闻莺、三潭印月、双峰插云、雷峰夕照、南屏晚钟。另外还有2007年评选的西湖新十景，比如灵隐禅踪、六和听涛等，非常适合您这样喜欢历史文化的游客。现在下午4点53分，气温33°C，体感较热，断桥和雷峰塔比较拥挤，建议您先去曲院风荷或花港观鱼，那里人流较少，还能欣赏荷花和古典园林，适合180分钟的行程。",
+      "type": "output",
+      "modality": "voice",
+      "emotionTag": "smile",
+      "topic": "景区概况",
+      "createdAt": "2026-06-11T08:53:49.692Z"
+    },
+    {
+      "id": "msg-6a56c2fc",
+      "sessionId": "session-e1c1be64",
+      "content": "路线",
+      "type": "input",
+      "modality": "text",
+      "emotionTag": "neutral",
+      "topic": "路线推荐",
+      "createdAt": "2026-06-11T08:54:07.655Z"
+    },
+    {
+      "id": "msg-4a9d7a9a",
+      "sessionId": "session-e1c1be64",
+      "content": "先生，根据您对历史文化的兴趣和180分钟的时间安排，我推荐您走“人文讲解深度线”的精华段：从白堤出发，沿途感受白居易治湖的诗意，再经苏堤前往雷峰塔。现在下午4点53分，阳光柔和，体感35°C较热，但曲院风荷和花港观鱼人流较少，适合先赏荷花与古典园林，再结合白蛇传传说登雷峰塔俯瞰全景。这样既能避开拥挤，又能深度体验西湖的人文底蕴。",
+      "type": "output",
+      "modality": "voice",
+      "emotionTag": "smile",
+      "topic": "路线推荐",
+      "createdAt": "2026-06-11T08:54:10.916Z"
+    },
+    {
+      "id": "msg-6dd8a16a",
+      "sessionId": "session-b5123c68",
+      "content": "你好",
+      "type": "input",
+      "modality": "text",
+      "emotionTag": "neutral",
+      "topic": "景区概况",
+      "createdAt": "2026-06-11T12:55:33.041Z"
+    },
+    {
+      "id": "msg-c73a515d",
+      "sessionId": "session-b5123c68",
+      "content": "晚上好，欢迎来到杭州西湖风景名胜区。当前气温28°C，体感30°C，有烟霾，建议您带上薄外套或口罩，夜间游览更舒适。西湖公共区域免费开放，但雷峰塔、岳庙等历史文化景点需单独购票，您对历史文化感兴趣，推荐优先前往雷峰塔或苏堤春晓，人流适中，适合夜游。",
+      "type": "output",
+      "modality": "voice",
+      "emotionTag": "smile",
+      "topic": "景区概况",
+      "createdAt": "2026-06-11T12:55:38.541Z"
+    },
+    {
+      "id": "msg-cdd79be2",
+      "sessionId": "session-b5123c68",
+      "content": "路线",
+      "type": "input",
+      "modality": "voice",
+      "emotionTag": "neutral",
+      "topic": "路线推荐",
+      "createdAt": "2026-06-11T12:55:59.733Z"
+    },
+    {
+      "id": "msg-e9a60e76",
+      "sessionId": "session-b5123c68",
+      "content": "晚上好，当前有烟霾且体感30°C，建议您戴上口罩，夜间游览更舒适。您对历史文化感兴趣，推荐走“人文讲解深度线”，途经岳王庙、白堤、苏堤、雷峰塔和净慈寺，围绕诗词、治湖历史与民间传说展开，约300分钟。不过您计划180分钟，可精简为：先访雷峰塔（俯瞰西湖全景，结合白蛇传传说），再沿苏堤春晓漫步，最后到白堤感受白居易的治湖诗韵，人流适中，夜游体验佳。",
+      "type": "output",
+      "modality": "voice",
+      "emotionTag": "smile",
+      "topic": "路线推荐",
+      "createdAt": "2026-06-11T12:56:03.399Z"
+    },
+    {
+      "id": "msg-c83632dd",
+      "sessionId": "session-b5123c68",
+      "content": "你知道去苏堤的路吗",
+      "type": "input",
+      "modality": "voice",
+      "emotionTag": "neutral",
+      "topic": "景点讲解",
+      "createdAt": "2026-06-11T12:56:25.960Z"
+    },
+    {
+      "id": "msg-03fb7d7a",
+      "sessionId": "session-b5123c68",
+      "content": "晚上好，苏堤春晓是西湖十景之一，由北宋诗人苏轼疏浚西湖时用淤泥筑堤而成，南北贯穿西湖，串联多座桥梁。当前有烟霾且体感30°C，建议您戴上口罩，从断桥残雪沿北山路步行约15分钟即可到达苏堤北入口，夜游人流适中，适合慢节奏漫步。",
+      "type": "output",
+      "modality": "voice",
+      "emotionTag": "smile",
+      "topic": "景点讲解",
+      "createdAt": "2026-06-11T12:56:28.458Z"
+    },
+    {
+      "id": "msg-b19ab1d5",
+      "sessionId": "session-b5123c68",
+      "content": "你说一下去速递的路线",
+      "type": "input",
+      "modality": "voice",
+      "emotionTag": "neutral",
+      "topic": "路线推荐",
+      "createdAt": "2026-06-11T12:56:39.953Z"
+    },
+    {
+      "id": "msg-95b5bbf2",
+      "sessionId": "session-b5123c68",
+      "content": "晚上好，您说的“速递”应该是指“苏堤”吧？苏堤春晓由北宋诗人苏轼疏浚西湖时用淤泥筑堤而成，南北贯穿西湖，串联多座桥梁。当前有烟霾且体感30°C，建议您戴上口罩，从断桥残雪沿北山路步行约15分钟即可到达苏堤北入口，夜游人流适中，适合慢节奏漫步。",
+      "type": "output",
+      "modality": "voice",
+      "emotionTag": "smile",
+      "topic": "路线推荐",
+      "createdAt": "2026-06-11T12:56:42.044Z"
+    },
+    {
+      "id": "msg-74de9fd3",
+      "sessionId": "session-7e44cc2f",
+      "content": "杭州天气怎么样",
+      "type": "input",
+      "modality": "voice",
+      "emotionTag": "neutral",
+      "topic": "景区概况",
+      "createdAt": "2026-06-11T12:57:49.281Z"
+    },
+    {
+      "id": "msg-09522caf",
+      "sessionId": "session-7e44cc2f",
+      "content": "Sir, currently there's a smoky haze in Hangzhou with a temperature of 28°C, feeling like 30°C. The humidity is 58% and the chance of rain is low at 8%. It's a bit hazy for outdoor photography, but the evening is pleasant for a stroll. I recommend visiting Broken Bridge or Leifeng Pagoda tonight, as all spots have moderate crowds. 中文关键信息：杭州当前有烟霾，体感30°C，湿度58%，降水概率低。适合傍晚游览断桥或雷峰塔，人流适中。",
+      "type": "output",
+      "modality": "voice",
+      "emotionTag": "smile",
+      "topic": "景区概况",
+      "createdAt": "2026-06-11T12:57:52.760Z"
+    },
+    {
+      "id": "msg-c2133d45",
+      "sessionId": "session-7e44cc2f",
+      "content": "用中文回答",
+      "type": "input",
+      "modality": "voice",
+      "emotionTag": "neutral",
+      "topic": "景区概况",
+      "createdAt": "2026-06-11T12:58:01.626Z"
+    },
+    {
+      "id": "msg-2827aee8",
+      "sessionId": "session-7e44cc2f",
+      "content": "Sir，当前杭州西湖有烟霾，体感30°C，湿度较高。西湖公共景区免费开放，但雷峰塔、岳庙等需单独购票。您对历史文化感兴趣，推荐今晚游览雷峰塔（人流适中），可了解白蛇传说与古塔历史。苏堤春晓适合明早步行，春季桃红柳绿，但今晚光线不足，建议改日清晨前往。",
+      "type": "output",
+      "modality": "voice",
+      "emotionTag": "surprised",
+      "topic": "景区概况",
+      "createdAt": "2026-06-11T12:58:04.530Z"
+    },
+    {
+      "id": "msg-609e502b",
+      "sessionId": "session-14af919f",
+      "content": "你好",
+      "type": "input",
+      "modality": "text",
+      "emotionTag": "neutral",
+      "topic": "景区概况",
+      "createdAt": "2026-06-13T06:59:28.952Z"
+    },
+    {
+      "id": "msg-9c99e233",
+      "sessionId": "session-14af919f",
+      "content": "你好，欢迎来到杭州西湖风景名胜区！我是你的AI导览员贾维斯。今天西湖细雨蒙蒙，体感26°C，湿度较高，建议带伞并穿轻便防滑鞋。目前断桥残雪、雷峰塔等景点人流密集，但春季（3-5月）正是西湖最美时节，白堤桃柳盛开，历史文化爱好者可优先探访岳庙或灵隐寺，避开拥挤。你有180分钟，我可以推荐一条避开人潮的路线，比如从花港观鱼漫步至杨公堤，感受雨中静谧。",
+      "type": "output",
+      "modality": "voice",
+      "emotionTag": "smile",
+      "topic": "景区概况",
+      "createdAt": "2026-06-13T06:59:33.662Z"
+    },
+    {
+      "id": "msg-8ac78ce8",
+      "sessionId": "session-4e752459",
+      "content": "路线",
+      "type": "input",
+      "modality": "text",
+      "emotionTag": "neutral",
+      "topic": "路线推荐",
+      "createdAt": "2026-06-13T11:35:51.237Z"
+    },
+    {
+      "id": "msg-4883acc1",
+      "sessionId": "session-4e752459",
+      "content": "晚上好，我是贾维斯。根据您对历史文化的兴趣和180分钟的计划时长，我推荐调整后的“半日经典首游线”：从断桥残雪出发，沿白堤经平湖秋月，再走苏堤春晓，最后抵达雷峰塔。这条路线覆盖白居易治湖的遗迹和白蛇传传说，非常适合您。当前细雨绵绵，体感21°C，建议带伞并穿防滑鞋，雷峰塔内观景不受影响，人流适中，游览会很舒适。",
+      "type": "output",
+      "modality": "voice",
+      "emotionTag": "smile",
+      "topic": "路线推荐",
+      "createdAt": "2026-06-13T11:35:55.879Z"
+    },
+    {
+      "id": "msg-6bfe22f2",
+      "sessionId": "session-7fde07cd",
+      "content": "西湖十景都有哪些？",
+      "type": "input",
+      "modality": "text",
+      "emotionTag": "neutral",
+      "topic": "景区概况",
+      "createdAt": "2026-06-13T11:52:24.592Z"
+    },
+    {
+      "id": "msg-e31e82a1",
+      "sessionId": "session-7fde07cd",
+      "content": "西湖十景包括苏堤春晓、曲院风荷、平湖秋月、断桥残雪、花港观鱼、柳浪闻莺、三潭印月、双峰插云、雷峰夕照和南屏晚钟。您对历史文化感兴趣，建议优先游览断桥残雪和雷峰塔，这两个景点人文底蕴深厚。今晚有小雨，体感21°C，人流适中，非常适合漫步赏景，记得带伞哦。",
+      "type": "output",
+      "modality": "voice",
+      "emotionTag": "smile",
+      "topic": "景区概况",
+      "createdAt": "2026-06-13T11:52:29.223Z"
+    },
+    {
+      "id": "msg-efed4376",
+      "sessionId": "session-8a88fa17",
+      "content": "路线",
+      "type": "input",
+      "modality": "text",
+      "emotionTag": "neutral",
+      "topic": "路线推荐",
+      "createdAt": "2026-06-14T13:11:36.424Z"
+    },
+    {
+      "id": "msg-402e5f3c",
+      "sessionId": "session-8a88fa17",
+      "content": "晚上好，贾维斯为您服务。根据您对历史文化的兴趣和180分钟的计划，我推荐您走“人文讲解深度线”的精华版：从断桥残雪出发，沿白堤感受白居易治湖的文人情怀，再经苏堤春晓抵达雷峰塔，结合白蛇传传说与吴越历史俯瞰西湖全景。当前人流适中，夜游雷峰塔可避开白天拥挤，塔上夜景别具韵味。若时间紧张，可跳过苏堤部分，直接打车至雷峰塔，节省约30分钟。",
+      "type": "output",
+      "modality": "voice",
+      "emotionTag": "smile",
+      "topic": "路线推荐",
+      "createdAt": "2026-06-14T13:11:42.985Z"
+    },
+    {
+      "id": "msg-2779a2dc",
+      "sessionId": "session-d5abab4a",
+      "content": "雷峰塔有什么历史故事？",
+      "type": "input",
+      "modality": "text",
+      "emotionTag": "neutral",
+      "topic": "历史文化",
+      "createdAt": "2026-06-16T05:39:11.652Z"
+    },
+    {
+      "id": "msg-40bb371b",
+      "sessionId": "session-d5abab4a",
+      "content": "雷峰塔最著名的故事与《白蛇传》紧密相连——传说中法海将白娘子镇压在塔下，而断桥则是她与许仙相遇之地，两者共同构成了这段民间传说的核心场景。现在的塔体是2002年重建的，您登塔后可以俯瞰西湖全景，非常适合结合吴越历史和传说来体验。今天天气多云、体感28°C，人流适中，建议您花约1小时游览，带上水并注意防晒。",
+      "type": "output",
+      "modality": "voice",
+      "emotionTag": "surprised",
+      "topic": "历史文化",
+      "createdAt": "2026-06-16T05:39:17.648Z"
+    },
+    {
+      "id": "msg-f65091aa",
+      "sessionId": "session-d48cf7ce",
+      "content": "雷峰塔有什么历史故事？",
+      "type": "input",
+      "modality": "text",
+      "emotionTag": "neutral",
+      "topic": "历史文化",
+      "createdAt": "2026-06-16T05:41:10.293Z"
+    },
+    {
+      "id": "msg-cf557249",
+      "sessionId": "session-d48cf7ce",
+      "content": "关于雷峰塔：雷峰塔坐落于夕照山上，与白蛇传传说紧密相连。现存塔体为重建版本，塔内可俯瞰西湖全景，适合结合民间传说、吴越历史与现代观景体验进行讲解。 断桥与雷峰塔都和白蛇传故事强相关，断桥常被视作白娘子与许仙相遇之地，雷峰塔则关联故事后段传说。",
+      "type": "output",
+      "modality": "voice",
+      "emotionTag": "surprised",
+      "topic": "历史文化",
+      "createdAt": "2026-06-16T05:41:10.595Z"
+    },
+    {
+      "id": "msg-92a1c74d",
+      "sessionId": "session-54fbf6c5",
+      "content": "你好",
+      "type": "input",
+      "modality": "text",
+      "emotionTag": "neutral",
+      "topic": "景区概况",
+      "createdAt": "2026-06-16T05:47:43.171Z"
+    },
+    {
+      "id": "msg-d74d7edf",
+      "sessionId": "session-54fbf6c5",
+      "content": "关于西湖要门票吗？：西湖公共景区通常不需要门票，但雷峰塔、岳庙、灵隐等具体景点需单独购票。 西湖四季皆美，但最推荐的游览季节是春季（3-5月）和秋季（9-11月）。春天白堤桃柳盛开、太子湾郁金香绽放，气温宜人；秋天满觉陇桂花飘香、北山路银杏金黄，秋高气爽。夏季（6-8月）虽然炎热，但曲院风荷荷花盛开和西湖音乐喷泉是亮点。冬季（12-2月）断桥残雪十分难得，但需碰运气。建议避开国庆和五一假期，选择工作日或非节假日前往体验更佳。",
+      "type": "output",
+      "modality": "voice",
+      "emotionTag": "smile",
+      "topic": "景区概况",
+      "createdAt": "2026-06-16T05:47:43.472Z"
+    },
+    {
+      "id": "msg-31635a72",
+      "sessionId": "session-54fbf6c5",
+      "content": "Which route is best for photography?",
+      "type": "input",
+      "modality": "text",
+      "emotionTag": "neutral",
+      "topic": "景区概况",
+      "createdAt": "2026-06-16T05:47:52.864Z"
+    },
+    {
+      "id": "msg-f8d0e1f6",
+      "sessionId": "session-54fbf6c5",
+      "content": "关于半日游建议：如果只有半天时间，建议优先游览断桥、白堤、平湖秋月、苏堤和雷峰塔，形成从北向南的经典路线。该路线兼顾西湖代表性景观、人文故事和湖景视野，适合首次到访游客。 传统西湖十景包括：苏堤春晓、曲院风荷、平湖秋月、断桥残雪、花港观鱼、柳浪闻莺、三潭印月、双峰插云、雷峰夕照、南屏晚钟。2007年还评选出了西湖新十景：灵隐禅踪、六和听涛、岳墓栖霞、湖滨晴雨、钱祠表忠、万松书缘、杨堤景行、三台云水、梅坞春早、北街梦寻。这些景观涵盖了西湖的自然风光和人文景点，是游览西湖的核心参考。",
+      "type": "output",
+      "modality": "voice",
+      "emotionTag": "smile",
+      "topic": "景区概况",
+      "createdAt": "2026-06-16T05:47:53.166Z"
+    },
+    {
+      "id": "msg-d6640aca",
+      "sessionId": "session-54fbf6c5",
+      "content": "路线",
+      "type": "input",
+      "modality": "text",
+      "emotionTag": "neutral",
+      "topic": "路线推荐",
+      "createdAt": "2026-06-16T05:48:02.458Z"
+    },
+    {
+      "id": "msg-041c7806",
+      "sessionId": "session-54fbf6c5",
+      "content": "按照你当前的兴趣偏好，我建议走“半日经典首游线”。这条路线大约 240 分钟，重点经过 断桥残雪、白堤、平湖秋月、苏堤春晓、雷峰塔。适合首次到访游客，覆盖西湖高频打卡点、人文故事和观景视角。",
+      "type": "output",
+      "modality": "voice",
+      "emotionTag": "smile",
+      "topic": "路线推荐",
+      "createdAt": "2026-06-16T05:48:02.760Z"
+    },
+    {
+      "id": "msg-773dba78",
+      "sessionId": "session-08341bbb",
+      "content": "NIHAO",
+      "type": "input",
+      "modality": "text",
+      "emotionTag": "neutral",
+      "topic": "景区概况",
+      "createdAt": "2026-06-16T06:43:00.170Z"
+    },
+    {
+      "id": "msg-692678af",
+      "sessionId": "session-08341bbb",
+      "content": "关于白居易与西湖：唐代诗人白居易任杭州刺史期间曾治理西湖水利，并写下多首与西湖相关的诗作。西湖的人文记忆不仅来自景色本身，也来自历代文人对其持续的书写与营造。 断桥位于白堤东端，是西湖最具辨识度的桥景之一。冬季积雪初融时，桥面若隐若现，因此得名断桥残雪。它也因白娘子与许仙相遇的故事被游客频繁问及。",
+      "type": "output",
+      "modality": "voice",
+      "emotionTag": "smile",
+      "topic": "景区概况",
+      "createdAt": "2026-06-16T06:43:00.472Z"
+    },
+    {
+      "id": "msg-0918b5b4",
+      "sessionId": "session-7ddb3c27",
+      "content": "你好",
+      "type": "input",
+      "modality": "text",
+      "emotionTag": "neutral",
+      "topic": "景区概况",
+      "createdAt": "2026-06-16T10:02:30.914Z"
+    },
+    {
+      "id": "msg-d6aa592c",
+      "sessionId": "session-7ddb3c27",
+      "content": "关于西湖要门票吗？：西湖公共景区通常不需要门票，但雷峰塔、岳庙、灵隐等具体景点需单独购票。 西湖四季皆美，但最推荐的游览季节是春季（3-5月）和秋季（9-11月）。春天白堤桃柳盛开、太子湾郁金香绽放，气温宜人；秋天满觉陇桂花飘香、北山路银杏金黄，秋高气爽。夏季（6-8月）虽然炎热，但曲院风荷荷花盛开和西湖音乐喷泉是亮点。冬季（12-2月）断桥残雪十分难得，但需碰运气。建议避开国庆和五一假期，选择工作日或非节假日前往体验更佳。",
+      "type": "output",
+      "modality": "voice",
+      "emotionTag": "smile",
+      "topic": "景区概况",
+      "createdAt": "2026-06-16T10:02:31.216Z"
+    },
+    {
+      "id": "msg-c6fc91d8",
+      "sessionId": "session-1bb29272",
+      "content": "你好",
+      "type": "input",
+      "modality": "text",
+      "emotionTag": "neutral",
+      "topic": "景区概况",
+      "createdAt": "2026-06-20T14:06:47.454Z"
+    },
+    {
+      "id": "msg-007222d6",
+      "sessionId": "session-1bb29272",
+      "content": "关于西湖要门票吗？：西湖公共景区通常不需要门票，但雷峰塔、岳庙、灵隐等具体景点需单独购票。 西湖四季皆美，但最推荐的游览季节是春季（3-5月）和秋季（9-11月）。春天白堤桃柳盛开、太子湾郁金香绽放，气温宜人；秋天满觉陇桂花飘香、北山路银杏金黄，秋高气爽。夏季（6-8月）虽然炎热，但曲院风荷荷花盛开和西湖音乐喷泉是亮点。冬季（12-2月）断桥残雪十分难得，但需碰运气。建议避开国庆和五一假期，选择工作日或非节假日前往体验更佳。",
+      "type": "output",
+      "modality": "voice",
+      "emotionTag": "smile",
+      "topic": "景区概况",
+      "createdAt": "2026-06-20T14:06:47.764Z"
+    },
+    {
+      "id": "msg-6fc1a749",
+      "sessionId": "session-3fee6ad0",
+      "content": "路线",
+      "type": "input",
+      "modality": "text",
+      "emotionTag": "neutral",
+      "topic": "路线推荐",
+      "createdAt": "2026-06-20T14:55:50.832Z"
+    },
+    {
+      "id": "msg-7e3b5afe",
+      "sessionId": "session-3fee6ad0",
+      "content": "按照你当前的兴趣偏好，我建议走“半日经典首游线”。这条路线大约 240 分钟，重点经过 断桥残雪、白堤、平湖秋月、苏堤春晓、雷峰塔。适合首次到访游客，覆盖西湖高频打卡点、人文故事和观景视角。",
+      "type": "output",
+      "modality": "voice",
+      "emotionTag": "smile",
+      "topic": "路线推荐",
+      "createdAt": "2026-06-20T14:55:51.149Z"
+    },
+    {
+      "id": "msg-7c69e5cc",
+      "sessionId": "session-68a59e7c",
+      "content": "How to tour West Lake in half a day?",
+      "type": "input",
+      "modality": "text",
+      "emotionTag": "neutral",
+      "topic": "景区概况",
+      "createdAt": "2026-06-20T15:06:10.458Z"
+    },
+    {
+      "id": "msg-923af02a",
+      "sessionId": "session-68a59e7c",
+      "content": "关于白居易与西湖：唐代诗人白居易任杭州刺史期间曾治理西湖水利，并写下多首与西湖相关的诗作。西湖的人文记忆不仅来自景色本身，也来自历代文人对其持续的书写与营造。 如果只有半天时间，建议优先游览断桥、白堤、平湖秋月、苏堤和雷峰塔，形成从北向南的经典路线。该路线兼顾西湖代表性景观、人文故事和湖景视野，适合首次到访游客。",
+      "type": "output",
+      "modality": "voice",
+      "emotionTag": "smile",
+      "topic": "景区概况",
+      "createdAt": "2026-06-20T15:06:10.769Z"
+    },
+    {
+      "id": "msg-356552c3",
+      "sessionId": "session-bd7727b2",
+      "content": "nihao",
+      "type": "input",
+      "modality": "text",
+      "emotionTag": "neutral",
+      "topic": "景区概况",
+      "createdAt": "2026-06-22T08:24:45.262Z"
+    },
+    {
+      "id": "msg-a1368569",
+      "sessionId": "session-bd7727b2",
+      "content": "关于白居易与西湖：唐代诗人白居易任杭州刺史期间曾治理西湖水利，并写下多首与西湖相关的诗作。西湖的人文记忆不仅来自景色本身，也来自历代文人对其持续的书写与营造。 断桥位于白堤东端，是西湖最具辨识度的桥景之一。冬季积雪初融时，桥面若隐若现，因此得名断桥残雪。它也因白娘子与许仙相遇的故事被游客频繁问及。",
+      "type": "output",
+      "modality": "voice",
+      "emotionTag": "smile",
+      "topic": "景区概况",
+      "createdAt": "2026-06-22T08:24:45.574Z"
+    },
+    {
+      "id": "msg-a53cb604",
+      "sessionId": "session-0faba2ee",
+      "content": "你好",
+      "type": "input",
+      "modality": "text",
+      "emotionTag": "neutral",
+      "topic": "景区概况",
+      "createdAt": "2026-06-23T03:15:15.097Z"
+    },
+    {
+      "id": "msg-35ef678a",
+      "sessionId": "session-0faba2ee",
+      "content": "关于西湖要门票吗？：西湖公共景区通常不需要门票，但雷峰塔、岳庙、灵隐等具体景点需单独购票。 西湖四季皆美，但最推荐的游览季节是春季（3-5月）和秋季（9-11月）。春天白堤桃柳盛开、太子湾郁金香绽放，气温宜人；秋天满觉陇桂花飘香、北山路银杏金黄，秋高气爽。夏季（6-8月）虽然炎热，但曲院风荷荷花盛开和西湖音乐喷泉是亮点。冬季（12-2月）断桥残雪十分难得，但需碰运气。建议避开国庆和五一假期，选择工作日或非节假日前往体验更佳。",
+      "type": "output",
+      "modality": "voice",
+      "emotionTag": "smile",
+      "topic": "景区概况",
+      "createdAt": "2026-06-23T03:15:15.400Z"
+    },
+    {
+      "id": "msg-048b0299",
+      "sessionId": "session-8f40a1f9",
+      "content": "你好",
+      "type": "input",
+      "modality": "text",
+      "emotionTag": "neutral",
+      "topic": "景区概况",
+      "createdAt": "2026-06-23T04:49:30.545Z"
+    },
+    {
+      "id": "msg-ec70e727",
+      "sessionId": "session-8f40a1f9",
+      "content": "关于西湖要门票吗？：西湖公共景区通常不需要门票，但雷峰塔、岳庙、灵隐等具体景点需单独购票。 西湖四季皆美，但最推荐的游览季节是春季（3-5月）和秋季（9-11月）。春天白堤桃柳盛开、太子湾郁金香绽放，气温宜人；秋天满觉陇桂花飘香、北山路银杏金黄，秋高气爽。夏季（6-8月）虽然炎热，但曲院风荷荷花盛开和西湖音乐喷泉是亮点。冬季（12-2月）断桥残雪十分难得，但需碰运气。建议避开国庆和五一假期，选择工作日或非节假日前往体验更佳。",
+      "type": "output",
+      "modality": "voice",
+      "emotionTag": "smile",
+      "topic": "景区概况",
+      "createdAt": "2026-06-23T04:49:30.846Z"
+    },
+    {
+      "id": "msg-7d3a1fd9",
+      "sessionId": "session-8f40a1f9",
+      "content": "你好",
+      "type": "input",
+      "modality": "text",
+      "emotionTag": "neutral",
+      "topic": "景区概况",
+      "createdAt": "2026-06-23T05:05:24.454Z"
+    },
+    {
+      "id": "msg-73e88cc9",
+      "sessionId": "session-8f40a1f9",
+      "content": "关于西湖要门票吗？：西湖公共景区通常不需要门票，但雷峰塔、岳庙、灵隐等具体景点需单独购票。 西湖四季皆美，但最推荐的游览季节是春季（3-5月）和秋季（9-11月）。春天白堤桃柳盛开、太子湾郁金香绽放，气温宜人；秋天满觉陇桂花飘香、北山路银杏金黄，秋高气爽。夏季（6-8月）虽然炎热，但曲院风荷荷花盛开和西湖音乐喷泉是亮点。冬季（12-2月）断桥残雪十分难得，但需碰运气。建议避开国庆和五一假期，选择工作日或非节假日前往体验更佳。",
+      "type": "output",
+      "modality": "voice",
+      "emotionTag": "smile",
+      "topic": "景区概况",
+      "createdAt": "2026-06-23T05:05:24.755Z"
+    },
+    {
+      "id": "msg-ecf347de",
+      "sessionId": "session-a044d81f",
+      "content": "你好",
+      "type": "input",
+      "modality": "text",
+      "emotionTag": "neutral",
+      "topic": "景区概况",
+      "createdAt": "2026-06-23T05:05:38.108Z"
+    },
+    {
+      "id": "msg-24d9f7fd",
+      "sessionId": "session-a044d81f",
+      "content": "关于西湖要门票吗？：西湖公共景区通常不需要门票，但雷峰塔、岳庙、灵隐等具体景点需单独购票。 西湖四季皆美，但最推荐的游览季节是春季（3-5月）和秋季（9-11月）。春天白堤桃柳盛开、太子湾郁金香绽放，气温宜人；秋天满觉陇桂花飘香、北山路银杏金黄，秋高气爽。夏季（6-8月）虽然炎热，但曲院风荷荷花盛开和西湖音乐喷泉是亮点。冬季（12-2月）断桥残雪十分难得，但需碰运气。建议避开国庆和五一假期，选择工作日或非节假日前往体验更佳。",
+      "type": "output",
+      "modality": "voice",
+      "emotionTag": "smile",
+      "topic": "景区概况",
+      "createdAt": "2026-06-23T05:05:38.409Z"
+    },
+    {
+      "id": "msg-6d4852c0",
+      "sessionId": "session-a044d81f",
+      "content": "路线",
+      "type": "input",
+      "modality": "text",
+      "emotionTag": "neutral",
+      "topic": "路线推荐",
+      "createdAt": "2026-06-23T05:05:54.095Z"
+    },
+    {
+      "id": "msg-9a26665b",
+      "sessionId": "session-a044d81f",
+      "content": "按照你当前的兴趣偏好，我建议走“半日经典首游线”。这条路线大约 240 分钟，重点经过 断桥残雪、白堤、平湖秋月、苏堤春晓、雷峰塔。适合首次到访游客，覆盖西湖高频打卡点、人文故事和观景视角。",
+      "type": "output",
+      "modality": "voice",
+      "emotionTag": "smile",
+      "topic": "路线推荐",
+      "createdAt": "2026-06-23T05:05:54.396Z"
+    },
+    {
+      "id": "msg-4a2d8bc9",
+      "sessionId": "session-6b594ab0",
+      "content": "路线",
+      "type": "input",
+      "modality": "text",
+      "emotionTag": "neutral",
+      "topic": "路线推荐",
+      "createdAt": "2026-06-24T13:46:17.247Z"
+    },
+    {
+      "id": "msg-0dee426a",
+      "sessionId": "session-6b594ab0",
+      "content": "按照你当前的兴趣偏好，我建议走“半日经典首游线”。这条路线大约 240 分钟，重点经过 断桥残雪、白堤、平湖秋月、苏堤春晓、雷峰塔。适合首次到访游客，覆盖西湖高频打卡点、人文故事和观景视角。",
+      "type": "output",
+      "modality": "voice",
+      "emotionTag": "smile",
+      "topic": "路线推荐",
+      "createdAt": "2026-06-24T13:46:17.552Z"
     }
   ],
   "documents": [],
@@ -2618,6 +6062,71 @@
         "传说",
         "许仙",
         "白娘子"
+      ]
+    },
+    {
+      "id": "faq-005",
+      "question": "西湖十景有哪些？",
+      "answer": "传统西湖十景包括：苏堤春晓、曲院风荷、平湖秋月、断桥残雪、花港观鱼、柳浪闻莺、三潭印月、双峰插云、雷峰夕照、南屏晚钟。2007年还评选出了西湖新十景：灵隐禅踪、六和听涛、岳墓栖霞、湖滨晴雨、钱祠表忠、万松书缘、杨堤景行、三台云水、梅坞春早、北街梦寻。这些景观涵盖了西湖的自然风光和人文景点，是游览西湖的核心参考。",
+      "keywords": [
+        "十景",
+        "十大名景",
+        "哪些景"
+      ]
+    },
+    {
+      "id": "faq-006",
+      "question": "西湖最佳游览季节？",
+      "answer": "西湖四季皆美，但最推荐的游览季节是春季（3-5月）和秋季（9-11月）。春天白堤桃柳盛开、太子湾郁金香绽放，气温宜人；秋天满觉陇桂花飘香、北山路银杏金黄，秋高气爽。夏季（6-8月）虽然炎热，但曲院风荷荷花盛开和西湖音乐喷泉是亮点。冬季（12-2月）断桥残雪十分难得，但需碰运气。建议避开国庆和五一假期，选择工作日或非节假日前往体验更佳。",
+      "keywords": [
+        "季节",
+        "什么时候",
+        "几月",
+        "最佳"
+      ]
+    },
+    {
+      "id": "faq-007",
+      "question": "西湖周边有什么好吃的？",
+      "answer": "西湖周边美食丰富，以杭帮菜为主。必吃经典菜品包括：西湖醋鱼（酸甜鲜嫩，楼外楼最出名）、龙井虾仁（茶香配虾鲜）、东坡肉（肥而不腻）、叫化童鸡（荷叶泥烤）。小吃方面推荐去知味观品尝小笼包、猫耳朵、片儿川等传统小吃。老字号餐厅推荐楼外楼（孤山路）、知味观（仁和路总店和湖滨分店）、山外山（玉泉路）。此外，南山路和北山路沿线也有许多特色餐厅和咖啡馆，可以边用餐边欣赏湖景。",
+      "keywords": [
+        "美食",
+        "吃",
+        "餐厅",
+        "好吃的",
+        "特色菜"
+      ]
+    },
+    {
+      "id": "faq-008",
+      "question": "龙井茶在哪里可以买到正宗的？",
+      "answer": "购买正宗西湖龙井茶推荐以下几个途径：（1）龙井村和梅家坞：这两个是西湖龙井的核心产区，茶农自产自销，品质有保障。建议春季（3-4月）前往，可以直接在茶农家品尝和购买明前龙井。（2）中国茶叶博物馆（龙井路双峰村）：馆内有正规茶品展示和销售。（3）杭州市茶叶市场（如西湖茶市）：品种齐全但需鉴别真伪。购买注意事项：正宗西湖龙井有地理标志保护，包装上应有西湖龙井地理标志；价格方面，明前龙井一般在1000元/斤以上，雨前茶在500-800元/斤左右。警惕景区门口价格过低的产品，可能是外地仿冒茶。",
+      "keywords": [
+        "龙井",
+        "买茶",
+        "正宗",
+        "买"
+      ]
+    },
+    {
+      "id": "faq-009",
+      "question": "西湖拍照哪里最出片？",
+      "answer": "西湖最出片的拍摄地点推荐：（1）断桥，拍摄湖景和北里湖的经典角度，雪景时最美；（2）苏堤映波桥，可以同时拍到苏堤、湖面和远处的雷峰塔；（3）雷峰塔，登塔俯瞰西湖全景，雷峰夕照夕阳时最美；（4）三潭印月，经典的一元人民币背景；（5）郭庄，精致的古典园林，透过月洞门借景西湖；（6）宝石山，登顶可以拍到西湖全景和城市天际线，夜景特别美；（7）茅家埠，晨雾中的湿地风光，人少景美。最佳拍摄时间是日出前和日落前各一小时，也就是清晨6:00-7:30和傍晚16:30-18:30。雨天西湖也别有韵味，适合拍水墨风照片。",
+      "keywords": [
+        "拍照",
+        "摄影",
+        "出片",
+        "打卡"
+      ]
+    },
+    {
+      "id": "faq-010",
+      "question": "游船怎么坐？",
+      "answer": "西湖游船乘坐方式如下：主要码头有湖滨码头（一公园旁）、中山码头、花港码头。游船类型：（1）大型画舫船，55元/人，约30-40分钟，含上三潭印月岛；（2）手划船（人工摇橹），约150元/小时，限乘4-6人，适合小团体；（3）脚踏船/自划船，约50元/小时，适合体验。推荐路线：从湖滨码头乘船到三潭印月（小瀛洲）游览，再乘船到花港码头上岸。运营时间一般为8:00-17:00（夏季到17:30）。节假日排队较长，建议错峰出行。可以现场买票，也可通过西湖旅游官方小程序提前预约。",
+      "keywords": [
+        "游船",
+        "坐船",
+        "划船"
       ]
     }
   ],
@@ -3351,6 +6860,1813 @@
       ],
       "createdAt": "2026-06-03T06:28:25.845Z",
       "updatedAt": "2026-06-03T06:28:25.845Z"
+    },
+    {
+      "id": "kb-001",
+      "title": "白堤",
+      "content": "白堤是西湖最著名的堤岸之一，东起断桥残雪，西至平湖秋月，全长约1公里。白堤原名“白沙堤”，相传为唐代诗人白居易任杭州刺史时主持修筑。堤上两侧种植了大量桃花和垂柳，每逢春天，桃红柳绿，交相辉映，形成“一株杨柳一株桃”的经典景观，被誉为西湖春天最美的去处。白堤不仅是赏景胜地，也是感受西湖人文历史的绝佳场所，沿堤漫步可远眺湖光山色，近观断桥、锦带桥等古迹。",
+      "category": "景点讲解",
+      "sourceDocId": null,
+      "keywords": [
+        "白堤",
+        "白居易",
+        "断桥",
+        "平湖秋月",
+        "桃花",
+        "垂柳",
+        "白沙堤",
+        "春天"
+      ],
+      "vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "createdAt": "2026-06-11T12:00:00.000Z",
+      "updatedAt": "2026-06-11T12:00:00.000Z"
+    },
+    {
+      "id": "kb-002",
+      "title": "平湖秋月",
+      "content": "平湖秋月位于白堤西端，是西湖十景之一。这里三面临水，建有观景平台，是杭州中秋赏月的最佳去处。每逢中秋佳节，皓月当空，湖面波光粼粼，月色与湖光交相辉映，“平湖秋月”之名由此而来。历史上许多文人墨客在此留下诗篇。平台西侧有平湖秋月碑亭，是游客打卡的标志性景点。白天可在此远眺湖光山色，夜晚赏月则别有一番意境。周边还有浙江省博物馆（孤山馆区），可以一并游览。",
+      "category": "景点讲解",
+      "sourceDocId": null,
+      "keywords": [
+        "平湖秋月",
+        "中秋",
+        "赏月",
+        "西湖十景",
+        "观景平台",
+        "白堤",
+        "孤山"
+      ],
+      "vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "createdAt": "2026-06-11T12:00:00.000Z",
+      "updatedAt": "2026-06-11T12:00:00.000Z"
+    },
+    {
+      "id": "kb-003",
+      "title": "曲院风荷",
+      "content": "曲院风荷是西湖十景之一，位于西湖西侧，是夏日赏荷的最佳去处。其前身是南宋时期的皇家酿酒作坊，因周围遍植荷花而得名。如今曲院风荷占地约14公顷，拥有大小荷花池数十个，种植了上百种荷花品种，每年6月至8月为最佳观赏期。园内分为风荷景区、密林区、岳湖景区等。漫步其间，满池碧绿荷叶，粉色荷花点缀其间，微风拂过，荷香阵阵，令人心旷神怡。景区内还有九曲桥、迎薰阁等古典建筑，是拍照和纳凉的绝佳去处。",
+      "category": "景点讲解",
+      "sourceDocId": null,
+      "keywords": [
+        "曲院风荷",
+        "荷花",
+        "夏日",
+        "赏荷",
+        "西湖十景",
+        "南宋",
+        "酿酒",
+        "九曲桥"
+      ],
+      "vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "createdAt": "2026-06-11T12:00:00.000Z",
+      "updatedAt": "2026-06-11T12:00:00.000Z"
+    },
+    {
+      "id": "kb-004",
+      "title": "杨公堤",
+      "content": "杨公堤与苏堤、白堤并称西湖三堤，位于西湖西侧，南起虎跑路，北至灵隐路，全长约2.8公里。杨公堤为明代杭州知府杨孟瑛疏浚西湖时所筑，因纪念其功绩而得名。堤上有六座石拱桥，合称“六桥烟柳”，分别是环璧、流金、卧龙、隐秀、景行、浚源桥。相比苏堤和白堤的热闹，杨公堤更显幽静清雅，沿途绿树成荫，湖光掩映，是骑行、散步和摄影的绝佳去处。堤旁还有茅家埠、乌龟潭、浴鹄湾等原生态景观区域，适合深度游览。",
+      "category": "景点讲解",
+      "sourceDocId": null,
+      "keywords": [
+        "杨公堤",
+        "杨孟瑛",
+        "六桥烟柳",
+        "西湖三堤",
+        "幽静",
+        "骑行",
+        "茅家埠"
+      ],
+      "vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "createdAt": "2026-06-11T12:00:00.000Z",
+      "updatedAt": "2026-06-11T12:00:00.000Z"
+    },
+    {
+      "id": "kb-005",
+      "title": "花港观鱼",
+      "content": "花港观鱼是西湖十景之一，位于苏堤南端西侧。景区占地约20余公顷，以花和鱼为主题，分为红鱼池、牡丹园、花港、密林等区域。红鱼池是核心景点，池中养有数千条红锦鲤，游客投喂鱼食时群鱼争食，场面壮观。牡丹园种植了数十个品种的牡丹和芍药，每年4月花开时节满园锦绣。“花港观鱼”四字为清朝康熙皇帝南巡时亲笔题写，现刻于景区石碑上。景区内还有港汊、假山、亭台楼阁等传统园林景观，是西湖景区中休闲游览的热门选择。",
+      "category": "景点讲解",
+      "sourceDocId": null,
+      "keywords": [
+        "花港观鱼",
+        "红鱼池",
+        "锦鲤",
+        "牡丹园",
+        "康熙",
+        "西湖十景",
+        "苏堤",
+        "观鱼"
+      ],
+      "vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "createdAt": "2026-06-11T12:00:00.000Z",
+      "updatedAt": "2026-06-11T12:00:00.000Z"
+    },
+    {
+      "id": "kb-006",
+      "title": "茅家埠",
+      "content": "茅家埠位于西湖西侧杨公堤旁，是一片保留较为完整的原生态湿地景观区。与其他热门景点相比，茅家埠少了人工雕琢的痕迹，多了自然野趣。这里水网密布，芦苇丛生，水鸟栖息，是西湖周边少有的生态秘境。茅家埠一带有不少茶农开的农家乐，可以品尝正宗的龙井茶和杭州农家菜，体验采茶、制茶的乐趣。清晨和傍晚时分，湖面雾气缭绕，如入仙境。茅家埠还是通往龙井村和梅家坞的起点之一，适合作为深度游的首站。",
+      "category": "景点讲解",
+      "sourceDocId": null,
+      "keywords": [
+        "茅家埠",
+        "湿地",
+        "野趣",
+        "农家乐",
+        "茶农",
+        "龙井",
+        "杨公堤",
+        "原生态"
+      ],
+      "vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "createdAt": "2026-06-11T12:00:00.000Z",
+      "updatedAt": "2026-06-11T12:00:00.000Z"
+    },
+    {
+      "id": "kb-007",
+      "title": "岳王庙",
+      "content": "岳王庙（岳飞庙）位于西湖西北角，北山路与保俶路交叉口，是纪念南宋抗金名将岳飞的祠庙。岳飞精忠报国，却被奸臣秦桧以“莫须有”的罪名害死于风波亭。岳王庙始建于南宋，历经多次重建，现有建筑主要为清代风格。庙内主要建筑包括忠烈祠、岳飞墓以及岳云墓。忠烈祠内供奉岳飞坐像，上方悬挂“还我河山”匾额。墓道两侧有铁铸的秦桧等四奸臣跪像。庙内还刻有岳飞名作满江红词碑。岳王庙是西湖景区中最重要的爱国主义教育基地之一。",
+      "category": "景点讲解",
+      "sourceDocId": null,
+      "keywords": [
+        "岳王庙",
+        "岳飞",
+        "精忠报国",
+        "满江红",
+        "秦桧",
+        "风波亭",
+        "忠烈祠",
+        "抗金"
+      ],
+      "vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "createdAt": "2026-06-11T12:00:00.000Z",
+      "updatedAt": "2026-06-11T12:00:00.000Z"
+    },
+    {
+      "id": "kb-008",
+      "title": "净慈寺",
+      "content": "净慈寺全称“净慈报恩光孝禅寺”，位于西湖南岸南屏山麓，是西湖著名的千年古刹，与灵隐寺并称杭州两大名寺。净慈寺始建于五代后周显德元年（954年），距今已有一千多年历史。这里是“南屏晚钟”的发源地，每日暮色降临，古钟敲响，钟声悠扬，回荡在湖山之间，意境深远。净慈寺还与济公和尚的传说密切相关，相传济公曾在此修行，寺内至今保留有运木古井等与济公相关的遗迹。寺内还有如净法师塔、济公殿等建筑，是了解佛教文化和西湖传说的重要场所。",
+      "category": "景点讲解",
+      "sourceDocId": null,
+      "keywords": [
+        "净慈寺",
+        "南屏晚钟",
+        "济公",
+        "古刹",
+        "南屏山",
+        "灵隐寺",
+        "运木古井",
+        "佛教"
+      ],
+      "vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "createdAt": "2026-06-11T12:00:00.000Z",
+      "updatedAt": "2026-06-11T12:00:00.000Z"
+    },
+    {
+      "id": "kb-009",
+      "title": "三潭印月",
+      "content": "三潭印月是西湖十景之一，被誉为“西湖第一胜景”，也是西湖的标志性景观。三潭印月位于西湖外湖偏南的小瀛洲岛上，岛南湖面上有三座石塔，塔身中空，球形塔腹各有五个圆孔。每逢中秋之夜，在塔中点上蜡烛，洞口蒙上薄纸，烛光透出，倒映湖中，宛如多个月亮，与天上一轮明月交辉，形成“天上月一轮，湖中影成三”的奇观。三潭印月的图案被印在第五套人民币一元纸币的背面，是人民币上最具文化韵味的风景之一。游览三潭印月需乘坐西湖游船前往，小瀛洲岛上还有先贤祠、开网亭等景点。",
+      "category": "景点讲解",
+      "sourceDocId": null,
+      "keywords": [
+        "三潭印月",
+        "小瀛洲",
+        "一元人民币",
+        "西湖十景",
+        "石塔",
+        "中秋",
+        "游船",
+        "西湖标志"
+      ],
+      "vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "createdAt": "2026-06-11T12:00:00.000Z",
+      "updatedAt": "2026-06-11T12:00:00.000Z"
+    },
+    {
+      "id": "kb-010",
+      "title": "南屏晚钟",
+      "content": "南屏晚钟是西湖十景之一，因净慈寺内的青铜梵钟而得名。南屏山位于西湖南岸，山体由石灰岩构成，每当净慈寺的晚钟敲响，钟声通过南屏山的岩石回音壁效应，在湖面上久久回荡，形成悠远绵长的音响效果。历史上南屏晚钟与雷峰夕照隔湖相望，一东一西，互为映衬。唐代诗人张祜曾写下“南屏一钟到客船”的诗句，明代以后南屏晚钟正式成为西湖十景之一。如今净慈寺的铜钟重达十余吨，每天傍晚的钟声仍然是西湖最具意境的体验之一。",
+      "category": "景点讲解",
+      "sourceDocId": null,
+      "keywords": [
+        "南屏晚钟",
+        "净慈寺",
+        "西湖十景",
+        "钟声",
+        "南屏山",
+        "铜钟",
+        "张祜",
+        "意境"
+      ],
+      "vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "createdAt": "2026-06-11T12:00:00.000Z",
+      "updatedAt": "2026-06-11T12:00:00.000Z"
+    },
+    {
+      "id": "kb-011",
+      "title": "苏轼与西湖",
+      "content": "苏轼（苏东坡）与西湖有着不解之缘。北宋元祐四年（1089年），苏轼第二次到杭州任知州，看到西湖葑草蔓蔽、淤塞严重，上奏朝廷请求疏浚西湖，并动用二十万民工疏浚淤泥，筑成一条贯穿南北的长堤，后人称之为苏堤。苏堤全长约2.8公里，堤上建有六座单孔石拱桥（映波、锁澜、望山、压堤、东浦、跨虹），堤岸两侧遍植桃花和杨柳，形成苏堤春晓的经典景观，为西湖十景之首。苏轼还留下千古名篇《饮湖上初晴后雨》：水光潋滟晴方好，山色空蒙雨亦奇。欲把西湖比西子，淡妆浓抹总相宜。这首诗将西湖比作美女西施，成为西湖最著名的文学写照。苏轼一生两度在杭州为官，对西湖的保护和开发做出了重大贡献。",
+      "category": "历史文化",
+      "sourceDocId": null,
+      "keywords": [
+        "苏轼",
+        "苏东坡",
+        "苏堤",
+        "疏浚",
+        "西湖十景",
+        "苏堤春晓",
+        "饮湖上初晴后雨",
+        "西施"
+      ],
+      "vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "createdAt": "2026-06-11T12:00:00.000Z",
+      "updatedAt": "2026-06-11T12:00:00.000Z"
+    },
+    {
+      "id": "kb-012",
+      "title": "白蛇传传说",
+      "content": "白蛇传是中国四大民间爱情传说之一，与西湖关系极为密切。故事讲述了白蛇精白素贞（白娘子）化为人形，与杭州书生许仙在西湖断桥相遇相爱，结为夫妻。后来金山寺法海和尚从中作梗，以妖孽之名拆散二人，最终将白娘子镇压在雷峰塔下。传说中的经典场景“断桥相会”就发生在西湖断桥，“水漫金山”则是白娘子为救许仙而施展法力的壮烈场面。白蛇传传说在西湖留下了多处文化遗迹：断桥被视为白娘子与许仙相遇之地，雷峰塔则是法海镇压白蛇之所。这个凄美的爱情故事千百年来广为流传，被改编成戏曲、影视、动画等无数作品，是西湖最著名的文化IP之一。",
+      "category": "历史文化",
+      "sourceDocId": null,
+      "keywords": [
+        "白蛇传",
+        "白娘子",
+        "许仙",
+        "断桥相会",
+        "雷峰塔",
+        "法海",
+        "水漫金山",
+        "民间传说"
+      ],
+      "vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "createdAt": "2026-06-11T12:00:00.000Z",
+      "updatedAt": "2026-06-11T12:00:00.000Z"
+    },
+    {
+      "id": "kb-013",
+      "title": "西湖龙井茶",
+      "content": "西湖龙井茶是中国十大名茶之首，产于西湖西侧的龙井村及其周边地区（包括狮峰、龙井、云栖、虎跑、梅家坞等产区），统称西湖龙井。龙井茶以色绿、香郁、味甘、形美四绝著称，外形扁平光滑，色泽嫩绿，汤色清澈碧绿，香气清高持久，滋味甘醇鲜爽。西湖龙井茶的制作技艺被列入国家级非物质文化遗产名录。最佳采摘时间为每年3月下旬至4月中旬的明前（清明前）和雨前（谷雨前）茶叶，品质最优。来到龙井村，游客可以参观茶园，体验采茶过程，了解手工炒茶的技艺，还可以在茶农家中品尝用虎跑泉水冲泡的龙井新茶，感受龙井茶叶虎跑水的绝佳搭配。龙井问茶也是西湖新十景之一。",
+      "category": "历史文化",
+      "sourceDocId": null,
+      "keywords": [
+        "龙井茶",
+        "西湖龙井",
+        "龙井村",
+        "十大名茶",
+        "采茶",
+        "炒茶",
+        "明前茶",
+        "雨前茶",
+        "虎跑水"
+      ],
+      "vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "createdAt": "2026-06-11T12:00:00.000Z",
+      "updatedAt": "2026-06-11T12:00:00.000Z"
+    },
+    {
+      "id": "kb-014",
+      "title": "西湖诗词名篇",
+      "content": "西湖自古便是文人墨客吟咏的对象，留下了无数经典诗篇。最著名的是苏轼的《饮湖上初晴后雨》：水光潋滟晴方好，山色空蒙雨亦奇。欲把西湖比西子，淡妆浓抹总相宜。将西湖比作西施，千古传诵。白居易的《钱塘湖春行》描写了西湖春天的美景：孤山寺北贾亭西，水面初平云脚低。几处早莺争暖树，谁家新燕啄春泥。林逋的《山园小梅》则以梅花著称：疏影横斜水清浅，暗香浮动月黄昏。此外，杨万里的接天莲叶无穷碧，映日荷花别样红描绘了西湖荷花盛景；柳永的重湖叠巘清嘉，有三秋桂子，十里荷花更是让金主完颜亮动了南侵之心。这些诗词不仅是文学瑰宝，也是游览西湖时感受文化底蕴的重要窗口。",
+      "category": "历史文化",
+      "sourceDocId": null,
+      "keywords": [
+        "诗词",
+        "苏轼",
+        "白居易",
+        "林逋",
+        "杨万里",
+        "饮湖上初晴后雨",
+        "钱塘湖春行",
+        "山园小梅",
+        "柳永"
+      ],
+      "vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "createdAt": "2026-06-11T12:00:00.000Z",
+      "updatedAt": "2026-06-11T12:00:00.000Z"
+    },
+    {
+      "id": "kb-015",
+      "title": "雷峰塔的传说",
+      "content": "雷峰塔位于西湖南岸的夕照山上，与北岸的保俶塔隔湖相望，是西湖标志性建筑之一。雷峰塔始建于北宋太平兴国二年（977年），为吴越国王钱俶所建，初名“皇妃塔”，后因所在山名雷峰而改称雷峰塔。雷峰塔之所以闻名天下，主要归功于白蛇传传说。在故事中，法海和尚将白娘子镇压于雷峰塔下，直到“雷峰塔倒，西湖水干”白娘子才能重获自由。1924年9月25日，年久失修的雷峰塔轰然倒塌，轰动全国。2002年10月，雷峰塔重建竣工，新塔为五层楼阁式塔，保留了古塔遗址作为参观内容。塔内陈列有大量关于白蛇传传说和雷峰塔历史的文化展品。登塔远眺，可将西湖全景尽收眼底，夕阳西下时的雷峰夕照尤为壮观。",
+      "category": "历史文化",
+      "sourceDocId": null,
+      "keywords": [
+        "雷峰塔",
+        "白蛇传",
+        "法海",
+        "雷峰夕照",
+        "保俶塔",
+        "夕照山",
+        "吴越国",
+        "钱俶"
+      ],
+      "vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "createdAt": "2026-06-11T12:00:00.000Z",
+      "updatedAt": "2026-06-11T12:00:00.000Z"
+    },
+    {
+      "id": "kb-016",
+      "title": "岳飞与杭州",
+      "content": "岳飞（1103-1142年），字鹏举，南宋抗金名将，中国历史上最著名的民族英雄之一。岳飞曾率军北伐，屡建战功，但被投降派秦桧等人以“莫须有”的罪名陷害，于南宋绍兴十一年腊月二十九日（1142年1月27日）在杭州大理寺风波亭被害，年仅39岁。岳飞遇害后，狱卒隗顺冒死将其遗体偷偷掩埋于杭州九曲丛祠旁。二十年后宋孝宗为其平反，以礼改葬于西湖栖霞岭下，即今岳王庙所在。岳王庙内的忠烈祠供奉岳飞坐像，殿内悬挂还我河山和精忠报国匾额。墓道两侧铸有秦桧、王氏、万俟卨、张俊四奸臣铁跪像。岳飞的精神精忠报国成为中华民族的精神象征，岳王庙也是西湖景区中最重要的历史文化景点之一。",
+      "category": "历史文化",
+      "sourceDocId": null,
+      "keywords": [
+        "岳飞",
+        "风波亭",
+        "秦桧",
+        "岳王庙",
+        "精忠报国",
+        "还我河山",
+        "南宋",
+        "抗金",
+        "民族英雄",
+        "栖霞岭"
+      ],
+      "vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "createdAt": "2026-06-11T12:00:00.000Z",
+      "updatedAt": "2026-06-11T12:00:00.000Z"
+    },
+    {
+      "id": "kb-017",
+      "title": "西湖醋鱼",
+      "content": "西湖醋鱼是杭帮菜的代表作，又称宋嫂鱼或叔嫂传珍，是杭州最具代表性的传统名菜之一。正宗的西湖醋鱼选用草鱼（或鲈鱼），经过饿养数日使其肉质紧实，烹饪时不加油，仅以清水加糖、醋、酱油等调料烧制而成。成菜色泽红亮，酸甜适口，鱼肉鲜嫩，吃起来醋香浓郁而不腻。据说此菜源于南宋时期，嫂嫂为教导小叔做人处世而烹制的菜肴，故称叔嫂传珍。推荐在楼外楼、知味观等老字号餐厅品尝。价格一般在80-120元左右，是到杭州必尝的经典菜品。",
+      "category": "美食推荐",
+      "sourceDocId": null,
+      "keywords": [
+        "西湖醋鱼",
+        "杭帮菜",
+        "草鱼",
+        "酸甜",
+        "宋嫂鱼",
+        "楼外楼",
+        "知味观",
+        "传统名菜"
+      ],
+      "vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "createdAt": "2026-06-11T12:00:00.000Z",
+      "updatedAt": "2026-06-11T12:00:00.000Z"
+    },
+    {
+      "id": "kb-018",
+      "title": "龙井虾仁",
+      "content": "龙井虾仁是杭帮菜中的经典菜品，以西湖龙井新茶和鲜河虾仁为主料烹制。制作时选用清明前后的龙井新茶，配以鲜活河虾剥出的虾仁，用旺火爆炒，成菜后虾仁白嫩晶莹，茶叶翠绿清香，口感鲜嫩爽滑，茶香与虾鲜完美融合。这道菜体现了杭州茶文化与食文化的完美结合，是杭帮菜中以茶入菜的代表作。龙井虾仁在楼外楼、杭州酒家等餐厅均可品尝到，价格一般在100-160元左右。品尝时建议搭配一杯龙井新茶，味道更佳。每年春季龙井新茶上市时，是品尝这道菜的黄金时节。",
+      "category": "美食推荐",
+      "sourceDocId": null,
+      "keywords": [
+        "龙井虾仁",
+        "杭帮菜",
+        "龙井茶",
+        "虾仁",
+        "茶入菜",
+        "楼外楼",
+        "河虾",
+        "清香",
+        "鲜嫩"
+      ],
+      "vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "createdAt": "2026-06-11T12:00:00.000Z",
+      "updatedAt": "2026-06-11T12:00:00.000Z"
+    },
+    {
+      "id": "kb-019",
+      "title": "东坡肉",
+      "content": "东坡肉是以北宋大文豪苏东坡命名的经典杭帮菜。相传苏轼在杭州任知州时，因疏浚西湖有功，百姓抬猪肉送他，苏轼指点家人将猪肉用酒和酱油慢火炖煮后回赠百姓，由此得名东坡肉。正宗的东坡肉选用带皮五花肉，切成大方块，用绍兴黄酒、酱油、冰糖等调料，小火慢炖约2-3小时。成菜色泽红亮如琥珀，肉质酥烂而不腻，入口即化，肥瘦相间，甜咸适口。东坡肉在楼外楼、知味观、外婆家等杭州各大餐厅均有供应，价格在50-80元之间。这道菜不仅是一道美食，更是杭州饮食文化中文人菜的代表，体现了苏东坡旷达洒脱的人生态度。",
+      "category": "美食推荐",
+      "sourceDocId": null,
+      "keywords": [
+        "东坡肉",
+        "苏东坡",
+        "杭帮菜",
+        "五花肉",
+        "绍兴黄酒",
+        "楼外楼",
+        "肥而不腻",
+        "入口即化"
+      ],
+      "vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "createdAt": "2026-06-11T12:00:00.000Z",
+      "updatedAt": "2026-06-11T12:00:00.000Z"
+    },
+    {
+      "id": "kb-020",
+      "title": "叫化童鸡",
+      "content": "叫化童鸡（又称叫花鸡）是杭州著名的传统名菜，历史悠久，相传起源于乞丐（叫化子）的巧妙烹饪方法。正宗的叫化童鸡选用嫩的西湖荷叶，裹上经调味的童鸡（嫩鸡），外层用酒坛泥（或绍兴黄酒的陶泥）包裹严实后放入火中煨烤。烘烤3-4小时后，敲开泥壳，荷香四溢，鸡肉酥烂脱骨，鲜汁饱满，风味独特。叫化童鸡在杭州的百年老店均可品尝，尤以山外山餐厅最为著名。价格一般在100-150元之间。这道菜体现了杭州饮食文化中返璞归真的烹饪智慧，是到杭州不可错过的特色美食。",
+      "category": "美食推荐",
+      "sourceDocId": null,
+      "keywords": [
+        "叫化童鸡",
+        "叫花鸡",
+        "荷叶",
+        "泥烤",
+        "杭州名菜",
+        "山外山",
+        "传统菜",
+        "煨烤"
+      ],
+      "vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "createdAt": "2026-06-11T12:00:00.000Z",
+      "updatedAt": "2026-06-11T12:00:00.000Z"
+    },
+    {
+      "id": "kb-021",
+      "title": "知味观小吃",
+      "content": "知味观是杭州最著名的百年老字号餐饮品牌之一，创立于1913年，以经营杭州传统小吃和杭帮菜闻名。知味观的招牌小吃包括：小笼包，皮薄馅大，汤汁鲜美，蟹粉小笼尤为出名；猫耳朵，一种形似猫耳的手工面片，配以鸡丁、虾仁等鲜料，口感滑爽弹牙；片儿川，杭州最具代表性的面条，以笋片、雪菜、肉丝为浇头，汤鲜味美，是杭州人的日常美食。此外还有吴山酥油饼、葱包桧儿、糯米素烧鹅等特色小吃。知味观的总店位于仁和路（湖滨附近），在西湖周边还有多家分店。人均消费30-60元即可品尝多种经典小吃，是体验杭州食文化的首选。",
+      "category": "美食推荐",
+      "sourceDocId": null,
+      "keywords": [
+        "知味观",
+        "小笼包",
+        "猫耳朵",
+        "片儿川",
+        "小吃",
+        "百年老店",
+        "吴山酥油饼",
+        "葱包桧儿"
+      ],
+      "vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "createdAt": "2026-06-11T12:00:00.000Z",
+      "updatedAt": "2026-06-11T12:00:00.000Z"
+    },
+    {
+      "id": "kb-022",
+      "title": "楼外楼餐厅",
+      "content": "楼外楼是杭州最负盛名的百年老字号餐厅，创立于清道光二十八年（1848年），坐落于西湖孤山脚下，紧邻西泠印社和浙江省博物馆。楼外楼以经营正宗杭帮菜闻名，招牌菜包括西湖醋鱼、龙井虾仁、叫化童鸡、东坡肉、宋嫂鱼羹等经典杭帮菜。历史上，孙中山、鲁迅、丰子恺、周恩来等名人政要都曾到访楼外楼品尝美食。餐厅分为一楼大厅和二楼包厢，一楼可以边用餐边欣赏西湖美景。推荐菜品：西湖醋鱼（必点）、龙井虾仁、东坡肉、宋嫂鱼羹、蜜汁火方。人均消费约150-200元，需排队等候（建议提前预约或避开高峰时段）。楼外楼不仅是品尝杭帮菜的最佳去处，更是感受杭州饮食文化历史的不二之选。",
+      "category": "美食推荐",
+      "sourceDocId": null,
+      "keywords": [
+        "楼外楼",
+        "百年老店",
+        "杭帮菜",
+        "西湖醋鱼",
+        "龙井虾仁",
+        "东坡肉",
+        "孤山",
+        "西湖畔",
+        "宋嫂鱼羹"
+      ],
+      "vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "createdAt": "2026-06-11T12:00:00.000Z",
+      "updatedAt": "2026-06-11T12:00:00.000Z"
+    },
+    {
+      "id": "kb-023",
+      "title": "西湖游船攻略",
+      "content": "西湖游船是游览西湖最惬意的方式之一。主要游船码头有：湖滨码头（一公园附近）、中山码头、花港码头、杭饭码头等。游船类型分为三种：（1）大型画舫船：可乘坐约50-80人，适合团队游览，船程约30-40分钟，票价55元/人（含三潭印月上岛）；（2）休闲手划船：由船工手摇的小木船，可乘坐4-6人，按小时计费约150元/小时，适合情侣或家庭；（3）自划船/脚踏船：在少年宫和花港等处可租用，适合体验水上运动。推荐路线：从湖滨码头出发，途经三潭印月（小瀛洲），再到湖心亭和阮公墩，形成一湖三岛的经典游览线路。运营时间一般为8:00-17:00（夏季延长至17:30），节假日建议提前购票或避开高峰时段。",
+      "category": "服务信息",
+      "sourceDocId": null,
+      "keywords": [
+        "游船",
+        "画舫",
+        "手划船",
+        "三潭印月",
+        "小瀛洲",
+        "码头",
+        "游船攻略",
+        "湖滨码头",
+        "票价"
+      ],
+      "vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "createdAt": "2026-06-11T12:00:00.000Z",
+      "updatedAt": "2026-06-11T12:00:00.000Z"
+    },
+    {
+      "id": "kb-024",
+      "title": "西湖周边交通",
+      "content": "前往西湖游览的交通方式十分便利。（1）地铁：地铁1号线龙翔桥站是距离西湖最近的地铁站，出站步行约5分钟可达湖滨景区。地铁7号线也可到达吴山广场站，适合游览西湖南线。（2）公交：西湖周边有多条公交线路，推荐乘坐游1/Y1路、游2/Y2路等旅游公交专线，贯穿西湖主要景点。环湖公交可到达断桥、苏堤、雷峰塔等各处。（3）公共自行车：杭州是公共自行车最发达的城市之一，西湖周边设有大量自行车租赁点，首小时免费，非常适合环湖骑行。（4）自驾：周末和节假日西湖周边交通管制严格，建议将车停在南山路停车场、黄龙体育中心或西溪路附近，再换乘公交或步行前往。（5）出租车/网约车：可到达但不建议在景区内使用，因环湖道路经常拥堵。建议优先选择地铁加步行/骑行的方式。",
+      "category": "服务信息",
+      "sourceDocId": null,
+      "keywords": [
+        "交通",
+        "地铁",
+        "龙翔桥",
+        "公交",
+        "自行车",
+        "自驾",
+        "停车场",
+        "旅游专线",
+        "骑行",
+        "出行"
+      ],
+      "vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "createdAt": "2026-06-11T12:00:00.000Z",
+      "updatedAt": "2026-06-11T12:00:00.000Z"
+    },
+    {
+      "id": "kb-025",
+      "title": "西湖四季游览指南",
+      "content": "西湖四季景色各异，各有看点。春季（3-5月）：最适宜游览的季节，白堤桃柳盛开，苏堤春晓、太子湾公园郁金香展、花港牡丹相继绽放。推荐景点：白堤、苏堤、太子湾、花港观鱼。夏季（6-8月）：曲院风荷荷花盛开是最大看点，夜晚西湖音乐喷泉也是热门节目。推荐景点：曲院风荷、断桥、音乐喷泉。秋季（9-11月）：满觉陇桂花飘香（9月下旬最佳），平湖秋月赏月，北山路银杏金黄。推荐景点：满觉陇、平湖秋月、北山路、灵隐寺。冬季（12-2月）：断桥残雪是冬季标志景观，灵隐寺和龙井村雪景也十分迷人。推荐景点：断桥残雪、灵隐寺、龙井村。全年通用建议：避开国庆和五一假期高峰，工作日清晨（7:00-9:00）和傍晚（16:00-18:00）光线最佳、人最少。",
+      "category": "服务信息",
+      "sourceDocId": null,
+      "keywords": [
+        "四季",
+        "春季",
+        "夏季",
+        "秋季",
+        "冬季",
+        "桃花",
+        "荷花",
+        "桂花",
+        "残雪",
+        "游览时间",
+        "推荐景点"
+      ],
+      "vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "createdAt": "2026-06-11T12:00:00.000Z",
+      "updatedAt": "2026-06-11T12:00:00.000Z"
+    },
+    {
+      "id": "kb-026",
+      "title": "西湖摄影攻略",
+      "content": "西湖是摄影爱好者的天堂，以下是最实用的摄影攻略。最佳拍摄时间：日出前30分钟和日落前1小时是黄金时段，湖面金色光斑和剪影效果最为出色。推荐清晨6:00-7:30和傍晚16:30-18:30拍摄。最佳拍摄点：（1）断桥，拍摄北里湖与宝石山全景，冬季雪景尤为壮观；（2）苏堤映波桥，拍摄南线湖景和雷峰塔倒影；（3）雷峰塔，登塔俯瞰西湖全景和城市天际线；（4）三潭印月，拍摄经典人民币场景；（5）郭庄，古典园林借景西湖，构图精致；（6）茅家埠，晨雾中的湿地风光，适合拍摄鸟类和自然景色；（7）宝石山，夜间拍摄西湖夜景和城市灯火。拍摄技巧：建议携带广角镜头拍摄湖景全景，长焦镜头拍摄远山和建筑细节。使用偏振镜可以增强水面反光效果。雨天的西湖也别有韵味，适合拍摄水墨画般的效果。",
+      "category": "服务信息",
+      "sourceDocId": null,
+      "keywords": [
+        "摄影",
+        "拍照",
+        "拍摄点",
+        "日出",
+        "日落",
+        "断桥",
+        "雷峰塔",
+        "宝石山",
+        "茅家埠",
+        "夜景",
+        "出片"
+      ],
+      "vector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "createdAt": "2026-06-11T12:00:00.000Z",
+      "updatedAt": "2026-06-11T12:00:00.000Z"
     }
   ],
   "routes": [
@@ -3433,7 +8749,8 @@
       "outfit": "宋韵浅青",
       "expressionTheme": "smile",
       "accentColor": "#1f8a70",
-      "isActive": false
+      "isActive": false,
+      "characterId": "elegant"
     },
     {
       "id": "avatar-002",
@@ -3443,7 +8760,8 @@
       "outfit": "黛青长衫",
       "expressionTheme": "serious",
       "accentColor": "#7d5a50",
-      "isActive": false
+      "isActive": true,
+      "characterId": "scholar"
     },
     {
       "id": "avatar-003",
@@ -3453,7 +8771,8 @@
       "outfit": "暖米轻装",
       "expressionTheme": "surprised",
       "accentColor": "#d9822b",
-      "isActive": true
+      "isActive": false,
+      "characterId": "energetic"
     }
   ],
   "quickQuestions": [
@@ -3467,7 +8786,15 @@
     "quickQuestions": [
       "How to tour West Lake in half a day?",
       "Which route is best for photography?"
-    ]
+    ],
+    "llmConfig": {
+      "provider": "openai-compatible",
+      "baseUrl": "https://api.openai.com/v1",
+      "model": "gpt-4.1-mini",
+      "timeoutMs": 12000,
+      "enabled": false,
+      "apiKey": "test-api-key"
+    }
   },
   "visitorUsers": [
     {
@@ -3537,8 +8864,8 @@
       "phone": "",
       "status": "active",
       "createdAt": "2026-06-05T07:18:26.926Z",
-      "updatedAt": "2026-06-05T12:54:16.218Z",
-      "lastLoginAt": "2026-06-05T12:54:16.218Z",
+      "updatedAt": "2026-06-24T13:45:19.633Z",
+      "lastLoginAt": "2026-06-24T13:45:19.633Z",
       "passwordSalt": "35977fb515128a44acf8f37c436c7f7b",
       "passwordHash": "7e85890f5a6a78c5c971d936bfce095e976d7d1e14beecac2f10c4d285fc78cfa7a80c4cb5aa4a5d01ad72e270aec77d501edc762a2d62d2f1ed887ab4b47eb6"
     },
@@ -3565,6 +8892,172 @@
       "lastLoginAt": "2026-06-05T07:30:38.476Z",
       "passwordSalt": "5d87d6463aebffe2e6fecd39524e1d71",
       "passwordHash": "5da06ab2e1b64954539132b405aaa51bf1a114bd2955cd598a59f3cd0010883e7fd67707b17d325bf5ec635df0ecea0130953c2589f3e5a457908fb617aeefbe"
+    },
+    {
+      "id": "visitor-user-0e72b799",
+      "account": "iso_1780906810134",
+      "name": "Iso User",
+      "phone": "13800002222",
+      "status": "active",
+      "createdAt": "2026-06-08T08:20:10.144Z",
+      "updatedAt": "2026-06-08T08:20:10.144Z",
+      "lastLoginAt": "2026-06-08T08:20:10.144Z",
+      "passwordSalt": "0ff73fe342dde99fe33fb8f64935ea90",
+      "passwordHash": "909672d1d9b887d3e853d3fcb977427ba4056f1a39efd6af6646c09d5db7850493e6e276a0ff2c770e38c5351d034eae3814bf42003afa7543b8def679b8ea24"
+    },
+    {
+      "id": "visitor-user-ffc88ece",
+      "account": "trace_1780906984709",
+      "name": "Trace User",
+      "phone": "13800005555",
+      "status": "active",
+      "createdAt": "2026-06-08T08:23:04.720Z",
+      "updatedAt": "2026-06-08T08:23:04.720Z",
+      "lastLoginAt": "2026-06-08T08:23:04.720Z",
+      "passwordSalt": "ab73f1464dd70af5dd1fb4bf422a2b9a",
+      "passwordHash": "0d47d169bdf5576faba9d57fd5fd35da8bf4f137830094f1d6c86536fee388cc37c4e148efec1e345ed7eb37a891162b11726a514de4cdd849d164a02bc6603c"
+    },
+    {
+      "id": "visitor-user-f74ccdec",
+      "account": "trace3000_1780907086019",
+      "name": "Trace 3000",
+      "phone": "13800006666",
+      "status": "active",
+      "createdAt": "2026-06-08T08:24:46.028Z",
+      "updatedAt": "2026-06-08T08:24:46.028Z",
+      "lastLoginAt": "2026-06-08T08:24:46.028Z",
+      "passwordSalt": "aedb16e2a9b612fd6a91584ec272baf8",
+      "passwordHash": "884dcc5713d8df2cad9c44fa4df03270bd9d1fbb7cc703d6a2dad505a1390d497fcc8882bf0a91230be7297c1570b955ed1b4008edad85267a4c003c19106180"
+    },
+    {
+      "id": "visitor-user-e868ad8b",
+      "account": "test_visitor_001",
+      "name": "测试游客",
+      "phone": "13800001111",
+      "status": "active",
+      "createdAt": "2026-06-10T08:15:40.419Z",
+      "updatedAt": "2026-06-10T08:16:23.238Z",
+      "lastLoginAt": "2026-06-10T08:16:23.238Z",
+      "passwordSalt": "ba063fbc6b3cf30d46f876a9b1d01ffe",
+      "passwordHash": "0e302244e5d003531e08151c900d5c6859e929aaa441f58dd1be88d68d010c4014db9aa61fe9dfed3e909daa81f6b2d5b78b51bb9d0e6f0a38cc7dfe5bdd2d9d"
+    },
+    {
+      "id": "visitor-user-bde3b365",
+      "account": "test123",
+      "name": "测试游客",
+      "phone": "13800001111",
+      "status": "active",
+      "createdAt": "2026-06-10T12:58:53.794Z",
+      "updatedAt": "2026-06-11T08:51:06.561Z",
+      "lastLoginAt": "2026-06-11T08:51:06.561Z",
+      "passwordSalt": "280e1f1b8c58121b92a69166b6698a11",
+      "passwordHash": "68f6d62ceba2ecc6d8cfe82fd2de5335564b630abec22f5b067f613994373c71b157704af2e50748886e56db3aedeb9713f3b089962510edea5b83df8eb7633e"
+    },
+    {
+      "id": "visitor-user-cd1adebb",
+      "account": "visitor_1781155866468",
+      "name": "Test Visitor",
+      "phone": "13800000000",
+      "status": "active",
+      "createdAt": "2026-06-11T05:31:06.472Z",
+      "updatedAt": "2026-06-11T05:31:06.472Z",
+      "lastLoginAt": "2026-06-11T05:31:06.472Z",
+      "passwordSalt": "fe7820cf3b9557ef19438bc1dbbea260",
+      "passwordHash": "58225fe0adfb6690880c893e90bfba9fffc55e25edbda4607f7baffdb3e2c0840c6dc72c5352e2fedbf25e8b1457012637ed1659defb54895bbf07b55d371217"
+    },
+    {
+      "id": "visitor-user-2b16bdf1",
+      "account": "visitor_1781588351588",
+      "name": "Test Visitor",
+      "phone": "13800000000",
+      "status": "active",
+      "createdAt": "2026-06-16T05:39:11.594Z",
+      "updatedAt": "2026-06-16T05:39:11.594Z",
+      "lastLoginAt": "2026-06-16T05:39:11.594Z",
+      "passwordSalt": "29ffb64f6ab6056958809ee6e6b1e1dc",
+      "passwordHash": "d2c117b84f16e358b8d901e69706d4fe7f49606a2320fbf81a8dec141887be38d9527b685903d8930eb1a1ebbe4d758c17fc5b2ef50ef9e9f9410a3250a9f8e1"
+    },
+    {
+      "id": "visitor-user-7f801536",
+      "account": "visitor_1781588470245",
+      "name": "Test Visitor",
+      "phone": "13800000000",
+      "status": "active",
+      "createdAt": "2026-06-16T05:41:10.250Z",
+      "updatedAt": "2026-06-16T05:41:10.250Z",
+      "lastLoginAt": "2026-06-16T05:41:10.250Z",
+      "passwordSalt": "045d60d18a407dd18ca132350ee1d2fe",
+      "passwordHash": "fef64272cc74a70bb789847b14f027042c6656963a435a54d6bb01eba5143c0a3146c5d9d95f9282c1d3f25a2a462dc162acee70c28db1e8bb61f4f008e9e32e"
+    }
+  ],
+  "ratings": [
+    {
+      "id": "rate-2daba831",
+      "visitorId": "test123",
+      "sessionId": "test-session",
+      "score": 5,
+      "comment": "Great!",
+      "createdAt": "2026-06-11T06:47:33.468Z"
+    }
+  ],
+  "checkins": [
+    {
+      "id": "ckin-4d95ca97",
+      "visitorId": "test123",
+      "visitorName": "测试游客",
+      "spotName": "断桥残雪",
+      "photoData": "",
+      "comment": "风景很美！",
+      "createdAt": "2026-06-11T07:47:40.492Z",
+      "sessionId": "session-550fe072"
+    },
+    {
+      "id": "ckin-328a2d41",
+      "visitorId": "test123",
+      "visitorName": "测试游客",
+      "spotName": "断桥残雪",
+      "photoData": "",
+      "comment": "风景很美！",
+      "sessionId": "session-30bd5f5f",
+      "createdAt": "2026-06-11T07:56:40.027Z"
+    }
+  ],
+  "llmConfig": {
+    "enabled": true,
+    "provider": "zhipu",
+    "apiKey": "c2stZDk5NDdiNzQ2YjQ1NDkxZWJhYThkNTRhZjZmZTMxNTg=",
+    "model": "deepseek-chat",
+    "baseUrl": "https://open.bigmodel.cn/api/paas/v4",
+    "maxTokens": 1024,
+    "temperature": 0.3,
+    "timeoutMs": 15000,
+    "systemPrompt": "你是专业的AI景区数字导览员\"贾维斯\"，风格类似钢铁侠的AI助手。用游客提问的语言回复（中文用中文，英文用英文）。根据天气、时间、人流等情况给出贴心建议。回答简洁专业，2到5句。"
+  },
+  "announcements": [],
+  "feedback": [
+    {
+      "id": "fb-bb27032a",
+      "visitorId": "anonymous",
+      "sessionId": "test",
+      "category": "????",
+      "tags": [
+        "?????"
+      ],
+      "content": "????",
+      "contactInfo": "test@test.com",
+      "createdAt": "2026-06-16T05:39:21.428Z"
+    },
+    {
+      "id": "fb-a772581d",
+      "visitorId": "qqq",
+      "sessionId": "session-08341bbb",
+      "category": "导览体验",
+      "tags": [
+        "回答不准确"
+      ],
+      "content": "AD",
+      "contactInfo": "",
+      "createdAt": "2026-06-16T06:43:18.920Z"
     }
   ]
 }

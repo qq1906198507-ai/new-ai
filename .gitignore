@@ -6,3 +6,6 @@ server.log
 server-error.log
 .env.llm.local
 node_modules/
+
+# Windows 保留设备名文件
+NUL

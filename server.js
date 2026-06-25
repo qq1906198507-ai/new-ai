@@ -863,6 +863,721 @@ async function routeApi(req, res, requestUrl, pathname) {
     return;
   }
 
+  /* ── Check-in Stats (Feature 5: must be before /:id catch-all) ── */
+  if (req.method === "GET" && pathname === "/api/v1/checkin/stats") {
+    const db = readDb();
+    const checkins = db.checkins || [];
+    const spotCounts = {};
+    checkins.forEach(c => {
+      spotCounts[c.spotName] = (spotCounts[c.spotName] || 0) + 1;
+    });
+    const totalSpots = new Set(checkins.map(c => c.spotName)).size;
+    sendJson(res, 200, { code: 200, data: {
+      total: checkins.length,
+      uniqueSpots: totalSpots,
+      spotCounts,
+      recentCheckins: checkins.slice(-5).map(c => ({
+        spotName: c.spotName,
+        visitorName: c.visitorName,
+        createdAt: c.createdAt
+      }))
+    }});
+    return;
+  }
+
+  /* ── Single Check-in by ID (Feature 5) ── */
+  if (req.method === "GET" && pathname.startsWith("/api/v1/checkin/")) {
+    const db = readDb();
+    const checkinId = pathname.split("/").pop();
+    const checkin = (db.checkins || []).find(c => c.id === checkinId);
+    if (!checkin) {
+      sendJson(res, 404, { code: 404, message: "打卡记录不存在" });
+      return;
+    }
+    sendJson(res, 200, { code: 200, data: checkin });
+    return;
+  }
+
+  /* ── Check-in History (Feature 5) ── */
+  if (req.method === "GET" && pathname === "/api/v1/checkins") {
+    const db = readDb();
+    const checkins = db.checkins || [];
+    sendJson(res, 200, { code: 200, data: checkins.slice(-50).reverse() });
+    return;
+  }
+
+  /* ── Photo Spot Recognition (Vision AI) ── */
+  if (req.method === "POST" && pathname === "/api/v1/vision/recognize") {
+    const body = await parseJsonBody(req);
+    const photoData = String(body.photoData || body.image || "");
+    if (!photoData || !photoData.startsWith("data:image/")) {
+      sendJson(res, 400, { code: 400, message: "未检测到有效的图片数据。" });
+      return;
+    }
+    if (photoData.length > 11 * 1024 * 1024) {
+      sendJson(res, 400, { code: 400, message: "图片过大，请上传 8MB 以内的图片。" });
+      return;
+    }
+    const dataUrl = photoData;
+
+    const db = readDb();
+    const llmSettings = getLlmSettings(db);
+    if (!llmSettings.enabled || !llmSettings.apiKey || !llmSettings.model) {
+      sendJson(res, 200, {
+        code: 200,
+        data: {
+          available: false,
+          description: "拍照识景功能需要管理员在后台启用 AI 引擎，并配置支持视觉的模型（如 gpt-4o、qwen-vl-plus、glm-4v 等）后才能使用。您也可以直接输入景点名称向我提问。",
+          model: null
+        }
+      });
+      return;
+    }
+
+    const spotNames = (db.knowledgeItems || [])
+      .filter((item) => item.category === "景点讲解" || item.category === "景区概况")
+      .map((item) => item.title)
+      .slice(0, 30);
+    const knownSpots = spotNames.length
+      ? spotNames.join("、")
+      : "断桥残雪、白堤、平湖秋月、苏堤春晓、雷峰塔、曲院风荷、杨公堤、花港观鱼、茅家埠、岳王庙、净慈寺、湖滨、音乐喷泉、游船码头";
+
+    const adminSettings = getAdminSettings(db);
+    const scenicName = (db.scenicArea && db.scenicArea.name) || "景区";
+
+    const visionPrompt = [
+      `你是${scenicName}的智能导览员${adminSettings.assistantName}。游客刚拍了一张景区照片，想了解这是什么景点。`,
+      `当前景区已知景点：${knownSpots}`,
+      "请按以下要求回答（纯文本，不要使用 Markdown 列表或特殊符号）：",
+      "1. 第一句话点明景点名称（如果属于已知景点，请使用其标准名称）；",
+      "2. 接着用 2-4 句话介绍它的历史文化背景、特色亮点或游览建议；",
+      "3. 若确实无法识别，请回复：抱歉，我无法确定这个景点，建议您换个角度拍摄，或直接告诉我景点名称。",
+      "语气要亲切自然，像一位专业的现场导览员。"
+    ].join("\n");
+
+    try {
+      const payload = await requestLlm("/chat/completions", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${llmSettings.apiKey}`
+        },
+        body: JSON.stringify({
+          model: resolveLlmModel(llmSettings),
+          temperature: 0.4,
+          max_tokens: 400,
+          messages: [
+            {
+              role: "system",
+              content: adminSettings.systemPrompt || `你是${scenicName}的智能导览员。`
+            },
+            {
+              role: "user",
+              content: [
+                { type: "text", text: visionPrompt },
+                { type: "image_url", image_url: { url: dataUrl } }
+              ]
+            }
+          ]
+        })
+      }, llmSettings);
+
+      const description = normalizeModelAnswer(readChatCompletionText(payload));
+      if (!description) {
+        throw new Error("视觉模型返回了空内容");
+      }
+
+      logError("Vision recognition ok model=" + llmSettings.model + " size=" + photoData.length);
+      sendJson(res, 200, {
+        code: 200,
+        data: {
+          available: true,
+          description,
+          model: llmSettings.model
+        }
+      });
+    } catch (error) {
+      logError(error);
+      sendJson(res, 200, {
+        code: 200,
+        data: {
+          available: false,
+          description: "图片识别服务暂时不可用，请稍后重试，或直接输入景点名称向我提问。",
+          model: llmSettings.model,
+          error: String(error && error.message ? error.message : error)
+        }
+      });
+    }
+    return;
+  }
+
+  /* ── Create Check-in (Feature 5: AR Spot) ── */
+  if (req.method === "POST" && pathname === "/api/v1/checkin") {
+    const header = req.headers.authorization || req.headers["x-token"] || "";
+    const token = header.startsWith("Bearer ") ? header.slice(7) : header;
+    let visitorId = "anonymous";
+    let visitorName = "匿名游客";
+    if (token && VISITOR_TOKENS.has(token)) {
+      const vt = VISITOR_TOKENS.get(token);
+      visitorId = vt.account || vt.id || "anonymous";
+      visitorName = vt.displayName || visitorName;
+    }
+    const body = await parseJsonBody(req);
+    const db = readDb();
+    if (!db.checkins) db.checkins = [];
+    const checkin = {
+      id: createId("ckin"),
+      visitorId,
+      visitorName: body.visitorName || visitorName,
+      spotName: sanitizeText(String(body.spotName || "").slice(0, 50)),
+      photoData: String(body.photoData || "").slice(0, 512000),
+      comment: sanitizeText(String(body.comment || "").slice(0, 200)),
+      sessionId: body.sessionId || "",
+      createdAt: new Date().toISOString()
+    };
+    db.checkins.push(checkin);
+    writeDb(db);
+    sendJson(res, 200, { code: 200, data: checkin });
+    return;
+  }
+
+  /* ── Rating Submit (Feature 4) ── */
+  if (req.method === "POST" && pathname === "/api/v1/rating") {
+    const header = req.headers.authorization || req.headers["x-token"] || "";
+    const token = header.startsWith("Bearer ") ? header.slice(7) : header;
+    let visitorId = "anonymous";
+    if (token && VISITOR_TOKENS.has(token)) {
+      visitorId = VISITOR_TOKENS.get(token).account || VISITOR_TOKENS.get(token).id || "anonymous";
+    }
+    const body = await parseJsonBody(req);
+    const db = readDb();
+    const rating = {
+      id: createId("rate"),
+      visitorId,
+      sessionId: body.sessionId || "",
+      score: Math.min(5, Math.max(1, Number(body.score) || 5)),
+      comment: sanitizeText(String(body.comment || "").slice(0, 200)),
+      createdAt: new Date().toISOString()
+    };
+    if (!db.ratings) db.ratings = [];
+    db.ratings.push(rating);
+    writeDb(db);
+    sendJson(res, 200, { code: 200, data: rating });
+    return;
+  }
+
+  /* ── Rating Stats (Feature 4) ── */
+  if (req.method === "GET" && pathname === "/api/v1/ratings") {
+    const db = readDb();
+    const ratings = db.ratings || [];
+    const avg = ratings.length ? (ratings.reduce((s, r) => s + r.score, 0) / ratings.length).toFixed(1) : "0";
+    const distribution = [1,2,3,4,5].map(n => ({
+      score: n,
+      count: ratings.filter(r => r.score === n).length
+    }));
+    sendJson(res, 200, { code: 200, data: { total: ratings.length, average: Number(avg), distribution } });
+    return;
+  }
+
+  /* ── Crowd Density Simulation (Feature 6) ── */
+  if (req.method === "POST" && pathname === "/api/v1/crowd-density") {
+    const body = await parseJsonBody(req);
+    const db = readDb();
+    const spots = body.spots || [];
+    const now = new Date();
+    const hour = now.getHours();
+    const dayOfWeek = now.getDay();
+
+    const density = {};
+    spots.forEach(spot => {
+        const weekendFactor = (dayOfWeek === 0 || dayOfWeek === 6) ? 1.4 : 1.0;
+        const peakFactor = (hour >= 10 && hour <= 11) || (hour >= 14 && hour <= 16) ? 1.3 : 0.7;
+        const lunchFactor = (hour >= 11 && hour <= 13) ? 0.5 : 1.0;
+        const eveningFactor = hour >= 18 ? 0.4 : 1.0;
+
+        let hash = 0;
+        for (let i = 0; i < spot.length; i++) {
+            hash = ((hash << 5) - hash) + spot.charCodeAt(i);
+            hash |= 0;
+        }
+        const randomFactor = 0.6 + (Math.abs(hash) % 400) / 1000;
+
+        const popularSpots = ["断桥残雪", "雷峰塔", "苏堤春晓", "三潭印月"];
+        const popularFactor = popularSpots.includes(spot) ? 1.3 : 0.8;
+
+        const level = Math.min(5, Math.max(1, Math.round(
+            weekendFactor * peakFactor * lunchFactor * eveningFactor * randomFactor * popularFactor * 2.5
+        )));
+
+        const labels = ["", "畅通", "舒适", "一般", "拥挤", "非常拥挤"];
+        density[spot] = {
+            level,
+            label: labels[level],
+            description: level <= 2 ? "当前人流量较少，推荐前往" : level <= 3 ? "人流适中，合理安排" : "人流较多，建议错峰"
+        };
+    });
+
+    sendJson(res, 200, { code: 200, data: { timestamp: now.toISOString(), density } });
+    return;
+  }
+
+  /* ── FAQ Management (Feature: CRUD) ── */
+  if (req.method === "GET" && pathname === "/api/v1/faq/items") {
+    const db = readDb();
+    sendJson(res, 200, { code: 200, data: db.faqItems });
+    return;
+  }
+
+  if (req.method === "POST" && pathname === "/api/v1/faq/item") {
+    const body = await parseJsonBody(req);
+    const question = sanitizeText(body.question, 200);
+    const answer = sanitizeText(body.answer, 500);
+    if (!question || !answer) {
+      sendJson(res, 400, { code: 400, message: "问题与答案不能为空。" });
+      return;
+    }
+    const db = readDb();
+    const item = {
+      id: createId("faq"),
+      question,
+      answer,
+      keywords: Array.isArray(body.keywords) ? body.keywords.map(k => sanitizeText(k, 30)).filter(Boolean).slice(0, 8) : extractKeywords(question).slice(0, 4),
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString()
+    };
+    db.faqItems.push(item);
+    writeDb(db);
+    sendJson(res, 200, { code: 200, data: item });
+    return;
+  }
+
+  if (req.method === "PUT" && pathname.startsWith("/api/v1/faq/item/")) {
+    const faqId = pathname.split("/").pop();
+    const body = await parseJsonBody(req);
+    const db = readDb();
+    const item = db.faqItems.find((entry) => entry.id === faqId);
+    if (!item) {
+      sendJson(res, 404, { code: 404, message: "FAQ 条目不存在。" });
+      return;
+    }
+    if (body.question) item.question = sanitizeText(body.question, 200);
+    if (body.answer) item.answer = sanitizeText(body.answer, 500);
+    if (body.keywords) item.keywords = Array.isArray(body.keywords) ? body.keywords.map(k => sanitizeText(k, 30)).filter(Boolean).slice(0, 8) : item.keywords;
+    item.updatedAt = new Date().toISOString();
+    writeDb(db);
+    sendJson(res, 200, { code: 200, data: item });
+    return;
+  }
+
+  if (req.method === "DELETE" && pathname.startsWith("/api/v1/faq/item/")) {
+    const faqId = pathname.split("/").pop();
+    const db = readDb();
+    const idx = db.faqItems.findIndex((entry) => entry.id === faqId);
+    if (idx < 0) {
+      sendJson(res, 404, { code: 404, message: "FAQ 条目不存在。" });
+      return;
+    }
+    db.faqItems.splice(idx, 1);
+    writeDb(db);
+    sendJson(res, 200, { code: 200, data: { deleted: faqId } });
+    return;
+  }
+
+  /* ── Route Management (Feature: CRUD) ── */
+  if (req.method === "GET" && pathname === "/api/v1/routes") {
+    const db = readDb();
+    sendJson(res, 200, { code: 200, data: db.routes });
+    return;
+  }
+
+  if (req.method === "POST" && pathname === "/api/v1/route") {
+    const body = await parseJsonBody(req);
+    const title = sanitizeText(body.title, 100);
+    const description = sanitizeText(body.description, 500);
+    if (!title) {
+      sendJson(res, 400, { code: 400, message: "路线名称不能为空。" });
+      return;
+    }
+    const db = readDb();
+    const items = Array.isArray(body.stops) ? body.stops.map(s => sanitizeText(s, 50)).filter(Boolean) : [];
+    const interests = Array.isArray(body.interests) ? body.interests.map(i => sanitizeText(i, 30)).filter(Boolean) : [];
+    const route = {
+      id: createId("route"),
+      title,
+      interests,
+      durationMinutes: Math.max(30, Number(body.durationMinutes) || 180),
+      stops: items,
+      description: description || "",
+      highlight: sanitizeText(body.highlight || "", 80),
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString()
+    };
+    db.routes.push(route);
+    writeDb(db);
+    sendJson(res, 200, { code: 200, data: route });
+    return;
+  }
+
+  if (req.method === "PUT" && pathname.startsWith("/api/v1/route/")) {
+    const routeId = pathname.split("/").pop();
+    const body = await parseJsonBody(req);
+    const db = readDb();
+    const item = db.routes.find((entry) => entry.id === routeId);
+    if (!item) {
+      sendJson(res, 404, { code: 404, message: "路线不存在。" });
+      return;
+    }
+    if (body.title) item.title = sanitizeText(body.title, 100);
+    if (body.interests) item.interests = Array.isArray(body.interests) ? body.interests.map(i => sanitizeText(i, 30)).filter(Boolean) : item.interests;
+    if (body.durationMinutes !== undefined) item.durationMinutes = Math.max(30, Number(body.durationMinutes));
+    if (body.stops) item.stops = Array.isArray(body.stops) ? body.stops.map(s => sanitizeText(s, 50)).filter(Boolean) : item.stops;
+    if (body.description !== undefined) item.description = sanitizeText(body.description, 500);
+    if (body.highlight !== undefined) item.highlight = sanitizeText(body.highlight, 80);
+    item.updatedAt = new Date().toISOString();
+    writeDb(db);
+    sendJson(res, 200, { code: 200, data: item });
+    return;
+  }
+
+  if (req.method === "DELETE" && pathname.startsWith("/api/v1/route/")) {
+    const routeId = pathname.split("/").pop();
+    const db = readDb();
+    const idx = db.routes.findIndex((entry) => entry.id === routeId);
+    if (idx < 0) {
+      sendJson(res, 404, { code: 404, message: "路线不存在。" });
+      return;
+    }
+    db.routes.splice(idx, 1);
+    writeDb(db);
+    sendJson(res, 200, { code: 200, data: { deleted: routeId } });
+    return;
+  }
+
+  /* ── Weather API (Feature 1: wttr.in free, no key) ── */
+  if (req.method === "GET" && pathname === "/api/v1/weather") {
+    try {
+      const db = readDb();
+      const city = db.scenicArea?.location?.city || "杭州";
+      const weatherUrl = `https://wttr.in/${encodeURIComponent(city)}?format=j1`;
+      const weatherRes = await fetch(weatherUrl, {
+        headers: { "User-Agent": "curl/7.68.0" },
+        signal: AbortSignal.timeout(5000)
+      });
+      if (!weatherRes.ok) throw new Error("Weather service unavailable");
+      const weatherData = await weatherRes.json();
+      const current = weatherData.current_condition?.[0] || {};
+      const today = weatherData.weather?.[0] || {};
+      sendJson(res, 200, {
+        code: 200,
+        data: {
+          city: city,
+          temp: Number(current.temp_C),
+          feelsLike: Number(current.FeelsLikeC),
+          humidity: Number(current.humidity),
+          weather: current.weatherDesc?.[0]?.value || "未知",
+          windSpeed: Number(current.windspeedKmph),
+          windDir: current.winddir16Point || "",
+          visibility: Number(current.visibility),
+          uvIndex: Number(current.uvIndex),
+          icon: resolveWeatherIcon(current.weatherCode),
+          maxTemp: Number(today.maxtempC),
+          minTemp: Number(today.mintempC),
+          avgTemp: Number(today.avgtempC),
+          hourly: (today.hourly || []).slice(0, 8).map(h => ({
+            time: String(h.time).padStart(4, "0"),
+            temp: Number(h.tempC),
+            weather: h.weatherDesc?.[0]?.value || "",
+            icon: resolveWeatherIcon(h.weatherCode),
+            chanceOfRain: Number(h.chanceofrain || 0)
+          })),
+          fetchedAt: new Date().toISOString()
+        }
+      });
+    } catch (err) {
+      sendJson(res, 200, {
+        code: 200,
+        data: {
+          city: "杭州", temp: "--", feelsLike: "--", humidity: "--",
+          weather: "获取失败", windSpeed: 0, windDir: "",
+          icon: "question", maxTemp: "--", minTemp: "--",
+          hourly: [], fetchedAt: new Date().toISOString()
+        }
+      });
+    }
+    return;
+  }
+
+  /* ── Feedback ── */
+  if (req.method === "POST" && pathname === "/api/v1/feedback") {
+    const header = req.headers.authorization || req.headers["x-token"] || "";
+    const token = header.startsWith("Bearer ") ? header.slice(7) : header;
+    let visitorId = "anonymous";
+    if (token && VISITOR_TOKENS.has(token)) {
+      visitorId = VISITOR_TOKENS.get(token).account || "anonymous";
+    }
+    const body = await parseJsonBody(req);
+    const db = readDb();
+    const feedback = {
+      id: createId("fb"),
+      visitorId,
+      sessionId: body.sessionId || "",
+      category: body.category || "其他",
+      tags: Array.isArray(body.tags) ? body.tags.slice(0, 5) : [],
+      content: sanitizeText(String(body.content || "").slice(0, 500)),
+      contactInfo: sanitizeText(String(body.contactInfo || "").slice(0, 100)),
+      createdAt: new Date().toISOString()
+    };
+    if (!db.feedback) db.feedback = [];
+    db.feedback.push(feedback);
+    writeDb(db);
+    sendJson(res, 200, { code: 200, data: feedback });
+    return;
+  }
+
+  if (req.method === "GET" && pathname === "/api/v1/admin/feedback") {
+    const admin = requireAdmin(req, res);
+    if (!admin) return;
+    const db = readDb();
+    sendJson(res, 200, { code: 200, data: (db.feedback || []).slice(-100).reverse() });
+    return;
+  }
+
+  if (req.method === "GET" && pathname === "/api/v1/admin/export/feedback") {
+    const admin = requireAdmin(req, res);
+    if (!admin) return;
+    const db = readDb();
+    const feedback = db.feedback || [];
+    const rows = [["ID", "游客ID", "会话ID", "类型", "标签", "内容", "联系方式", "时间"]];
+    feedback.forEach((f) => {
+      rows.push([f.id, f.visitorId, f.sessionId || "", f.category, (f.tags || []).join("|"), f.content, f.contactInfo || "", f.createdAt || ""]);
+    });
+    sendCsv(res, "feedback.csv", rows);
+    return;
+  }
+
+  /* ── CSV Export ── */
+  if (req.method === "GET" && pathname === "/api/v1/admin/export/visitors") {
+    const admin = requireAdmin(req, res);
+    if (!admin) return;
+    const db = readDb();
+    const rows = [["ID", "账号", "姓名", "手机号", "状态", "注册时间", "最后登录"]];
+    db.visitorUsers.forEach((u) => {
+      rows.push([u.id, u.account, u.name, u.phone || "", u.status || "active", u.createdAt || "", u.lastLoginAt || ""]);
+    });
+    sendCsv(res, "visitors.csv", rows);
+    return;
+  }
+
+  if (req.method === "GET" && pathname === "/api/v1/admin/export/messages") {
+    const admin = requireAdmin(req, res);
+    if (!admin) return;
+    const db = readDb();
+    const rows = [["会话ID", "类型", "内容", "模态", "情感", "话题", "时间"]];
+    db.messages.forEach((m) => {
+      rows.push([m.sessionId, m.type, m.content, m.modality || "", m.emotionTag || "", m.topic || "", m.createdAt || ""]);
+    });
+    sendCsv(res, "messages.csv", rows);
+    return;
+  }
+
+  if (req.method === "GET" && pathname === "/api/v1/admin/export/ratings") {
+    const admin = requireAdmin(req, res);
+    if (!admin) return;
+    const db = readDb();
+    const ratings = db.ratings || [];
+    const rows = [["ID", "游客ID", "会话ID", "评分", "评论", "时间"]];
+    ratings.forEach((r) => {
+      rows.push([r.id, r.visitorId, r.sessionId, r.score, r.comment || "", r.createdAt || ""]);
+    });
+    sendCsv(res, "ratings.csv", rows);
+    return;
+  }
+
+  if (req.method === "GET" && pathname === "/api/v1/admin/export/checkins") {
+    const admin = requireAdmin(req, res);
+    if (!admin) return;
+    const db = readDb();
+    const checkins = db.checkins || [];
+    const rows = [["ID", "游客", "景点", "评论", "会话ID", "时间"]];
+    checkins.forEach((c) => {
+      rows.push([c.id, c.visitorName || "", c.spotName, c.comment || "", c.sessionId || "", c.createdAt || ""]);
+    });
+    sendCsv(res, "checkins.csv", rows);
+    return;
+  }
+
+  /* ── Tour Report ── */
+  if (req.method === "GET" && pathname.startsWith("/api/v1/tour-report/")) {
+    const sessionId = pathname.split("/").pop();
+    const db = readDb();
+    const session = db.sessions.find((s) => s.id === sessionId);
+    if (!session) {
+      sendJson(res, 404, { code: 404, message: "会话不存在。" });
+      return;
+    }
+
+    const messages = db.messages.filter((m) => m.sessionId === sessionId);
+    const inputs = messages.filter((m) => m.type === "input");
+    const outputs = messages.filter((m) => m.type === "output");
+
+    const topicCounts = {};
+    inputs.forEach((m) => {
+      const t = m.topic || "其他";
+      topicCounts[t] = (topicCounts[t] || 0) + 1;
+    });
+    const topTopics = Object.entries(topicCounts)
+      .sort((a, b) => b[1] - a[1])
+      .map(([topic, count]) => ({ topic, count }));
+
+    const questionList = inputs.map((m) => m.content).filter(Boolean);
+    const duration = session.startTime
+      ? Math.round((Date.now() - new Date(session.startTime).getTime()) / 60000)
+      : 0;
+
+    const checkins = (db.checkins || []).filter((c) => c.sessionId === sessionId);
+    const spotsVisited = checkins.map((c) => c.spotName);
+
+    const emotionCounts = { positive: 0, neutral: 0, negative: 0 };
+    inputs.forEach((m) => {
+      const e = m.emotionTag || "neutral";
+      emotionCounts[e] = (emotionCounts[e] || 0) + 1;
+    });
+
+    const ratings = (db.ratings || []).filter((r) => r.sessionId === sessionId);
+    const avgRating = ratings.length
+      ? (ratings.reduce((s, r) => s + r.score, 0) / ratings.length).toFixed(1)
+      : null;
+
+    const recommendations = [];
+    outputs.forEach((m) => {
+      if (m.topic === "路线推荐" || /推荐|路线/.test(m.content)) {
+        recommendations.push(m.content.slice(0, 80));
+      }
+    });
+
+    sendJson(res, 200, {
+      code: 200,
+      data: {
+        sessionId,
+        scenicName: db.scenicArea?.name || "景区",
+        startTime: session.startTime,
+        endTime: session.endTime || new Date().toISOString(),
+        durationMinutes: duration,
+        totalQuestions: inputs.length,
+        totalReplies: outputs.length,
+        topTopics,
+        questions: questionList.slice(0, 20),
+        spotsVisited,
+        checkinCount: checkins.length,
+        emotionSummary: emotionCounts,
+        satisfactionRate: avgRating,
+        interests: session.interestTags || [],
+        plannedDuration: session.plannedDuration || 180,
+        recommendations: recommendations.slice(0, 5)
+      }
+    });
+    return;
+  }
+
+  if (req.method === "POST" && pathname === "/api/v1/session/end") {
+    const body = await parseJsonBody(req);
+    const db = readDb();
+    const session = db.sessions.find((s) => s.id === body.session_id);
+    if (!session) {
+      sendJson(res, 404, { code: 404, message: "会话不存在。" });
+      return;
+    }
+    session.endTime = new Date().toISOString();
+    writeDb(db);
+    sendJson(res, 200, { code: 200, data: { sessionId: session.id, endTime: session.endTime } });
+    return;
+  }
+
+  /* ── Announcements CRUD ── */
+  if (req.method === "GET" && pathname === "/api/v1/announcements") {
+    const db = readDb();
+    if (!db.announcements) db.announcements = [];
+    const active = db.announcements.filter(a => a.active);
+    sendJson(res, 200, { code: 200, data: active });
+    return;
+  }
+
+  if (req.method === "GET" && pathname === "/api/v1/admin/announcements") {
+    const admin = requireAdmin(req, res);
+    if (!admin) return;
+    const db = readDb();
+    if (!db.announcements) db.announcements = [];
+    sendJson(res, 200, { code: 200, data: db.announcements });
+    return;
+  }
+
+  if (req.method === "POST" && pathname === "/api/v1/admin/announcement") {
+    const admin = requireAdmin(req, res);
+    if (!admin) return;
+    const body = await parseJsonBody(req);
+    const title = sanitizeText(body.title, 100);
+    const content = sanitizeText(body.content, 500);
+    if (!title || !content) {
+      sendJson(res, 400, { code: 400, message: "公告标题和内容不能为空。" });
+      return;
+    }
+    const db = readDb();
+    if (!db.announcements) db.announcements = [];
+    const announcement = {
+      id: createId("ann"),
+      title,
+      content,
+      active: body.active !== false,
+      priority: body.priority === "high" ? "high" : "normal",
+      createdBy: admin.username,
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString()
+    };
+    db.announcements.unshift(announcement);
+    writeDb(db);
+    sendJson(res, 200, { code: 200, data: announcement });
+    return;
+  }
+
+  if (req.method === "PUT" && pathname.startsWith("/api/v1/admin/announcement/")) {
+    const admin = requireAdmin(req, res);
+    if (!admin) return;
+    const annId = pathname.split("/").pop();
+    const body = await parseJsonBody(req);
+    const db = readDb();
+    if (!db.announcements) db.announcements = [];
+    const ann = db.announcements.find(a => a.id === annId);
+    if (!ann) {
+      sendJson(res, 404, { code: 404, message: "公告不存在。" });
+      return;
+    }
+    if (body.title) ann.title = sanitizeText(body.title, 100);
+    if (body.content) ann.content = sanitizeText(body.content, 500);
+    if (typeof body.active === "boolean") ann.active = body.active;
+    if (body.priority) ann.priority = body.priority === "high" ? "high" : "normal";
+    ann.updatedAt = new Date().toISOString();
+    writeDb(db);
+    sendJson(res, 200, { code: 200, data: ann });
+    return;
+  }
+
+  if (req.method === "DELETE" && pathname.startsWith("/api/v1/admin/announcement/")) {
+    const admin = requireAdmin(req, res);
+    if (!admin) return;
+    const annId = pathname.split("/").pop();
+    const db = readDb();
+    if (!db.announcements) db.announcements = [];
+    const idx = db.announcements.findIndex(a => a.id === annId);
+    if (idx < 0) {
+      sendJson(res, 404, { code: 404, message: "公告不存在。" });
+      return;
+    }
+    db.announcements.splice(idx, 1);
+    writeDb(db);
+    sendJson(res, 200, { code: 200, data: { deleted: annId } });
+    return;
+  }
+
   sendJson(res, 404, { code: 404, message: "接口不存在。" });
 }
 
@@ -1068,6 +1783,7 @@ function buildDefaultDb() {
         outfit: "宋韵浅青",
         expressionTheme: "smile",
         accentColor: "#1f8a70",
+        characterId: "elegant",
         isActive: true
       },
       {
@@ -1078,6 +1794,7 @@ function buildDefaultDb() {
         outfit: "黛青长衫",
         expressionTheme: "serious",
         accentColor: "#7d5a50",
+        characterId: "scholar",
         isActive: false
       },
       {
@@ -1088,6 +1805,7 @@ function buildDefaultDb() {
         outfit: "暖米轻装",
         expressionTheme: "surprised",
         accentColor: "#d9822b",
+        characterId: "energetic",
         isActive: false
       }
     ],
@@ -1130,6 +1848,10 @@ function upgradeDbSchema(db) {
   }
   if (!Array.isArray(db.sessions)) {
     db.sessions = [];
+    changed = true;
+  }
+  if (!Array.isArray(db.announcements)) {
+    db.announcements = [];
     changed = true;
   }
 
@@ -1180,6 +1902,17 @@ function upgradeDbSchema(db) {
     }
     return next;
   });
+
+  if (Array.isArray(db.avatarPresets)) {
+    const charMap = { "avatar-001": "elegant", "avatar-002": "scholar", "avatar-003": "energetic" };
+    db.avatarPresets = db.avatarPresets.map((p) => {
+      if (!p.characterId) {
+        p.characterId = charMap[p.id] || "elegant";
+        changed = true;
+      }
+      return p;
+    });
+  }
 
   return changed;
 }
@@ -1560,8 +2293,12 @@ async function generateAnswerWithModel({
         .map((route, index) => `${index + 1}. ${route.title} | ${route.durationMinutes}分钟 | ${route.stops.join("、")} | ${route.description}`)
         .join("\n")
     : "无";
+  const weatherNote = await getWeatherNoteForPrompt(db);
+  const crowdNote = await getCrowdNoteForPrompt(db);
   const prompt = [
     `景区名称：${db.scenicArea?.name || "景区"}`,
+    weatherNote,
+    crowdNote,
     `游客问题：${resolvedQuery}`,
     `话题分类：${topic}`,
     `是否路线推荐问题：${routeIntent ? "是" : "否"}`,
@@ -1571,7 +2308,7 @@ async function generateAnswerWithModel({
     `检索到的知识：\n${topKnowledge || "无"}`,
     `可用路线：\n${routeSummary}`,
     `规则回退答案：${fallbackAnswer}`,
-    "要求：优先引用检索到的知识库内容；如果知识不足，可以基于你自身的知识进行补充回答，但要保持准确；回答用简体中文，2到5句；语气自然亲切，像一位专业的景区导览员。"
+    "要求：优先引用检索到的知识库内容；如果知识不足，可以基于你自身的知识进行补充回答，但要保持准确；用游客提问的语言回复（中文用中文，英文用英文），2到5句；参考当前天气和人流情况给出贴心建议；语气自然亲切，像一位专业的景区导览员。"
   ].join("\n\n");
   const payload = await requestLlm("/chat/completions", {
     method: "POST",
@@ -2125,6 +2862,18 @@ function sendJson(res, statusCode, payload) {
   res.end(JSON.stringify(payload));
 }
 
+function sendCsv(res, filename, rows) {
+  const csvContent = rows.map((row) =>
+    row.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(",")
+  ).join("\n");
+  const bom = "\uFEFF";
+  res.writeHead(200, {
+    "Content-Type": "text/csv; charset=utf-8",
+    "Content-Disposition": `attachment; filename="${encodeURIComponent(filename)}"`
+  });
+  res.end(bom + csvContent);
+}
+
 function logError(error) {
   console.error(error);
   try {
@@ -2135,5 +2884,75 @@ function logError(error) {
     );
   } catch {
     // ignore logging errors
+  }
+}
+
+/* ── Weather icon mapping (wttr.in weatherCode → icon name) ── */
+function resolveWeatherIcon(code) {
+  const n = Number(code);
+  if (n === 113) return "sunny";
+  if (n === 116) return "partly-cloudy";
+  if ([119, 122].includes(n)) return "cloudy";
+  if ([176, 263, 266, 293, 296, 299, 302, 305, 308, 311, 314, 317, 353, 356, 359].includes(n)) return "rainy";
+  if ([179, 182, 185, 227, 230, 320, 323, 326, 329, 332, 335, 338, 362, 365, 368, 371, 374, 377, 392, 395].includes(n)) return "snowy";
+  if ([200, 386, 389].includes(n)) return "thunderstorm";
+  if ([143, 248, 260].includes(n)) return "foggy";
+  return "partly-cloudy";
+}
+
+/* ── Cache weather for AI prompt (5 min TTL) ── */
+let _weatherCache = { data: null, ts: 0 };
+async function getWeatherNoteForPrompt(db) {
+  try {
+    if (_weatherCache.data && Date.now() - _weatherCache.ts < 300000) return _weatherCache.data;
+    const city = db.scenicArea?.location?.city || "杭州";
+    const weatherUrl = `https://wttr.in/${encodeURIComponent(city)}?format=j1`;
+    const res = await fetch(weatherUrl, {
+      headers: { "User-Agent": "curl/7.68.0" },
+      signal: AbortSignal.timeout(4000)
+    });
+    if (!res.ok) return "当前天气：未知（获取失败）";
+    const wd = await res.json();
+    const cur = wd.current_condition?.[0] || {};
+    const today = wd.weather?.[0] || {};
+    const rainChance = today.hourly ? Math.max(...today.hourly.map(h => Number(h.chanceofrain || 0))) : 0;
+    const note = `当前天气：${cur.weatherDesc?.[0]?.value || "未知"}，气温${cur.temp_C}°C（体感${cur.FeelsLikeC}°C），湿度${cur.humidity}%，今日降水概率最高${rainChance}%。`;
+    _weatherCache = { data: note, ts: Date.now() };
+    return note;
+  } catch {
+    return "当前天气：未知（获取失败）";
+  }
+}
+
+/* ── Cache crowd density for AI prompt (10 min TTL) ── */
+let _crowdCache = { data: null, ts: 0 };
+async function getCrowdNoteForPrompt(db) {
+  try {
+    if (_crowdCache.data && Date.now() - _crowdCache.ts < 600000) return _crowdCache.data;
+    const spots = ["断桥残雪", "雷峰塔", "苏堤春晓", "三潭印月", "曲院风荷", "花港观鱼", "白堤", "岳王庙", "净慈寺", "杨公堤"];
+    const density = {};
+    const now = new Date();
+    const hour = now.getHours();
+    const dayOfWeek = now.getDay();
+    spots.forEach(spot => {
+      const wf = (dayOfWeek === 0 || dayOfWeek === 6) ? 1.4 : 1.0;
+      const pf = (hour >= 10 && hour <= 11) || (hour >= 14 && hour <= 16) ? 1.3 : 0.7;
+      const lf = (hour >= 11 && hour <= 13) ? 0.5 : 1.0;
+      const ef = hour >= 18 ? 0.4 : 1.0;
+      let h = 0; for (let i = 0; i < spot.length; i++) { h = ((h << 5) - h) + spot.charCodeAt(i); h |= 0; }
+      const rf = 0.6 + (Math.abs(h) % 400) / 1000;
+      const pp = ["断桥残雪", "雷峰塔", "苏堤春晓", "三潭印月"].includes(spot) ? 1.3 : 0.8;
+      const level = Math.min(5, Math.max(1, Math.round(wf * pf * lf * ef * rf * pp * 2.5)));
+      const labels = ["", "畅通", "舒适", "一般", "拥挤", "非常拥挤"];
+      density[spot] = labels[level];
+    });
+    const crowded = Object.entries(density).filter(([,v]) => v === "拥挤" || v === "非常拥挤").map(([k]) => k);
+    const comfortable = Object.entries(density).filter(([,v]) => v === "畅通" || v === "舒适").map(([k]) => k);
+    const timeStr = `${now.getHours()}:${String(now.getMinutes()).padStart(2,"0")}`;
+    const note = `当前时间${timeStr}，${crowded.length ? "拥挤景点：" + crowded.join("、") + "。" : "所有景点人流适中。"}${comfortable.length ? "推荐前往：" + comfortable.slice(0, 3).join("、") + "。" : ""}`;
+    _crowdCache = { data: note, ts: Date.now() };
+    return note;
+  } catch {
+    return "";
   }
 }

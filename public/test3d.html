@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>最简测试</title></head>
+<body style="margin:0;background:#111;color:#6fa;font:16px monospace;padding:20px;">
+<h2>基础 3D 测试</h2>
+<div id="log"></div>
+<canvas id="c" width="400" height="400" style="border:2px solid #6fa;display:block;margin:20px 0;"></canvas>
+<script src="/three.min.js"></script>
+<script src="/GLTFLoader.js"></script>
+<script>
+var log = document.getElementById("log");
+function L(m) { var d = document.createElement("div"); d.textContent = "> " + m; log.appendChild(d); }
+
+L("页面加载完成");
+L("THREE 是否定义: " + (typeof THREE !== "undefined"));
+
+if (typeof THREE === "undefined") {
+  L("!!! THREE.js 未加载 - CDN 可能被拦截，尝试备用源...");
+  var s = document.createElement("script");
+  s.src = "https://unpkg.com/three@0.128.0/build/three.min.js";
+  s.onload = function() { L("备用 CDN 加载成功!"); startThree(); };
+  s.onerror = function() {
+    L("备用 CDN 也失败，尝试本地文件...");
+    var s2 = document.createElement("script");
+    s2.src = "/three.min.js";
+    s2.onload = function() { L("本地 three.js 加载成功!"); startThree(); };
+    s2.onerror = function() { L("全部 CDN 均失败 - 请检查网络"); drawFallback(); };
+    document.head.appendChild(s2);
+  };
+  document.head.appendChild(s);
+} else {
+  startThree();
+}
+
+function startThree() {
+  L("THREE.REVISION = " + THREE.REVISION);
+  L("GLTFLoader: " + (typeof THREE.GLTFLoader));
+  try {
+    var canvas = document.getElementById("c");
+    var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
+    L("WebGLRenderer 创建成功 ✓");
+
+    var scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x1a1a2e);
+
+    var camera = new THREE.PerspectiveCamera(50, 1, 0.1, 100);
+    camera.position.set(0, 0, 3);
+
+    scene.add(new THREE.AmbientLight(0xffffff, 0.5));
+    var dl = new THREE.DirectionalLight(0xffffff, 1);
+    dl.position.set(2, 3, 4);
+    scene.add(dl);
+
+    var cube = new THREE.Mesh(
+      new THREE.BoxGeometry(1, 1, 1),
+      new THREE.MeshStandardMaterial({ color: 0x00ff88 })
+    );
+    scene.add(cube);
+    L("绿色方块已添加 ✓");
+
+    // Load GLTF model
+    if (typeof THREE.GLTFLoader !== "undefined") {
+      var loader = new THREE.GLTFLoader();
+      L("加载 Michelle.glb ...");
+      loader.load("/models/Michelle.glb",
+        function(gltf) {
+          var m = gltf.scene;
+          m.position.set(0,0,0);
+          m.quaternion.set(0,0,0,1);
+          m.scale.set(1,1,1);
+          var box = new THREE.Box3().setFromObject(m);
+          var sz = box.getSize(new THREE.Vector3());
+          m.position.x = -box.getCenter(new THREE.Vector3()).x;
+          m.position.z = -box.getCenter(new THREE.Vector3()).z;
+          m.position.y = -box.min.y;
+          var s = 2.0 / sz.y;
+          m.scale.set(s,s,s);
+          scene.add(m);
+          cube.visible = false;
+          camera.position.set(0, 1.2, 4.2);
+          camera.lookAt(0, 1.0, 0);
+          L("模型加载成功! 高度=" + sz.y.toFixed(1) + " 缩放=" + s.toFixed(2) + " ✓");
+        },
+        function(xhr) {
+          if (xhr.lengthComputable) L("下载 " + Math.round(xhr.loaded/xhr.total*100) + "%");
+        },
+        function(err) { L("模型加载失败: " + (err.message || err)); }
+      );
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+      cube.rotation.y += 0.02;
+      cube.rotation.x += 0.01;
+      renderer.render(scene, camera);
+    }
+    animate();
+    L("渲染循环已启动 ✓");
+  } catch(e) {
+    L("WebGL 错误: " + e.message);
+    drawFallback();
+  }
+}
+
+function drawFallback() {
+  L("使用 Canvas 2D 回退");
+  var canvas = document.getElementById("c");
+  var ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#1a1a2e";
+  ctx.fillRect(0, 0, 400, 400);
+  ctx.fillStyle = "#00ff88";
+  ctx.fillRect(150, 150, 100, 100);
+  ctx.fillStyle = "#fff";
+  ctx.font = "14px sans-serif";
+  ctx.fillText("Canvas 2D OK - WebGL 不可用", 100, 140);
+}
+</script>
+</body>
+</html>

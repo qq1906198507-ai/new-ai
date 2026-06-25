@@ -2,6 +2,9 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>智能景区导览 AI 数字人系统 - Pro</title>
     <style>
@@ -70,7 +73,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 40px 36px;
+            padding: 28px 24px;
         }
 
         .entry-auth-wrap {
@@ -79,14 +82,14 @@
 
         .entry-auth-head {
             text-align: center;
-            margin-bottom: 28px;
+            margin-bottom: 20px;
         }
 
         .entry-auth-icon {
-            width: 68px;
-            height: 68px;
-            margin: 0 auto 20px;
-            border-radius: 20px;
+            width: 56px;
+            height: 56px;
+            margin: 0 auto 14px;
+            border-radius: 16px;
             display: grid;
             place-items: center;
             background: linear-gradient(135deg, rgba(0, 220, 130, 0.85), rgba(0, 150, 255, 0.85));
@@ -94,10 +97,10 @@
         }
 
         .entry-auth-head h1 {
-            font-size: 38px;
+            font-size: 30px;
             line-height: 1.1;
             font-weight: 700;
-            margin-bottom: 12px;
+            margin-bottom: 8px;
         }
 
         .entry-auth-head p {
@@ -110,21 +113,21 @@
             border: 1px solid var(--glass-border);
             border-radius: 24px;
             background: rgba(255, 255, 255, 0.04);
-            padding: 28px;
+            padding: 20px;
             box-shadow: 0 18px 40px rgba(0, 0, 0, 0.2);
         }
 
         .entry-panel-title {
-            font-size: 22px;
+            font-size: 19px;
             font-weight: 600;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
         }
 
         .entry-panel-copy {
             color: var(--text-muted);
             line-height: 1.7;
             font-size: 14px;
-            margin-bottom: 18px;
+            margin-bottom: 14px;
         }
 
         .entry-form {
@@ -268,7 +271,7 @@
             position: relative;
             display: flex;
             align-items: center;
-            padding: 44px 48px;
+            padding: 28px 32px;
             background:
                 linear-gradient(140deg, rgba(0, 150, 255, 0.95), rgba(0, 220, 130, 0.55)),
                 radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.18), transparent 25%);
@@ -289,17 +292,17 @@
         }
 
         .entry-showcase-content h2 {
-            font-size: 56px;
+            font-size: 42px;
             line-height: 1.06;
             font-weight: 800;
-            margin-bottom: 18px;
+            margin-bottom: 12px;
         }
 
         .entry-showcase-content > p {
-            font-size: 18px;
+            font-size: 16px;
             line-height: 1.7;
             color: rgba(255, 255, 255, 0.88);
-            margin-bottom: 34px;
+            margin-bottom: 22px;
         }
 
         .entry-feature-list {
@@ -341,6 +344,7 @@
 
         .app-container {
             display: flex;
+            flex-direction: column;
             width: 100%;
             max-width: 1400px;
             height: 100vh;
@@ -349,6 +353,34 @@
             -webkit-backdrop-filter: blur(20px);
             border: 1px solid var(--glass-border);
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .announcement-banner {
+            display: none;
+            padding: 10px 20px;
+            background: linear-gradient(135deg, rgba(255, 193, 7, 0.15), rgba(255, 152, 0, 0.1));
+            border-bottom: 1px solid rgba(255, 193, 7, 0.2);
+            color: #fbbf24;
+            font-size: 13px;
+            flex-shrink: 0;
+            overflow: hidden;
+            position: relative;
+        }
+        .announcement-banner.visible { display: flex; align-items: center; gap: 10px; }
+        .announcement-banner .ann-icon { font-size: 16px; flex-shrink: 0; }
+        .announcement-banner .ann-content { flex: 1; min-width: 0; }
+        .announcement-banner .ann-title { font-weight: 600; margin-right: 8px; }
+        .announcement-banner .ann-text { opacity: 0.9; }
+        .announcement-banner .ann-close {
+            width: 24px; height: 24px; border-radius: 50%; border: none;
+            background: rgba(255,255,255,0.1); color: #fbbf24; font-size: 12px;
+            cursor: pointer; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+        }
+        .announcement-banner .ann-close:hover { background: rgba(255,255,255,0.2); }
+        .announcement-banner.high-priority {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.15), rgba(220, 38, 38, 0.1));
+            border-bottom-color: rgba(239, 68, 68, 0.3);
+            color: #fca5a5;
         }
 
         .avatar-section {
@@ -360,14 +392,14 @@
             justify-content: center;
             border-right: 1px solid var(--glass-border);
             background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 220, 130, 0.02) 100%);
-            padding: 20px;
+            padding: 12px;
             overflow: hidden;
         }
 
         .system-status {
             position: absolute;
-            top: 20px;
-            left: 20px;
+            top: 12px;
+            left: 12px;
             display: flex;
             align-items: center;
             gap: 10px;
@@ -389,8 +421,8 @@
 
         .top-actions {
             position: absolute;
-            top: 18px;
-            right: 20px;
+            top: 10px;
+            right: 12px;
             display: flex;
             gap: 10px;
         }
@@ -415,61 +447,197 @@
 
         .ai-orb-container {
             position: relative;
-            width: 280px;
-            height: 280px;
+            width: 160px;
+            height: 160px;
             display: flex;
             justify-content: center;
             align-items: center;
-            margin-bottom: 40px;
+            margin-bottom: 12px;
         }
 
-        .orb-ring {
+        /* ── Animated Avatar (Bunny Digital Human) ── */
+        .avatar-frame {
+            position: relative;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(246, 173, 198, 0.28), 0 0 60px rgba(246, 173, 198, 0.12);
+            animation: avatar-float 4s ease-in-out infinite;
+            z-index: 2;
+        }
+
+        .avatar-bg {
             position: absolute;
-            border-radius: 50%;
-            border: 1px solid rgba(0, 220, 130, 0.2);
-            transition: all 0.3s ease;
+            inset: 0;
+            background: transparent;
         }
 
-        .ring-1 { width: 100%; height: 100%; animation: spin 15s linear infinite; border-top: 2px solid var(--primary); }
-        .ring-2 { width: 80%; height: 80%; animation: spin 10s linear infinite reverse; border-right: 2px solid #0096ff; }
-        .ring-3 { width: 60%; height: 60%; animation: spin 7s linear infinite; border-bottom: 2px solid var(--primary); }
-
-        .orb-core {
-            width: 40%;
-            height: 40%;
-            background: radial-gradient(circle, var(--primary) 0%, rgba(0, 220, 130, 0.2) 70%, transparent 100%);
-            border-radius: 50%;
-            box-shadow: 0 0 30px var(--primary-glow);
-            animation: pulse 3s ease-in-out infinite;
+        .avatar-2d {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
             display: flex;
-            justify-content: center;
             align-items: center;
-            font-size: 40px;
+            justify-content: center;
+        }
+        .avatar-2d svg { width: 100%; height: 100%; }
+
+        /* Eye blink animation */
+        .eye-left, .eye-right { animation: eyeBlink 4s ease-in-out infinite; }
+        .eye-right { animation-delay: 0.1s; }
+        @keyframes eyeBlink {
+            0%, 92%, 100% { transform: scaleY(1); }
+            95% { transform: scaleY(0.1); }
+        }
+        .eye-left { transform-origin: 78px 98px; }
+        .eye-right { transform-origin: 122px 98px; }
+
+        /* ── Speaking animations: mouth cavity opens/closes ── */
+        .ai-orb-container.speaking .mouth-cavity {
+            animation: mouthOpen 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) infinite alternate;
+        }
+        .ai-orb-container.speaking .mouth-line {
+            animation: mouthLip 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) infinite alternate;
+        }
+        @keyframes mouthOpen {
+            0%   { transform: scaleY(0.1); }
+            100% { transform: scaleY(1.5); }
+        }
+        @keyframes mouthLip {
+            0%   { transform: scaleY(0.6); }
+            100% { transform: scaleY(1.3); }
+        }
+        .mouth-cavity { transform-origin: 100px 108px; }
+        .mouth-line   { transform-origin: 100px 108px; }
+
+        /* Blink: occasional, quick, natural */
+        .eye-white, .eye-pupil {
+            animation: character-blink 3.7s ease-in-out infinite;
+        }
+        @keyframes character-blink {
+            0%, 96.5%, 100% { opacity: 1; }
+            97.5%, 99% { opacity: 0; }
         }
 
-        .ai-orb-container.speaking .orb-core {
-            animation: speak-pulse 0.5s ease-in-out infinite alternate;
-            background: radial-gradient(circle, #00ff9d 0%, rgba(0, 255, 157, 0.4) 70%, transparent 100%);
-            box-shadow: 0 0 60px var(--primary);
+        /* Natural speaking sway: subtle rotation + vertical bob */
+        .ai-orb-container.speaking .avatar-2d svg {
+            animation: speakSway 0.9s ease-in-out infinite alternate;
+            filter: drop-shadow(0 0 10px rgba(241,132,171,0.3));
+        }
+        @keyframes speakSway {
+            0%   { transform: translateY(0) rotate(-0.8deg); }
+            40%  { transform: translateY(-2px) rotate(0.2deg); }
+            70%  { transform: translateY(-1px) rotate(0.5deg); }
+            100% { transform: translateY(-3px) rotate(-0.3deg); }
         }
 
-        .ai-orb-container.speaking .orb-ring { border-color: rgba(0, 220, 130, 0.6); }
+        /* Glow ring around avatar */
+        .avatar-glow {
+            position: absolute;
+            inset: -6px;
+            border-radius: 50%;
+            border: 2px solid var(--glow-color, rgba(245, 172, 197, 0.42));
+            animation: glow-pulse 3s ease-in-out infinite;
+            pointer-events: none;
+        }
 
-        @keyframes spin { 100% { transform: rotate(360deg); } }
-        @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 0.8; } 50% { transform: scale(1.1); opacity: 1; } }
-        @keyframes speak-pulse { 0% { transform: scale(1); } 100% { transform: scale(1.25); } }
+        .avatar-glow-2 {
+            position: absolute;
+            inset: -14px;
+            border-radius: 50%;
+            border: 1px solid var(--glow-color-2, rgba(245, 172, 197, 0.2));
+            animation: glow-pulse 3s ease-in-out infinite 1.5s;
+            pointer-events: none;
+        }
+
+        /* Sound wave bars (visible when speaking) */
+        .avatar-waves {
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 3px;
+            align-items: flex-end;
+            height: 20px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .ai-orb-container.speaking .avatar-waves { opacity: 1; }
+
+        .avatar-wave-bar {
+            width: 4px;
+            background: var(--wave-gradient, linear-gradient(to top, #f296b4, #ffd8e6));
+            border-radius: 2px;
+            animation: wave-idle 1.2s ease-in-out infinite;
+        }
+
+        .ai-orb-container.speaking .avatar-wave-bar {
+            animation: wave-speak 0.4s ease-in-out infinite alternate;
+        }
+
+        .avatar-wave-bar:nth-child(1) { height: 6px; animation-delay: 0s; }
+        .avatar-wave-bar:nth-child(2) { height: 10px; animation-delay: 0.1s; }
+        .avatar-wave-bar:nth-child(3) { height: 14px; animation-delay: 0.05s; }
+        .avatar-wave-bar:nth-child(4) { height: 18px; animation-delay: 0.15s; }
+        .avatar-wave-bar:nth-child(5) { height: 14px; animation-delay: 0.08s; }
+        .avatar-wave-bar:nth-child(6) { height: 10px; animation-delay: 0.12s; }
+        .avatar-wave-bar:nth-child(7) { height: 6px; animation-delay: 0.02s; }
+
+        /* Speaking state: brighter glow + gentle scale */
+        .ai-orb-container.speaking .avatar-frame {
+            box-shadow: 0 0 40px var(--speak-glow-1, rgba(245, 172, 197, 0.34)), 0 0 80px var(--speak-glow-2, rgba(245, 172, 197, 0.16));
+            animation: avatar-float 4s ease-in-out infinite, avatar-speak-bounce 0.6s ease-in-out infinite;
+        }
+
+        .ai-orb-container.speaking .avatar-glow {
+            border-color: var(--speak-border, rgba(245, 153, 185, 0.72));
+            animation: glow-pulse 1s ease-in-out infinite;
+        }
+
+        @keyframes avatar-float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        @keyframes avatar-speak-bounce {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-3px) scale(1.02); }
+        }
+
+        @keyframes glow-pulse {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.03); }
+        }
+
+        @keyframes wave-idle {
+            0%, 100% { transform: scaleY(0.3); }
+            50% { transform: scaleY(0.5); }
+        }
+
+        @keyframes wave-speak {
+            0% { transform: scaleY(0.4); }
+            100% { transform: scaleY(1.2); }
+        }
+
+        @keyframes avatar-blink {
+            0%, 42%, 48%, 100% { transform: scaleY(1); }
+            45% { transform: scaleY(0.1); }
+        }
 
         .avatar-info {
             text-align: center;
             z-index: 2;
-            width: min(420px, 100%);
+            width: min(360px, 100%);
         }
 
         .avatar-info h1 {
             font-weight: 500;
             letter-spacing: 2px;
-            margin-bottom: 8px;
-            font-size: 24px;
+            margin-bottom: 6px;
+            font-size: 22px;
         }
 
         .avatar-info p {
@@ -480,15 +648,15 @@
         }
 
         .scenic-copy {
-            margin-top: 16px;
+            margin-top: 10px;
             color: var(--text-muted);
             line-height: 1.7;
             font-size: 14px;
         }
 
         .interest-panel {
-            margin-top: 24px;
-            width: min(420px, 100%);
+            margin-top: 14px;
+            width: min(360px, 100%);
             display: grid;
             gap: 14px;
             z-index: 2;
@@ -496,7 +664,7 @@
 
         .panel-title {
             color: var(--text-muted);
-            font-size: 13px;
+            font-size: 12px;
             letter-spacing: 1px;
             text-transform: uppercase;
         }
@@ -504,14 +672,14 @@
         .chip-row {
             display: flex;
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 8px;
         }
 
         .tag-chip {
             background: rgba(255, 255, 255, 0.05);
             border: 1px solid var(--glass-border);
             color: var(--text-muted);
-            padding: 8px 14px;
+            padding: 6px 10px;
             border-radius: 20px;
             font-size: 13px;
             cursor: pointer;
@@ -527,21 +695,227 @@
         }
 
         .interaction-section {
-            flex: 1.5;
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 480px;
+            max-width: 90vw;
             display: flex;
             flex-direction: column;
-            background: rgba(15, 23, 42, 0.4);
-            position: relative;
+            background: rgba(10, 14, 24, 0.96);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-right: 1px solid var(--glass-border);
+            box-shadow: 8px 0 40px rgba(0, 0, 0, 0.4);
+            z-index: 100;
+            transform: translateX(-100%);
+            transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            pointer-events: none;
+        }
+
+        .interaction-section.drawer-open {
+            transform: translateX(0);
+            pointer-events: auto;
+        }
+
+        /* Direction variants */
+        .interaction-section.direction-ltr {
+            right: auto;
+            left: 0;
+            border-left: none;
+            border-right: 1px solid var(--glass-border);
+            box-shadow: 8px 0 40px rgba(0, 0, 0, 0.4);
+            transform: translateX(-100%);
+        }
+        .interaction-section.direction-ltr.drawer-open {
+            transform: translateX(0);
+        }
+
+        .interaction-section.direction-ttb {
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: auto;
+            width: 100%;
+            max-width: 100%;
+            height: 75vh;
+            border-left: none;
+            border-bottom: 1px solid var(--glass-border);
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4);
+            transform: translateY(-100%);
+        }
+        .interaction-section.direction-ttb.drawer-open {
+            transform: translateY(0);
+        }
+
+        .interaction-section.direction-btt {
+            bottom: 0;
+            left: 0;
+            right: 0;
+            top: auto;
+            width: 100%;
+            max-width: 100%;
+            height: 75vh;
+            border-left: none;
+            border-top: 1px solid var(--glass-border);
+            box-shadow: 0 -8px 40px rgba(0, 0, 0, 0.4);
+            transform: translateY(100%);
+        }
+        .interaction-section.direction-btt.drawer-open {
+            transform: translateY(0);
+        }
+
+        /* Drawer backdrop overlay */
+        .drawer-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 99;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s ease;
+        }
+        .drawer-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* Drawer header */
+        .drawer-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 16px;
+            border-bottom: 1px solid var(--glass-border);
+            flex-shrink: 0;
+        }
+        .drawer-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #e2e8f0;
+            letter-spacing: 0.3px;
+        }
+        .drawer-header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .drawer-direction-select {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--glass-border);
+            color: var(--text-muted);
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 12px;
+            cursor: pointer;
+            outline: none;
+        }
+        .drawer-direction-select:focus {
+            border-color: rgba(0, 220, 130, 0.4);
+        }
+        .drawer-close-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #94a3b8;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+        .drawer-close-btn:hover {
+            background: rgba(255, 59, 48, 0.15);
+            color: #ff6b6b;
+            border-color: rgba(255, 59, 48, 0.3);
+        }
+        .drawer-export-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #94a3b8;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+        .drawer-export-btn:hover {
+            background: rgba(0, 220, 130, 0.15);
+            color: #00dc82;
+            border-color: rgba(0, 220, 130, 0.3);
+        }
+
+        /* Floating chat trigger button */
+        .chat-trigger-btn {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00dc82 0%, #36e4a0 100%);
+            border: none;
+            color: #0a0e18;
+            font-size: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(0, 220, 130, 0.35), 0 0 40px rgba(0, 220, 130, 0.1);
+            z-index: 98;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: trigger-float 3s ease-in-out infinite;
+        }
+        .chat-trigger-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 30px rgba(0, 220, 130, 0.5), 0 0 60px rgba(0, 220, 130, 0.15);
+        }
+        .chat-trigger-btn.active {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(0.8);
+        }
+        .chat-trigger-btn .unread-badge {
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            width: 18px;
+            height: 18px;
+            background: #ff3b30;
+            border-radius: 50%;
+            font-size: 11px;
+            font-weight: 700;
+            color: #fff;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(255, 59, 48, 0.4);
+        }
+        .chat-trigger-btn .unread-badge.visible {
+            display: flex;
+        }
+        @keyframes trigger-float {
+            0%, 100% { box-shadow: 0 4px 20px rgba(0, 220, 130, 0.35), 0 0 40px rgba(0, 220, 130, 0.1); }
+            50% { box-shadow: 0 6px 28px rgba(0, 220, 130, 0.45), 0 0 50px rgba(0, 220, 130, 0.15); }
         }
 
         .chat-window {
             flex: 1;
-            padding: 30px;
+            padding: 16px;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
-            gap: 20px;
+            gap: 14px;
             scroll-behavior: smooth;
+            min-height: 0;
         }
 
         .chat-window::-webkit-scrollbar { width: 6px; }
@@ -549,7 +923,7 @@
 
         .message {
             max-width: 85%;
-            padding: 16px 20px;
+            padding: 12px 16px;
             border-radius: 16px;
             line-height: 1.6;
             font-size: 15px;
@@ -574,10 +948,10 @@
         }
 
         .route-card {
-            margin-top: 15px;
+            margin-top: 10px;
             background: rgba(0, 0, 0, 0.2);
             border-radius: 12px;
-            padding: 15px;
+            padding: 12px;
             border: 1px solid rgba(255, 255, 255, 0.05);
         }
 
@@ -592,34 +966,34 @@
 
         .route-step {
             display: flex;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
             font-size: 14px;
         }
 
         .step-num {
             background: rgba(0, 220, 130, 0.2);
             color: var(--primary);
-            width: 24px;
-            height: 24px;
+            width: 22px;
+            height: 22px;
             border-radius: 50%;
             display: flex;
             justify-content: center;
             align-items: center;
-            margin-right: 12px;
+            margin-right: 8px;
             flex-shrink: 0;
             font-size: 12px;
             font-weight: bold;
         }
 
         .retrieve-note {
-            margin-top: 10px;
+            margin-top: 8px;
             color: var(--text-muted);
             font-size: 12px;
         }
 
         .input-wrapper {
-            padding: 0 30px 30px 30px;
-            background: linear-gradient(0deg, var(--bg-dark) 0%, transparent 100%);
+            padding: 0 16px 14px 16px;
+            background: linear-gradient(0deg, rgba(10, 14, 24, 0.96) 0%, transparent 100%);
         }
 
         .meta-row {
@@ -627,15 +1001,15 @@
             justify-content: space-between;
             align-items: center;
             gap: 12px;
-            margin-bottom: 12px;
+            margin-bottom: 8px;
             color: var(--text-muted);
             font-size: 13px;
         }
 
         .quick-chips {
             display: flex;
-            gap: 10px;
-            margin-bottom: 15px;
+            gap: 8px;
+            margin-bottom: 10px;
             overflow-x: auto;
             padding-bottom: 5px;
         }
@@ -646,7 +1020,7 @@
             background: rgba(255, 255, 255, 0.05);
             border: 1px solid var(--glass-border);
             color: var(--text-muted);
-            padding: 8px 16px;
+            padding: 6px 12px;
             border-radius: 20px;
             font-size: 13px;
             cursor: pointer;
@@ -755,9 +1129,20 @@
             .avatar-section { flex: 0.45; min-height: 320px; border-right: none; border-bottom: 1px solid var(--glass-border); padding-top: 70px; }
             .top-actions { top: 16px; right: 16px; }
             .system-status { top: 16px; left: 16px; }
-            .ai-orb-container { width: 160px; height: 160px; margin-bottom: 15px; }
+            .ai-orb-container { width: 140px; height: 140px; margin-bottom: 10px; }
+            .avatar-frame { width: 120px; height: 120px; }
+            .avatar-figure { width: 65px; height: 85px; }
+            .avatar-head { width: 32px; height: 35px; top: 5px; }
+            .avatar-hair { width: 36px; height: 22px; }
+            .avatar-hair::after, .avatar-hair::before { height: 28px; width: 9px; top: 14px; }
+            .avatar-eyes { top: 17px; width: 20px; }
+            .avatar-eye { width: 4px; height: 4px; }
+            .avatar-smile { top: 25px; width: 8px; height: 4px; }
+            .avatar-body { width: 55px; height: 50px; }
+            .avatar-collar { width: 22px; height: 10px; border-left-width: 8px; border-right-width: 8px; }
+            .avatar-waves { bottom: -22px; }
             .avatar-info h1 { font-size: 18px; }
-            .interaction-section { flex: 0.55; }
+            .interaction-section { width: 100%; max-width: 100%; }
             .chat-window { padding: 15px; }
             .input-wrapper { padding: 0 15px 15px 15px; }
             .interest-panel { width: 100%; }
@@ -875,6 +1260,33 @@
         }
         .reset-status.error { color: #ff6b6b; }
         .reset-status.success { color: #51cf66; }
+
+        .tour-report-body { font-size: 13px; line-height: 1.7; }
+        .tour-report-section { margin-bottom: 16px; }
+        .tour-report-section h4 { font-size: 14px; font-weight: 600; color: var(--primary); margin-bottom: 6px; }
+        .tour-report-row { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,0.04); }
+        .tour-report-row .label { color: var(--text-muted); }
+        .tour-report-row .value { color: var(--text-main); font-weight: 500; }
+        .tour-report-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+        .tour-report-tag { padding: 3px 10px; border-radius: 12px; font-size: 11px; background: rgba(0,220,130,0.12); color: var(--primary); }
+        .tour-report-tag.topic { background: rgba(0,150,255,0.12); color: #60a5fa; }
+        .tour-report-tag.emotion-pos { background: rgba(81,207,102,0.12); color: #51cf66; }
+        .tour-report-tag.emotion-neg { background: rgba(255,107,107,0.12); color: #ff6b6b; }
+        .tour-report-tag.emotion-neu { background: rgba(255,255,255,0.06); color: var(--text-muted); }
+
+        .feedback-tag-option {
+            display: inline-flex; align-items: center; gap: 4px;
+            padding: 4px 10px; border-radius: 12px; font-size: 12px;
+            background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+            color: var(--text-muted); cursor: pointer; transition: all 0.2s;
+        }
+        .feedback-tag-option:has(input:checked) {
+            background: rgba(0,220,130,0.12); border-color: rgba(0,220,130,0.3); color: var(--primary);
+        }
+        .feedback-tag-option input { display: none; }
+        .tour-report-questions { list-style: none; padding: 0; margin: 6px 0 0; }
+        .tour-report-questions li { padding: 4px 0; color: var(--text-muted); }
+        .tour-report-questions li::before { content: "Q: "; color: var(--primary); font-weight: 600; }
 
         /* ── Route Navigation Panel (AR-style) ── */
         .avatar-content {
@@ -1894,6 +2306,738 @@
             0%, 100% { box-shadow: 0 0 15px rgba(239,68,68,0.5), 0 0 30px rgba(239,68,68,0.2); }
             50% { box-shadow: 0 0 20px rgba(239,68,68,0.7), 0 0 40px rgba(239,68,68,0.3); }
         }
+
+        /* ── Map Avatar Marker (Bunny mini figure on route) ── */
+        .map-avatar-wrapper {
+            position: relative;
+            width: 52px;
+            height: 64px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .map-avatar-wrapper.walking {
+            animation: map-walk-bob 0.5s ease-in-out infinite;
+        }
+        .map-avatar-ring {
+            position: absolute;
+            top: 2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 2px solid rgba(245, 162, 190, 0.75);
+            box-shadow: 0 0 16px rgba(245, 162, 190, 0.34), 0 0 32px rgba(245, 162, 190, 0.14);
+            animation: map-ring-pulse 2s ease-in-out infinite;
+            pointer-events: none;
+        }
+        .map-avatar-ring.walking {
+            border-color: rgba(238, 139, 177, 0.95);
+            box-shadow: 0 0 16px rgba(238, 139, 177, 0.52), 0 0 32px rgba(238, 139, 177, 0.22);
+            animation: map-ring-pulse 1s ease-in-out infinite;
+        }
+        .map-avatar-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            overflow: hidden;
+            position: relative;
+            background: radial-gradient(circle at 30% 28%, #fffdfd 0%, #fff2f7 45%, #f7cfde 100%);
+            box-shadow: 0 2px 10px rgba(123, 80, 98, 0.28);
+        }
+        .map-avatar-figure {
+            position: absolute;
+            inset: 0;
+            left: 50%;
+            transform: translateX(-50%) scale(0.92);
+            transform-origin: center center;
+            width: 40px;
+            height: 40px;
+        }
+        .map-avatar-figure .mf-ear {
+            position: absolute;
+            top: 1px;
+            width: 9px;
+            height: 16px;
+            background: linear-gradient(180deg, #f9d6e2 0%, #f2bccd 100%);
+            border-radius: 9px 9px 6px 6px;
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,0.45);
+        }
+        .map-avatar-figure .mf-ear-l {
+            left: 9px;
+            transform: rotate(-4deg);
+        }
+        .map-avatar-figure .mf-ear-r {
+            right: 9px;
+            transform: rotate(7deg);
+        }
+        .map-avatar-figure .mf-head {
+            position: absolute;
+            left: 5px;
+            top: 10px;
+            width: 30px;
+            height: 26px;
+            background: radial-gradient(circle at 35% 28%, #ffeef4 0%, #f9dbe5 42%, #f3c5d6 100%);
+            border-radius: 48% 48% 45% 45%;
+            box-shadow: inset -2px -3px 6px rgba(223, 156, 182, 0.18);
+        }
+        .map-avatar-figure .mf-face {
+            position: absolute;
+            left: 50%;
+            top: 18px;
+            transform: translateX(-50%);
+            width: 13px;
+            height: 11px;
+            background: #fffdfa;
+            border-radius: 50%;
+        }
+        .map-avatar-figure .mf-eye {
+            position: absolute;
+            top: 20px;
+            width: 6px;
+            height: 3px;
+            border-radius: 999px;
+            background: #5b2c26;
+        }
+        .map-avatar-figure .mf-eye-l {
+            left: 9px;
+            transform: rotate(-20deg);
+        }
+        .map-avatar-figure .mf-eye-r {
+            right: 9px;
+            transform: rotate(20deg);
+        }
+        .map-avatar-figure .mf-mouth {
+            position: absolute;
+            left: 50%;
+            top: 22px;
+            width: 8px;
+            height: 6px;
+            transform: translateX(-50%);
+            border-bottom: 2px solid #5b2c26;
+            border-radius: 0 0 8px 8px;
+        }
+        .map-avatar-figure .mf-cheek {
+            position: absolute;
+            top: 21px;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: rgba(239, 149, 180, 0.92);
+        }
+        .map-avatar-figure .mf-cheek-l {
+            left: 5px;
+        }
+        .map-avatar-figure .mf-cheek-r {
+            right: 5px;
+        }
+        .map-avatar-figure .mf-body {
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            width: 13px;
+            height: 10px;
+            transform: translateX(-50%);
+            background: linear-gradient(180deg, #f6d0dc 0%, #efb6c8 100%);
+            border-radius: 8px 8px 4px 4px;
+        }
+        /* Walking legs animation */
+        .map-avatar-legs {
+            display: none;
+            position: absolute;
+            bottom: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 16px;
+            height: 10px;
+        }
+        .map-avatar-wrapper.walking .map-avatar-legs {
+            display: flex;
+            justify-content: space-between;
+        }
+        .map-avatar-leg {
+            width: 4px;
+            height: 10px;
+            background: #efb2c5;
+            border-radius: 0 0 2px 2px;
+        }
+        .map-avatar-wrapper.walking .map-avatar-leg:first-child {
+            animation: leg-left 0.5s ease-in-out infinite;
+        }
+        .map-avatar-wrapper.walking .map-avatar-leg:last-child {
+            animation: leg-right 0.5s ease-in-out infinite;
+        }
+        /* Direction arrow below avatar */
+        .map-avatar-arrow {
+            display: none;
+            margin-top: 2px;
+            width: 0;
+            height: 0;
+            border-left: 5px solid transparent;
+            border-right: 5px solid transparent;
+            border-top: 8px solid rgba(241, 144, 179, 0.88);
+        }
+        .map-avatar-wrapper.walking .map-avatar-arrow {
+            display: block;
+            animation: arrow-bounce 0.8s ease-in-out infinite;
+        }
+        /* Arrival effect */
+        .map-avatar-wrapper.arrived .map-avatar-ring {
+            border-color: rgba(241, 144, 179, 0.96);
+            box-shadow: 0 0 24px rgba(241, 144, 179, 0.55), 0 0 48px rgba(241, 144, 179, 0.22);
+            animation: arrival-burst 0.8s ease-out forwards;
+        }
+        /* Location dot for user's real position */
+        .user-location-dot {
+            width: 14px;
+            height: 14px;
+            background: #3b82f6;
+            border-radius: 50%;
+            border: 2.5px solid #fff;
+            box-shadow: 0 0 10px rgba(59,130,246,0.6), 0 0 20px rgba(59,130,246,0.2);
+            animation: loc-pulse 2s ease-in-out infinite;
+        }
+        .user-location-dot.no-gps {
+            background: #94a3b8;
+            border-color: #cbd5e1;
+            box-shadow: 0 0 8px rgba(148,163,184,0.4);
+            animation: none;
+        }
+        /* GPS status badge */
+        .gps-status-badge {
+            position: absolute;
+            top: 56px;
+            right: 12px;
+            background: rgba(10, 14, 24, 0.85);
+            border: 1px solid rgba(59,130,246,0.3);
+            border-radius: 8px;
+            padding: 4px 10px;
+            font-size: 10px;
+            color: #60a5fa;
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            backdrop-filter: blur(6px);
+        }
+        .gps-status-badge .gps-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #3b82f6;
+            animation: loc-pulse 1.5s ease-in-out infinite;
+        }
+        .gps-status-badge.tracking .gps-dot { background: #10b981; }
+        .gps-status-badge.error .gps-dot { background: #ef4444; animation: none; }
+
+        @keyframes map-walk-bob {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-3px); }
+        }
+        @keyframes map-ring-pulse {
+            0%, 100% { transform: translateX(-50%) scale(1); opacity: 1; }
+            50% { transform: translateX(-50%) scale(1.1); opacity: 0.6; }
+        }
+        @keyframes leg-left {
+            0%, 100% { transform: rotate(20deg); }
+            50% { transform: rotate(-20deg); }
+        }
+        @keyframes leg-right {
+            0%, 100% { transform: rotate(-20deg); }
+            50% { transform: rotate(20deg); }
+        }
+        @keyframes arrow-bounce {
+            0%, 100% { transform: translateY(0); opacity: 0.8; }
+            50% { transform: translateY(3px); opacity: 1; }
+        }
+        @keyframes arrival-burst {
+            0% { transform: translateX(-50%) scale(1); opacity: 1; }
+            50% { transform: translateX(-50%) scale(1.4); opacity: 0.6; }
+            100% { transform: translateX(-50%) scale(1.2); opacity: 0.8; }
+        }
+        @keyframes loc-pulse {
+            0%, 100% { box-shadow: 0 0 10px rgba(59,130,246,0.6), 0 0 20px rgba(59,130,246,0.2); }
+            50% { box-shadow: 0 0 16px rgba(59,130,246,0.8), 0 0 32px rgba(59,130,246,0.3); }
+        }
+    </style>
+
+    <!-- Feature 1 & 4: Weather Card + Rating Prompt CSS -->
+    <style>
+        /* ── Weather Card ── */
+        .weather-card {
+            background: rgba(0, 180, 255, 0.06);
+            border: 1px solid rgba(0, 180, 255, 0.15);
+            border-radius: 14px;
+            padding: 14px 16px 10px;
+            margin: 8px 12px;
+            color: #c8dce8;
+            font-size: 13px;
+            backdrop-filter: blur(6px);
+            animation: fadeSlideIn 0.5s ease;
+        }
+        .weather-main {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 10px;
+        }
+        .weather-temp-group {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .weather-icon {
+            font-size: 32px;
+            line-height: 1;
+        }
+        .weather-temp {
+            font-size: 28px;
+            font-weight: 700;
+            color: #00d4ff;
+            text-shadow: 0 0 12px rgba(0, 212, 255, 0.4);
+        }
+        .weather-info {
+            flex: 1;
+        }
+        .weather-city {
+            font-size: 14px;
+            font-weight: 600;
+            color: #e0ecf4;
+            margin-bottom: 2px;
+        }
+        .weather-detail {
+            font-size: 12px;
+            color: #8ba8bf;
+            margin-bottom: 1px;
+        }
+        .weather-range {
+            font-size: 12px;
+            color: #6b9ab8;
+        }
+        .weather-hourly {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            padding-top: 8px;
+            border-top: 1px solid rgba(0, 180, 255, 0.1);
+        }
+        .weather-hourly::-webkit-scrollbar { display: none; }
+        .weather-hourly-item {
+            flex: 0 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            padding: 4px 10px;
+            border-radius: 8px;
+            background: rgba(0, 180, 255, 0.05);
+            font-size: 11px;
+            min-width: 52px;
+        }
+        .weather-hourly-time { color: #7a9bb5; }
+        .weather-hourly-icon { font-size: 16px; }
+        .weather-hourly-temp { color: #00d4ff; font-weight: 600; }
+
+        /* ── Rating Prompt ── */
+        .rating-prompt {
+            background: rgba(0, 180, 255, 0.06);
+            border: 1px solid rgba(0, 180, 255, 0.12);
+            border-radius: 14px;
+            padding: 10px 12px;
+            margin: 8px 4px;
+            text-align: center;
+            animation: fadeSlideIn 0.4s ease;
+        }
+        .rating-text {
+            font-size: 14px;
+            color: #c8dce8;
+            margin-bottom: 10px;
+        }
+        .rating-stars {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-bottom: 10px;
+        }
+        .rating-star {
+            background: none;
+            border: none;
+            font-size: 28px;
+            color: rgba(255, 255, 255, 0.15);
+            cursor: pointer;
+            transition: color 0.2s, transform 0.15s;
+            padding: 2px;
+            line-height: 1;
+        }
+        .rating-star:hover {
+            color: #ffd700;
+            transform: scale(1.2);
+        }
+        .rating-star.active {
+            color: #ffd700;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+        .rating-star:disabled {
+            cursor: default;
+            transform: none;
+        }
+        .rating-close {
+            background: none;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #7a9bb5;
+            font-size: 12px;
+            padding: 4px 16px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .rating-close:hover {
+            border-color: rgba(0, 180, 255, 0.3);
+            color: #00d4ff;
+        }
+
+        @keyframes fadeSlideIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+/* ── Language Toggle ── */
+.lang-toggle {
+    position: fixed;
+    top: 14px;
+    right: 14px;
+    z-index: 9999;
+    background: rgba(0,180,255,0.1);
+    border: 1px solid rgba(0,180,255,0.3);
+    color: #00d4ff;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    transition: all 0.2s;
+    font-family: inherit;
+}
+.lang-toggle:hover {
+    background: rgba(0,180,255,0.2);
+    border-color: rgba(0,180,255,0.5);
+}
+
+/* ── Check-in Overlay ── */
+.checkin-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: rgba(0,0,0,0.85);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.3s ease;
+}
+.checkin-camera-box {
+    position: relative;
+    width: 90vw;
+    max-width: 640px;
+}
+.checkin-camera-box video {
+    width: 100%;
+    border-radius: 16px;
+    border: 2px solid rgba(0,180,255,0.3);
+}
+.checkin-watermark {
+    position: absolute;
+    bottom: 80px;
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 10px 16px;
+    background: rgba(0,0,0,0.5);
+    border-radius: 0 0 14px 14px;
+    backdrop-filter: blur(4px);
+}
+.checkin-watermark-icon { font-size: 16px; }
+.checkin-watermark-name { color: #00d4ff; font-size: 18px; font-weight: 600; }
+.checkin-watermark-date { color: #c8dce8; font-size: 13px; }
+.checkin-watermark-brand { color: #6b9ab8; font-size: 11px; }
+.checkin-controls {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 16px;
+}
+.checkin-btn {
+    padding: 10px 24px;
+    border-radius: 24px;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(0,180,255,0.15);
+    color: #e0ecf4;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+}
+.checkin-btn:hover { background: rgba(0,180,255,0.3); }
+.checkin-capture { background: rgba(0,180,255,0.3); color: #00d4ff; border-color: rgba(0,180,255,0.4); }
+.checkin-submit { background: rgba(0,200,100,0.3); color: #00ff88; border-color: rgba(0,200,100,0.4); }
+.checkin-close { background: transparent; color: #7a9bb5; }
+
+/* ── Check-in Preview ── */
+.checkin-preview {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 90vw;
+    max-width: 640px;
+}
+.checkin-preview img {
+    width: 100%;
+    border-radius: 16px;
+    border: 2px solid rgba(0,180,255,0.3);
+}
+.checkin-comment-input {
+    width: 100%;
+    padding: 10px 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.05);
+    color: #c8dce8;
+    font-size: 14px;
+    outline: none;
+    font-family: inherit;
+    box-sizing: border-box;
+}
+.checkin-comment-input::placeholder { color: #5a7a8a; }
+.checkin-comment-input:focus { border-color: rgba(0,180,255,0.4); }
+.checkin-preview-btns { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+
+/* ── Photo Spot Recognition (Vision AI) ── */
+.btn-vision {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 20px;
+    transition: all 0.2s;
+    flex-shrink: 0;
+}
+.btn-vision:hover { color: #00d4ff; transform: scale(1.1); }
+.btn-vision:active { transform: scale(0.95); }
+
+.vision-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 12px;
+    box-sizing: border-box;
+}
+.vision-title {
+    color: #00d4ff;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+.vision-hint {
+    color: #9ab4c4;
+    font-size: 13px;
+    text-align: center;
+    margin: 14px 0 4px;
+    line-height: 1.5;
+}
+#visionOverlay .checkin-camera-box { display: flex; flex-direction: column; align-items: center; }
+.checkin-album {
+    background: rgba(255,255,255,0.08);
+    color: #c8dce8;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.checkin-album:hover { background: rgba(0,180,255,0.25); color: #00d4ff; }
+.vision-loading {
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    color: #00d4ff;
+    font-size: 15px;
+}
+.vision-spinner {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: 4px solid rgba(0,212,255,0.15);
+    border-top-color: #00d4ff;
+    animation: vision-spin 0.9s linear infinite;
+}
+@keyframes vision-spin { to { transform: rotate(360deg); } }
+.vision-loading-text { letter-spacing: 0.5px; }
+
+/* ── Check-in History ── */
+.checkin-history-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.3s ease;
+}
+.checkin-history-panel {
+    width: 90vw;
+    max-width: 480px;
+    max-height: 80vh;
+    background: rgba(10,14,23,0.95);
+    border: 1px solid rgba(0,180,255,0.2);
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+.checkin-history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    border-bottom: 1px solid rgba(0,180,255,0.1);
+}
+.checkin-history-header h3 {
+    margin: 0;
+    color: #00d4ff;
+    font-size: 18px;
+}
+.checkin-history-close {
+    background: none;
+    border: none;
+    color: #7a9bb5;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px;
+}
+.checkin-history-list {
+    overflow-y: auto;
+    padding: 12px 16px;
+    flex: 1;
+}
+.checkin-history-item {
+    padding: 12px;
+    border-radius: 12px;
+    background: rgba(0,180,255,0.05);
+    border: 1px solid rgba(0,180,255,0.1);
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.checkin-history-item:hover { background: rgba(0,180,255,0.1); }
+.checkin-history-spot { color: #00d4ff; font-weight: 600; font-size: 15px; }
+.checkin-history-meta { color: #6b9ab8; font-size: 12px; margin-top: 4px; }
+.checkin-history-comment { color: #8ba8bf; font-size: 13px; margin-top: 6px; font-style: italic; }
+.checkin-history-photo-badge { margin-top: 6px; }
+.checkin-empty { text-align: center; color: #5a7a8a; padding: 40px; font-size: 14px; line-height: 1.8; }
+.checkin-loading { text-align: center; color: #5a7a8a; padding: 20px; }
+
+/* ── Crowd Density Badges ── */
+.crowd-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-left: 8px;
+    vertical-align: middle;
+}
+.crowd-1 { background: rgba(0,200,100,0.2); color: #00ff88; border: 1px solid rgba(0,200,100,0.3); }
+.crowd-2 { background: rgba(100,200,0,0.2); color: #88ff00; border: 1px solid rgba(100,200,0,0.3); }
+.crowd-3 { background: rgba(255,200,0,0.2); color: #ffcc00; border: 1px solid rgba(255,200,0,0.3); }
+.crowd-4 { background: rgba(255,120,0,0.2); color: #ff7700; border: 1px solid rgba(255,120,0,0.3); }
+.crowd-5 { background: rgba(255,60,60,0.2); color: #ff4444; border: 1px solid rgba(255,60,60,0.3); }
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.ar-checkin-btn, .ar-history-btn, .ar-fav-btn {
+    position: fixed;
+    bottom: 20px;
+    z-index: 800;
+    padding: 10px 18px;
+    border-radius: 24px;
+    border: 1px solid rgba(0,180,255,0.4);
+    background: rgba(0,180,255,0.15);
+    color: #00d4ff;
+    font-size: 14px;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    font-family: inherit;
+    transition: all 0.2s;
+    display: none;
+}
+.ar-checkin-btn { right: 20px; }
+.ar-checkin-btn:hover { background: rgba(0,180,255,0.3); }
+.ar-history-btn { right: 120px; }
+.ar-history-btn:hover { background: rgba(0,180,255,0.3); }
+.ar-fav-btn { right: 220px; }
+.ar-fav-btn:hover { background: rgba(255,200,0,0.2); border-color: rgba(255,200,0,0.5); color: #ffc800; }
+.ar-fav-btn.active { background: rgba(255,200,0,0.25); border-color: rgba(255,200,0,0.6); color: #ffc800; }
+
+/* Favorites overlay */
+.fav-overlay {
+    position: fixed; inset: 0; z-index: 900;
+    background: rgba(0,0,0,0.6); backdrop-filter: blur(6px);
+    display: none; align-items: center; justify-content: center; padding: 24px;
+}
+.fav-overlay.active { display: flex; }
+.fav-panel {
+    width: min(420px, 100%); max-height: 80vh;
+    background: rgba(15,23,42,0.95); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;
+}
+.fav-panel-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.fav-panel-title { font-size: 16px; font-weight: 600; color: #f1f5f9; }
+.fav-panel-close {
+    width: 28px; height: 28px; border-radius: 50%; border: none;
+    background: rgba(255,255,255,0.06); color: #94a3b8; font-size: 14px;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+}
+.fav-panel-close:hover { background: rgba(255,59,48,0.15); color: #ff6b6b; }
+.fav-panel-body { padding: 12px; overflow-y: auto; flex: 1; }
+.fav-item {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px; padding: 14px; margin-bottom: 10px;
+}
+.fav-item-head { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.fav-item-name { font-size: 15px; font-weight: 600; color: #f1f5f9; }
+.fav-item-cat {
+    font-size: 11px; padding: 2px 8px; border-radius: 10px;
+    background: rgba(0,220,130,0.15); color: #00dc82;
+}
+.fav-item-desc { font-size: 13px; color: #94a3b8; line-height: 1.5; margin-bottom: 10px; }
+.fav-item-actions { display: flex; gap: 8px; }
+.fav-locate-btn, .fav-remove-btn {
+    padding: 6px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.04); color: #94a3b8; font-size: 12px;
+    cursor: pointer; font-family: inherit; transition: all 0.2s;
+}
+.fav-locate-btn:hover { background: rgba(0,180,255,0.2); color: #00d4ff; border-color: rgba(0,180,255,0.4); }
+.fav-remove-btn:hover { background: rgba(255,59,48,0.15); color: #ff6b6b; border-color: rgba(255,59,48,0.3); }
     </style>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -2031,6 +3175,7 @@
 </section>
 
 <div class="app-container hidden" id="visitorApp">
+    <div class="announcement-banner" id="announcementBanner"></div>
     <div class="avatar-section" id="avatarSection">
         <div class="avatar-content" id="avatarContent">
             <div class="system-status">
@@ -2039,15 +3184,30 @@
             </div>
 
             <div class="top-actions">
+                <button class="ghost-link-btn" id="feedbackBtn" type="button" onclick="openFeedback()" data-i18n="feedbackBtn">反馈</button>
+                <button class="ghost-link-btn" id="endTourBtn" type="button" onclick="endTour()" data-i18n="endTour">结束导览</button>
                 <button class="ghost-link-btn" id="switchEntryBtn" type="button">切换入口</button>
                 <a class="ghost-link" href="/admin">进入后台</a>
             </div>
 
             <div class="ai-orb-container" id="avatarBox">
-                <div class="orb-ring ring-1"></div>
-                <div class="orb-ring ring-2"></div>
-                <div class="orb-ring ring-3"></div>
-                <div class="orb-core" id="orbCore">◎</div>
+                <div class="avatar-frame" id="avatarFrame">
+                    <div class="avatar-bg"></div>
+                    <div class="avatar-2d" id="avatar2d"></div>
+                    <canvas id="avatarCanvas" style="display:none;"></canvas>
+                    <div class="avatar-figure" id="avatarCssFigure" style="display:none;"></div>
+                </div>
+                <div class="avatar-glow"></div>
+                <div class="avatar-glow-2"></div>
+                <div class="avatar-waves">
+                    <div class="avatar-wave-bar"></div>
+                    <div class="avatar-wave-bar"></div>
+                    <div class="avatar-wave-bar"></div>
+                    <div class="avatar-wave-bar"></div>
+                    <div class="avatar-wave-bar"></div>
+                    <div class="avatar-wave-bar"></div>
+                    <div class="avatar-wave-bar"></div>
+                </div>
             </div>
 
             <div class="avatar-info">
@@ -2058,11 +3218,11 @@
 
             <div class="interest-panel">
                 <div>
-                    <div class="panel-title">兴趣偏好</div>
+                    <div class="panel-title" data-i18n="interestLabel">兴趣偏好</div>
                     <div class="chip-row" id="interestChips"></div>
                 </div>
                 <div>
-                    <div class="panel-title">游览时长</div>
+                    <div class="panel-title" data-i18n="durationLabel">游览时长</div>
                     <div class="chip-row" id="durationChips"></div>
                 </div>
             </div>
@@ -2108,30 +3268,34 @@
                 <div class="nav-summary">
                     <div class="nav-summary-item">
                         <span class="nav-summary-val" id="navTotalStops">--</span>
-                        <span class="nav-summary-label">景点</span>
+                        <span class="nav-summary-label" data-i18n="routeStops">景点</span>
                     </div>
                     <div class="nav-summary-divider"></div>
                     <div class="nav-summary-item">
                         <span class="nav-summary-val" id="navTotalDist">--</span>
-                        <span class="nav-summary-label">预估距离</span>
+                        <span class="nav-summary-label" data-i18n="routeDistance">预估距离</span>
                     </div>
                     <div class="nav-summary-divider"></div>
                     <div class="nav-summary-item">
                         <span class="nav-summary-val" id="navTotalTime">--</span>
-                        <span class="nav-summary-label">游览时长</span>
+                        <span class="nav-summary-label" data-i18n="routeDuration">游览时长</span>
                     </div>
                 </div>
                 <button class="nav-exit-btn" id="navExitBtn">
                     <svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
-                    退出导航
+                    <span data-i18n="routeExit">退出导航</span>
                 </button>
             </div>
 
             <!-- AR Spot View Overlay -->
             <div class="ar-spot-view" id="arSpotView">
-                <button class="ar-back-btn" id="arBackBtn" title="返回地图">
+                <button class="ar-back-btn" id="arBackBtn" data-i18n-title="arBackToMap" title="返回地图">
                     <svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
                 </button>
+                <button class="ar-checkin-btn" id="arCheckinBtn" onclick="openCheckinFromAR()" data-i18n="arCheckin">📸 打卡</button>
+                <button class="ar-history-btn" id="arHistoryBtn" onclick="showCheckinHistory()" data-i18n="arHistory">📍 足迹</button>
+                <button class="ar-fav-btn" id="arFavBtn" onclick="toggleFavorite()" data-i18n="arFavorite">⭐ 收藏</button>
+                <button class="ar-fav-btn" id="arFavListBtn" onclick="showFavorites()" style="right:320px;" data-i18n="arFavoritesList">📋 收藏夹</button>
 
                 <div class="ar-scene">
                     <!-- Street-Level AR Navigation -->
@@ -2224,12 +3388,12 @@
 
                     <!-- Floating Info Cards (overlaid on street view) -->
                     <div class="ar-info-card card-top-right" id="arCardVisit">
-                        <div class="ar-card-label">建议游览</div>
+                        <div class="ar-card-label" data-i18n="arSuggestedVisit">建议游览</div>
                         <div class="ar-card-value" id="arSpotVisitTime">--</div>
                         <div class="ar-card-sub" id="arSpotSeason">--</div>
                     </div>
                     <div class="ar-info-card card-top-left" id="arCardCategory">
-                        <div class="ar-card-label">景点类型</div>
+                        <div class="ar-card-label" data-i18n="arSpotType">景点类型</div>
                         <div class="ar-card-value" id="arSpotCategory">--</div>
                         <div class="ar-card-sub" id="arSpotEra">--</div>
                     </div>
@@ -2243,19 +3407,19 @@
                     <div class="ar-highlights" id="arSpotHighlights"></div>
                     <div class="ar-detail-row">
                         <div class="ar-detail-cell">
-                            <span class="label">最佳季节</span>
+                            <span class="label" data-i18n="arBestSeason">最佳季节</span>
                             <span class="value" id="arDetailSeason">--</span>
                         </div>
                         <div class="ar-detail-cell">
-                            <span class="label">建议时长</span>
+                            <span class="label" data-i18n="arSuggestedDuration">建议时长</span>
                             <span class="value" id="arDetailTime">--</span>
                         </div>
                         <div class="ar-detail-cell">
-                            <span class="label">景点类型</span>
+                            <span class="label" data-i18n="arSpotType">景点类型</span>
                             <span class="value" id="arDetailCategory">--</span>
                         </div>
                         <div class="ar-detail-cell">
-                            <span class="label">历史年代</span>
+                            <span class="label" data-i18n="arHistoryEra">历史年代</span>
                             <span class="value" id="arDetailEra">--</span>
                         </div>
                     </div>
@@ -2263,8 +3427,23 @@
             </div>
         </div>
     </div>
+</div>
 
-    <div class="interaction-section">
+<!-- Chat Drawer (outside app-container for fixed positioning) -->
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<button class="chat-trigger-btn" id="chatTriggerBtn" title="打开对话">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <div class="unread-badge" id="unreadBadge"></div>
+</button>
+
+    <div class="interaction-section" id="chatDrawer">
+        <div class="drawer-header">
+            <span class="drawer-title" data-i18n="chatTitle">智能导览对话</span>
+            <div class="drawer-header-actions">
+                <button class="drawer-export-btn" id="exportChatBtn" data-i18n-title="exportChat" title="导出对话">⬇</button>
+                <button class="drawer-close-btn" id="drawerCloseBtn" data-i18n-title="closeChat" title="关闭">✕</button>
+            </div>
+        </div>
         <div class="chat-window" id="chatWindow"></div>
 
         <div class="input-wrapper">
@@ -2278,47 +3457,111 @@
             <div class="input-box">
                 <button class="btn-voice" id="btnVoice" title="语音输入">🎙</button>
                 <button class="btn-stop" id="btnStop" title="打断播报">■</button>
-                <input type="text" id="userInput" placeholder="输入您的问题..." autocomplete="off">
+                <button class="btn-vision" id="btnVision" title="拍照识景">📷</button>
+                <input type="text" id="userInput" placeholder="输入您的问题..." autocomplete="off" data-i18n-placeholder="chatPlaceholder">
                 <button class="btn-send" id="sendBtn">
-                    <span>发送</span>
+                    <span data-i18n="send">发送</span>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
                 </button>
             </div>
         </div>
     </div>
-</div>
 
 <!-- Forgot Password Modal -->
 <div class="reset-modal-overlay" id="resetModalOverlay">
     <div class="reset-modal">
-        <div class="reset-modal-title">重置密码</div>
-        <div class="reset-modal-desc">请输入注册时使用的游客账号和手机号进行身份验证，验证通过后可设置新密码。</div>
+        <div class="reset-modal-title" data-i18n="resetPasswordTitle">重置密码</div>
+        <div class="reset-modal-desc" data-i18n="resetPasswordDesc">请输入注册时使用的游客账号和手机号进行身份验证，验证通过后可设置新密码。</div>
         <form class="entry-form" id="resetPasswordForm" autocomplete="off">
             <div class="entry-field">
-                <label for="resetAccountInput">游客账号</label>
-                <input class="entry-input" id="resetAccountInput" name="resetAccount" placeholder="请输入游客账号">
+                <label for="resetAccountInput" data-i18n="resetAccountLabel">游客账号</label>
+                <input class="entry-input" id="resetAccountInput" name="resetAccount" placeholder="请输入游客账号" data-i18n-placeholder="resetAccountPlaceholder">
             </div>
             <div class="entry-field">
-                <label for="resetPhoneInput">注册手机号</label>
-                <input class="entry-input" id="resetPhoneInput" name="resetPhone" placeholder="请输入注册时填写的手机号">
+                <label for="resetPhoneInput" data-i18n="resetPhoneLabel">注册手机号</label>
+                <input class="entry-input" id="resetPhoneInput" name="resetPhone" placeholder="请输入注册时填写的手机号" data-i18n-placeholder="resetPhonePlaceholder">
             </div>
             <div class="entry-field">
-                <label for="resetNewPasswordInput">新密码</label>
-                <input class="entry-input" id="resetNewPasswordInput" name="resetNewPassword" type="password" placeholder="至少 4 位" autocomplete="new-password">
+                <label for="resetNewPasswordInput" data-i18n="resetNewPasswordLabel">新密码</label>
+                <input class="entry-input" id="resetNewPasswordInput" name="resetNewPassword" type="password" placeholder="至少 4 位" autocomplete="new-password" data-i18n-placeholder="resetNewPasswordPlaceholder">
             </div>
             <div class="entry-field">
-                <label for="resetConfirmPasswordInput">确认新密码</label>
-                <input class="entry-input" id="resetConfirmPasswordInput" name="resetConfirmPassword" type="password" placeholder="请再次输入新密码" autocomplete="new-password">
+                <label for="resetConfirmPasswordInput" data-i18n="resetConfirmLabel">确认新密码</label>
+                <input class="entry-input" id="resetConfirmPasswordInput" name="resetConfirmPassword" type="password" placeholder="请再次输入新密码" autocomplete="new-password" data-i18n-placeholder="resetConfirmPlaceholder">
             </div>
             <div class="reset-modal-actions">
-                <button class="entry-submit" type="submit">确认重置</button>
-                <button class="entry-secondary" type="button" id="resetModalCancelBtn">取消</button>
+                <button class="entry-submit" type="submit" data-i18n="resetPasswordBtn">确认重置</button>
+                <button class="entry-secondary" type="button" id="resetModalCancelBtn" data-i18n="cancel">取消</button>
             </div>
             <div class="reset-status" id="resetStatus"></div>
         </form>
     </div>
 </div>
 
-<script src="/visitor.js" defer></script>
+<!-- Feedback Modal -->
+<div class="reset-modal-overlay" id="feedbackOverlay">
+    <div class="reset-modal" style="max-width:460px;">
+        <div class="reset-modal-title" data-i18n="feedbackTitle">游客反馈</div>
+        <div class="reset-modal-desc" data-i18n="feedbackDesc">您的反馈将帮助我们改进导览服务。</div>
+        <form id="feedbackForm" class="entry-form" autocomplete="off">
+            <div class="entry-field">
+                <label data-i18n="feedbackCategory">反馈类型</label>
+                <select id="feedbackCategory" class="entry-input" name="category">
+                    <option value="导览体验">导览体验</option>
+                    <option value="景点信息">景点信息</option>
+                    <option value="路线推荐">路线推荐</option>
+                    <option value="语音质量">语音质量</option>
+                    <option value="界面问题">界面问题</option>
+                    <option value="其他">其他</option>
+                </select>
+            </div>
+            <div class="entry-field">
+                <label data-i18n="feedbackTags">问题标签（可多选）</label>
+                <div class="feedback-tags" id="feedbackTags" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;">
+                    <label class="feedback-tag-option"><input type="checkbox" value="回答不准确"> 回答不准确</label>
+                    <label class="feedback-tag-option"><input type="checkbox" value="响应太慢"> 响应太慢</label>
+                    <label class="feedback-tag-option"><input type="checkbox" value="语音不清晰"> 语音不清晰</label>
+                    <label class="feedback-tag-option"><input type="checkbox" value="路线不合理"> 路线不合理</label>
+                    <label class="feedback-tag-option"><input type="checkbox" value="信息过时"> 信息过时</label>
+                    <label class="feedback-tag-option"><input type="checkbox" value="界面不友好"> 界面不友好</label>
+                </div>
+            </div>
+            <div class="entry-field">
+                <label data-i18n="feedbackContent">详细描述</label>
+                <textarea id="feedbackContent" class="entry-input" name="content" rows="4" placeholder="请描述您遇到的问题或建议..." data-i18n-placeholder="feedbackContentPlaceholder"></textarea>
+            </div>
+            <div class="entry-field">
+                <label data-i18n="feedbackContact">联系方式（选填）</label>
+                <input id="feedbackContact" class="entry-input" name="contactInfo" placeholder="邮箱或手机号，方便我们联系您" data-i18n-placeholder="feedbackContactPlaceholder">
+            </div>
+            <div class="reset-modal-actions">
+                <button class="entry-submit" type="submit" data-i18n="feedbackSubmit">提交反馈</button>
+                <button class="entry-secondary" type="button" onclick="closeFeedback()" data-i18n="cancel">取消</button>
+            </div>
+            <div class="reset-status" id="feedbackStatus"></div>
+        </form>
+    </div>
+</div>
+
+<!-- Tour Report Modal -->
+<div class="reset-modal-overlay" id="tourReportOverlay">
+    <div class="reset-modal" style="max-width:520px;">
+        <div class="reset-modal-title" data-i18n="tourReportTitle">游览报告</div>
+        <div class="tour-report-body" id="tourReportBody" style="max-height:60vh;overflow-y:auto;padding:16px 0;"></div>
+        <div class="reset-modal-actions">
+            <button class="entry-submit" type="button" onclick="downloadTourReport()" data-i18n="tourReportDownload">下载报告</button>
+            <button class="entry-secondary" type="button" onclick="closeTourReport()" data-i18n="close">关闭</button>
+        </div>
+    </div>
+</div>
+
+<!-- i18n -->
+<script src="/i18n.js"></script>
+<!-- Three.js + GLTFLoader + 3D Avatar -->
+<script src="/three.min.js"></script>
+<script src="/GLTFLoader.js"></script>
+<script src="/avatar3d.js?v=3"></script>
+<script src="/visitor.js?v=15" defer></script>
+<button class="lang-toggle" id="langToggleBtn" onclick="toggleLanguage()" title="Switch language">EN</button>
 </body>
 </html>
